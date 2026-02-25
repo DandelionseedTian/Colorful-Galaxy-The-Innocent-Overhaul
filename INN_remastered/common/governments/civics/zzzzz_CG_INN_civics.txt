@@ -1,0 +1,94 @@
+#圣白伊甸（私心：我求求你不要再加全产了！）
+civic_pure_white_eden = {
+	modification = yes
+	traits = {
+		trait = trait_DC_ethic_asceticism
+	}
+	potential = {
+		inline_script = {
+			script = CG/gov_triggers/cor_archetype_or
+			OR = Magical_Girl
+		}
+	}
+	possible = {
+		ethics = {
+			OR = {
+				text = civic_tooltip_pacifist
+				value = ethic_pacifist
+				value = ethic_fanatic_pacifist
+			}
+		}
+	}
+	icon = "gfx/interface/icons/governments/civics/civic_pure_white_eden.dds"
+	random_weight = { base = 50 }
+	modifier = {
+		planet_jobs_unity_produces_mult = 0.1
+		empire_size_pops_mult = -0.1
+		#planet_jobs_produces_mult = 0.1
+		pop_bonus_workforce_mult = 0.1
+		shipclass_starbase_build_speed_mult = 0.25
+		pop_amenities_usage_mult = -0.3
+		planet_crime_add = -50
+	}
+}
+
+#圣树启灵（巨构版本）
+civic_holy_tree = {
+	description = civic_holy_tree_description_megastructure_remastered
+	potential = {
+		inline_script = {
+			script = CG/gov_triggers/cor_archetype_or
+			OR = Magical_Girl
+		}
+	}
+	traits = {
+		trait = trait_DC_ethic_asceticism
+	}
+	possible = {
+		ethics = {
+			OR = {
+				text = civic_tooltip_pacifist
+				value = ethic_pacifist
+				value = ethic_fanatic_pacifist
+			}
+		}
+		origin = {
+			value = origin_INN_world_tree
+		}
+	}
+	icon = "gfx/interface/icons/governments/civics/civic_holy_tree.dds"
+	modifier = {
+		planet_decision_enact_speed_mult = 0.5
+		terraform_speed_mult = 1
+	}
+	random_weight = { base = 50 }
+}
+
+#天行有常（纯RP向改动）
+civic_holylight_usual = {
+	modification = no
+	potential = {
+		inline_script = {
+			script = CG/gov_triggers/cor_archetype_or
+			OR = Magical_Girl
+		}
+	}
+	traits = {
+		trait = trait_DC_ethic_asceticism
+	}
+	icon = "gfx/interface/icons/governments/civics/civic_holylight_usual.dds"
+	description = civic_holylight_usual_description
+	possible = {
+		ethics = {
+			OR = {
+				value = ethic_fanatic_spiritualist
+				value = ethic_fanatic_materialist
+			}
+		}
+	}
+	modifier = {
+		planet_pops_unity_produces_add = 0.5
+		planet_pops_upkeep_mult = -0.25
+	}
+	random_weight = { base = 50 }
+}

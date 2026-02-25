@@ -1,0 +1,426 @@
+#planet_modifier = { job_INN_world_tree_priest_add = 150 }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_2_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 350
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_3_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 500
+# 	#job_INN_world_tree_priest_per_pop = 0.1
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_4_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 1000
+# 	job_INN_world_tree_priest_per_pop = 0.02
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_5_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 1500
+# 	job_INN_world_tree_priest_per_pop = 0.02
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = {
+# 			has_authority = auth_white_eden
+# 			is_mutation_authority = yes
+# 			has_origin = origin_INN_world_tree
+# 		}
+		
+# 	}
+# 	job_INN_world_tree_priest_per_pop = value:calculate_INN_world_tree_priest_jobs_per_pop|INN_COUNTRY_PLANET_CLASS_DIVERSITY|18|
+# 	#job_INN_world_tree_priest_per_pop = value:CG_debug_constant
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = {
+# 			has_authority = auth_white_eden
+# 			is_mutation_authority = yes
+# 			has_origin = origin_INN_world_tree
+# 		}
+		
+# 	}
+# 	job_INN_world_tree_priest_per_pop = 0.25
+# }
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=1
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=2
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=3
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=4
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=5
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=6
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=7
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=8
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=9
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=10
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=11
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=12
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=13
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=14
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=15
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=16
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=17
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >=18
+				}
+			}
+		}
+	}
+	#pop_environment_tolerance = @INN_mutation_auth_hospitality_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}
+
+custom_tooltip = job_INN_world_tree_priest_throughput_tt

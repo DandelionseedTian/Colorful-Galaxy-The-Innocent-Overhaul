@@ -1,0 +1,54 @@
+# planet_modifier = { job_INN_world_tree_priest_add = 100 }
+
+
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_2_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 250
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_3_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 450
+# 	#job_INN_world_tree_priest_per_pop = 0.075
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_4_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 700
+# 	job_INN_world_tree_priest_per_pop = 0.02
+# }
+
+# triggered_planet_modifier = {
+# 	potential = {
+# 		exists = owner
+# 		owner = { country_has_INN_world_tree_stage_5_or_greater = yes }
+# 	}
+# 	job_INN_world_tree_priest_add = 1000
+# 	job_INN_world_tree_priest_per_pop = 0.02
+# }
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			#has_authority = auth_bio_white_eden_mutation_world_tree
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+		}
+		
+	}
+	job_INN_world_tree_priest_per_pop = value:owner.calculate_INN_world_tree_priest_jobs_per_pop
+}
+
+custom_tooltip = job_INN_world_tree_priest_throughput_tt

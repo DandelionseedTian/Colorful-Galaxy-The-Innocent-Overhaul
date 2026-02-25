@@ -1,0 +1,1362 @@
+########################
+###event trait##########
+########################
+leader_trait_Queen_OF_GALAXY = {
+	leader_trait_type = destiny
+    cost = 0
+    initial = no
+    randomized = no
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_Queen_OF_GALAXY"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_class = { commander official scientist }
+	self_modifier = {
+		species_leader_exp_gain = 0.35
+	}
+	councilor_modifier = {
+        planet_jobs_produces_mult = 0.1
+        country_minerals_produces_mult = 0.1
+        country_base_influence_produces_add = 1
+        country_unity_produces_mult = 0.1
+        all_technology_research_speed = 0.1
+        pop_government_ethic_attraction = 0.2
+        logistic_growth_mult = 0.05
+        planet_jobs_trade_produces_mult = 0.1
+        country_naval_cap_mult = 0.25
+        army_morale = 0.1
+        army_experience_gain_mult = 0.33
+        planet_army_build_speed_mult = 0.65
+        armies_cost_mult = -0.2
+        armies_upkeep_mult = -0.15
+        country_starbase_influence_cost_mult = -0.15
+        starbase_outpost_cost_mult = -0.15
+        starbase_modules_cost_mult = -0.2
+        starbase_upgrade_cost_mult = -0.1
+        ship_military_station_small_cost_mult = -0.33
+        starbase_shipyard_build_cost_mult = -0.2
+        ships_upkeep_mult = -0.1
+        country_ship_upgrade_cost_mult = -0.15
+        ship_colonizer_cost_mult = -0.15
+        planet_colony_development_speed_mult = 0.15
+        terraform_speed_mult = 0.25
+        deposit_blockers_cost_mult = -0.15
+        ship_anomaly_research_speed_mult = 0.33
+        edicts_upkeep_mult = -0.1
+    }
+}
+
+leader_trait_lex_perfect_lover = {
+	leader_trait_type = destiny
+    cost = 0
+    initial = no
+    randomized = no
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_lex_perfect_lover"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_class = { commander official scientist }
+	councilor_modifier = {
+        army_health = 0.1
+        army_morale = 0.5
+        army_damage_mult = 0.5
+        army_morale_damage_mult = 0.6
+        armies_upkeep_mult = -0.15
+        army_experience_gain_mult = 0.5
+        planet_army_build_speed_mult = 0.05
+    }
+}
+
+leader_trait_lex_RBQ_LOVE = {
+	leader_trait_type = destiny
+    cost = 0
+    initial = no
+    randomized = no
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_lex_RBQ_LOVE"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_class = { commander official scientist }
+	councilor_modifier = {
+        command_limit_add = 100
+        country_unity_produces_mult = 0.2
+        ship_hull_mult = 0.2
+        ship_weapon_damage = 0.2
+        ship_weapon_range_mult = 0.2
+        ship_fire_rate_mult = 0.2
+        ships_upkeep_mult = -0.1
+        ship_disengage_chance_mult = 0.2
+    }
+}
+
+leader_trait_Shining_Queen = {
+	leader_trait_type = destiny
+    cost = 0
+    immortal_leaders = yes
+    initial = no
+    randomized = no
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_Shining_Queen"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_class = { commander official scientist }
+	councilor_modifier = {
+        country_admin_cap_add = 100
+        country_claim_influence_cost_mult = -0.1
+        country_unity_produces_mult = 0.2
+        country_war_exhaustion_mult = -0.2
+        country_claim_influence_cost_mult = -0.15
+        country_subject_trust_cap_add = 200
+        country_leader_pool_size = 2
+    }
+}
+
+leader_trait_Eternal_Queen = {
+	leader_trait_type = destiny
+    cost = 0
+    immortal_leaders = yes
+    initial = no
+    randomized = no
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_Eternal_Queen"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_class = { commander official scientist }
+	self_modifier = {
+		species_leader_exp_gain = 1
+	}
+	councilor_modifier = {
+        country_resource_max_add = 100000
+        country_unity_produces_mult = 0.1
+        country_naval_cap_mult = 0.5
+        starbase_upgrade_cost_mult = 0.2
+        starbase_shipyard_build_cost_mult = 0.1
+        planet_jobs_produces_mult = 0.05
+        terraform_speed_mult = 0.25
+    }
+}
+
+########################
+###common trait#########
+########################
+
+#天然体香
+trait_body_fragrance = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_body_fragrance"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		pop_happiness = 0.03
+	}
+	leader_class = { official }
+	selectable_weight = @class_trait_weight
+}
+
+trait_body_fragrance_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_body_fragrance"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_body_fragrance" }
+	initial = yes
+	councilor_modifier = {
+		pop_happiness = 0.06
+	}
+	leader_class = { official }
+}
+
+trait_body_fragrance_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_body_fragrance"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_body_fragrance_2" }
+	initial = yes
+	councilor_modifier = {
+		pop_happiness = 0.09
+	}
+	leader_class = { official }
+}
+
+#肥厚阴蒂
+trait_clitoris = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_clitoris"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		planet_amenities_add = 400
+	}
+	leader_class = { official }
+	selectable_weight = @class_trait_weight
+}
+
+trait_clitoris_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_clitoris"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_clitoris" }
+	initial = yes
+	councilor_modifier = {
+		planet_amenities_add = 800
+	}
+	leader_class = { official }
+}
+
+trait_clitoris_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_clitoris"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_clitoris_2" }
+	initial = yes
+	councilor_modifier = {
+		planet_amenities_add = 1200
+	}
+	leader_class = { official }
+}
+
+#高品爱液
+trait_perfect_lovejuice = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_perfect_lovejuice"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		planet_jobs_upkeep_mult = -0.03
+	}
+	leader_class = { official }
+	selectable_weight = @class_trait_weight
+}
+
+trait_perfect_lovejuice_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_perfect_lovejuice"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_perfect_lovejuice" }
+	initial = yes
+	councilor_modifier = {
+		planet_jobs_upkeep_mult = -0.06
+	}
+	leader_class = { official }
+}
+
+trait_perfect_lovejuice_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_perfect_lovejuice"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_perfect_lovejuice_2" }
+	initial = yes
+	councilor_modifier = {
+		planet_jobs_upkeep_mult = -0.09
+	}
+	leader_class = { official }
+}
+
+# 淫肉蜜穴 
+trait_sensitive_vagina = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_sensitive_vagina"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		logistic_growth_mult = 0.03
+		planet_jobs_trade_produces_mult = 0.06
+	}
+	leader_class = { official }
+	selectable_weight = @class_trait_weight
+}
+
+trait_sensitive_vagina_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_sensitive_vagina"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_sensitive_vagina" }
+	initial = yes
+	councilor_modifier = {
+		logistic_growth_mult = 0.06
+		planet_jobs_trade_produces_mult = 0.12
+	}
+	leader_class = { official }
+}
+
+trait_sensitive_vagina_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_sensitive_vagina"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_sensitive_vagina_2" }
+	initial = yes
+	councilor_modifier = {
+		logistic_growth_mult = 0.09
+		planet_jobs_trade_produces_mult = 0.18
+	}
+	leader_class = { official }
+}
+
+#玉白嫩足
+trait_tender_feet = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_tender_feet"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		army_morale = 0.12
+		armies_upkeep_mult = 0.05
+	}
+	leader_class = { commander }
+	selectable_weight = @class_trait_weight
+}
+
+trait_tender_feet_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_tender_feet"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_tender_feet" }
+	initial = yes
+	councilor_modifier = {
+		army_morale = 0.24
+		armies_upkeep_mult = 0.025
+	}
+	leader_class = { commander }
+}
+
+trait_tender_feet_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_tender_feet"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_tender_feet_2" }
+	initial = yes
+	councilor_modifier = {
+		army_morale = 0.36
+	}
+	leader_class = { commander }
+}
+
+# 丰挺淫乳 
+trait_big_breasts = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_big_breasts"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	inline_script = {
+		script = paragon/leader_resource_produces
+		RESOURCE = food
+		AMOUNT = 3
+	}
+	councilor_modifier = {
+		army_damage_mult = -0.1
+		army_health = 0.12
+		army_morale = 0.04
+	}
+	leader_class = { commander }
+	selectable_weight = @class_trait_weight
+}
+
+trait_big_breasts_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_big_breasts"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_big_breasts" }
+	initial = yes
+	inline_script = {
+		script = paragon/leader_resource_produces
+		RESOURCE = food
+		AMOUNT = 6
+	}
+	councilor_modifier = {
+		army_damage_mult = -0.1
+		army_health = 0.24
+		army_morale = 0.08
+	}
+	leader_class = { commander }
+}
+
+trait_big_breasts_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_big_breasts"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_big_breasts_2" }
+	initial = yes
+	inline_script = {
+		script = paragon/leader_resource_produces
+		RESOURCE = food
+		AMOUNT = 9
+	}
+	councilor_modifier = {
+		army_damage_mult = -0.1
+		army_health = 0.36
+		army_morale = 0.12
+	}
+	leader_class = { commander }
+}
+
+#诱人粉菊
+trait_tender_anus = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_tender_anus"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		ship_fire_rate_mult = 0.03
+		ship_weapon_damage = 0.03
+		ship_disengage_chance_mult = -0.33
+	}
+	leader_class = { commander }
+	selectable_weight = @class_trait_weight
+}
+
+trait_tender_anus_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_tender_anus"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_tender_anus" }
+	initial = yes
+	councilor_modifier = {
+		ship_fire_rate_mult = 0.06
+		ship_weapon_damage = 0.06
+		ship_disengage_chance_mult = -0.33
+	}
+	leader_class = { commander }
+}
+
+trait_tender_anus_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_tender_anus"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_tender_anus_2" }
+	initial = yes
+	councilor_modifier = {
+		ship_fire_rate_mult = 0.09
+		ship_weapon_damage = 0.09
+		ship_disengage_chance_mult = -0.33
+	}
+	leader_class = { commander }
+}
+
+#香甜母乳
+trait_sweet_milk = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_sweet_milk"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	inline_script = {
+		script = paragon/leader_resource_produces
+		RESOURCE = food
+		AMOUNT = 3
+	}
+	councilor_modifier = {
+		ships_upkeep_mult = -0.05
+	}
+	leader_class = { commander }
+	selectable_weight = @class_trait_weight
+}
+
+trait_sweet_milk_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_sweet_milk"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_sweet_milk" }
+	initial = yes
+	inline_script = {
+		script = paragon/leader_resource_produces
+		RESOURCE = food
+		AMOUNT = 6
+	}
+	councilor_modifier = {
+		ships_upkeep_mult = -0.1
+	}
+	leader_class = { commander }
+}
+
+trait_sweet_milk_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_sweet_milk"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_sweet_milk_2" }
+	initial = yes
+	inline_script = {
+		script = paragon/leader_resource_produces
+		RESOURCE = food
+		AMOUNT = 9
+	}
+	councilor_modifier = {
+		ships_upkeep_mult = -0.15
+	}
+	leader_class = { commander }
+}
+
+#丰满翘臀
+trait_plump_hips = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_plump_hips"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		ship_weapon_damage = 0.025
+		ship_weapon_range_mult = 0.025
+		ship_evasion_mult = -0.1
+	}
+	leader_class = { commander }
+	selectable_weight = @class_trait_weight
+}
+
+trait_plump_hips_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_plump_hips"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_plump_hips" }
+	initial = yes
+	councilor_modifier = {
+		ship_weapon_damage = 0.05
+		ship_weapon_range_mult = 0.05
+		ship_evasion_mult = -0.1
+	}
+	leader_class = { commander }
+}
+
+trait_plump_hips_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_plump_hips"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_plump_hips_2" }
+	initial = yes
+	councilor_modifier = {
+		ship_weapon_damage = 0.075
+		ship_weapon_range_mult = 0.075
+		ship_evasion_mult = -0.1
+	}
+	leader_class = { commander }
+}
+
+#丰满大腿
+trait_plump_thighs = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_plump_thighs"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		ship_speed_mult = 0.06
+		science_ship_survey_speed = 0.06
+	}
+	leader_class = { scientist }
+	selectable_weight = @class_trait_weight
+}
+
+trait_plump_thighs_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_plump_thighs"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_plump_thighs" }
+	initial = yes
+	councilor_modifier = {
+		ship_speed_mult = 0.12
+		science_ship_survey_speed = 0.12
+	}
+	leader_class = { scientist }
+}
+
+trait_plump_thighs_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_plump_thighs"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_plump_thighs_2" }
+	initial = yes
+	councilor_modifier = {
+		ship_speed_mult = 0.18
+		science_ship_survey_speed = 0.18
+	}
+	leader_class = { scientist }
+}
+
+#性感美腿
+trait_beautiful_legs = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_beautiful_legs"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = { species = { is_dcyh_pop = yes } }
+	initial = yes
+	councilor_modifier = {
+		all_technology_research_speed = 0.03
+		planet_jobs_physics_research_produces_mult = 0.02
+		planet_jobs_engineering_research_produces_mult = 0.02
+		planet_jobs_society_research_produces_mult = 0.02
+	}
+	leader_class = { scientist }
+	selectable_weight = @class_trait_weight
+}
+
+trait_beautiful_legs_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_beautiful_legs"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "trait_beautiful_legs" }
+	initial = yes
+	councilor_modifier = {
+		all_technology_research_speed = 0.06
+		planet_jobs_physics_research_produces_mult = 0.04
+		planet_jobs_engineering_research_produces_mult = 0.04
+		planet_jobs_society_research_produces_mult = 0.04
+	}
+	leader_class = { scientist }
+}
+
+trait_beautiful_legs_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_beautiful_legs"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "trait_beautiful_legs_2" }
+	initial = yes
+	councilor_modifier = {
+		all_technology_research_speed = 0.09
+		planet_jobs_physics_research_produces_mult = 0.06
+		planet_jobs_engineering_research_produces_mult = 0.06
+		planet_jobs_society_research_produces_mult = 0.06
+	}
+	leader_class = { scientist }
+}
+
+########################
+######SUC trait#########
+########################
+
+leader_trait_coquettish_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_coquettish_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_lust_empire = yes }
+		species = { has_trait = trait_DC_ethic_carnalism }
+		is_ruler = yes
+	}
+	initial = yes
+	councilor_modifier = {
+		country_unity_produces_mult = 0.02
+		country_trust_growth = 0.02
+		country_trade_attractiveness = 0.02
+		country_organic_trust_cap_add = 10
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_trait_queen_of_lust = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_queen_of_lust"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_lust_empire = yes }
+		species = { has_trait = trait_DC_ethic_carnalism }
+		is_ruler = yes
+	}
+	initial = yes
+	councilor_modifier = {
+		planet_jobs_slave_produces_mult = 0.02
+		country_trust_growth = 0.02
+		country_trade_attractiveness = 0.02
+		country_organic_trust_cap_add = 10
+		country_edict_fund_add = 4
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_trait_naughty_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_naughty_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		exists = From
+		From = { has_ascension_perk = ap_lust_ascension }
+		species = { has_trait = trait_DC_ethic_carnalism }
+		is_ruler = yes
+	}
+	self_modifier = {
+		leader_lifespan_add = 20
+	}
+	councilor_modifier = {
+		country_unity_produces_mult = 0.02
+		country_trust_growth = 0.02
+		country_trade_attractiveness = 0.02
+		country_organic_trust_cap_add = 10
+		country_subject_power_penalty_mult = -0.05
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_lustgod_trait_ruler_symbiosis = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_lustgod_trait_ruler_symbiosis"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		exists = From
+		From = { has_country_flag = cm_lustgod_symbiosis }
+		species = { has_trait = trait_DC_ethic_carnalism }
+		is_ruler = yes
+	}
+	immortal_leaders = yes
+	councilor_modifier = {
+		country_claim_influence_cost_mult = -0.01
+		country_unity_produces_mult = 0.04
+		country_war_exhaustion_mult = -0.02
+		country_subject_trust_cap_add = 20
+		country_edict_fund_add = 4
+		edicts_cost_mult = -0.02
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_suc_toilet_branding = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_suc_toilet_branding"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = {
+		exists = From
+		From = {
+			OR = {
+				species = { has_trait = trait_resolution_rbq }
+				has_valid_civic = civic_flirtatious_regime
+				has_valid_civic = civic_master
+				has_valid_civic = civic_appease_regulations
+				has_valid_civic = civic_penis_craving
+			}
+		}
+		is_ruler = yes
+	}
+	initial = yes
+	councilor_modifier = {
+		logistic_growth_mult = 0.025
+		country_trust_growth = 0.025
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_suc_toilet_branding_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_suc_toilet_branding"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "leader_suc_toilet_branding" }
+	initial = yes
+	councilor_modifier = {
+		logistic_growth_mult = 0.05
+		country_trust_growth = 0.05
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_suc_toilet_branding_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_suc_toilet_branding"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "leader_suc_toilet_branding_2" }
+	initial = yes
+	councilor_modifier = {
+		logistic_growth_mult = 0.075
+		country_trust_growth = 0.075
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_suc_obscene_imprinting = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_suc_obscene_imprinting"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	leader_potential_add = {
+		exists = From
+		From = { has_country_flag = suc_submit_god }
+		is_ruler = yes
+	}
+	initial = yes
+	councilor_modifier = {
+		planet_erotic_produces_mult = 0.02
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_suc_obscene_imprinting_2 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_suc_obscene_imprinting"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	replace_traits = { "leader_suc_obscene_imprinting" }
+	initial = yes
+	councilor_modifier = {
+		planet_erotic_produces_mult = 0.04
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_suc_obscene_imprinting_3 = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_suc_obscene_imprinting"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	replace_traits = { "leader_suc_obscene_imprinting_2" }
+	initial = yes
+	councilor_modifier = {
+		planet_erotic_produces_mult = 0.06
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_trait_ruler_whisper_in_the_world = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_ruler_whisper_in_the_world"
+		RARITY = paragon
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_lust_empire = yes }
+		species = { has_trait = trait_DC_ethic_carnalism }
+		is_ruler = yes
+	}
+	custom_tooltip = leader_trait_ruler_whisper_in_the_world_effect
+	initial = no
+	selectable_weight = {
+		weight = @subclass_trait_weight
+		inline_script = paragon/council_weight_mult
+	}
+	leader_class = { scientist commander official }
+}
+
+########################
+######INN trait#########
+########################
+
+leader_trait_queen_of_purity = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_queen_of_purity"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_pure_empire = yes }
+		species = { has_trait = trait_virtuous }
+		is_ruler = yes
+	}
+	initial = yes
+	councilor_modifier = {
+		country_unity_produces_mult = 0.03
+		country_trust_growth = 0.1
+		country_trade_attractiveness = 0.02
+		country_organic_trust_cap_add = 10
+	}
+	leader_class = { scientist commander official }
+}
+
+
+#神圣女皇
+leader_trait_holy_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_holy_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		exists = From
+		From = { has_country_flag = has_ap_pure_ascension }
+		species = { has_trait = trait_mind_evolution }
+		is_ruler = yes
+	}
+	self_modifier = {
+		leader_lifespan_add = 24
+	}
+	councilor_modifier = {
+		country_unity_produces_mult = 0.15
+		country_organic_trust_cap_add = 15
+		country_naval_cap_mult = 0.15
+		country_border_friction_mult = -0.3
+	}
+	leader_class = { scientist commander official }
+}
+
+#神性顶点
+leader_holylight_trait_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_holylight_trait_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { has_ascension_perk = ap_holylight_god_light }
+		species = { has_trait = trait_holylight_god_light }
+		is_ruler = yes
+	}
+	initial = no
+	immortal_leaders = yes
+	councilor_modifier = {
+		country_claim_influence_cost_mult = -0.15
+		empire_size_pops_mult = -0.05
+		empire_size_penalty_mult = -0.3
+		planetary_ascension_effect_mult = 0.3
+		planet_decision_enact_speed_mult = 0.3
+		country_war_exhaustion_mult = -0.15
+		country_subject_trust_cap_add = 25
+		country_edict_fund_add = 160
+		edicts_cost_mult = -0.15
+		leader_trait_selection_options_add = 3
+		leader_initial_skill = 1
+		negative_traits_leader = -1000
+	}
+	leader_class = { scientist commander official }
+}
+
+########################
+######TEN trait#########
+########################
+
+leader_trait_ten_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_ten_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_ten_empire = yes }
+		species = { has_trait = trait_DC_ethic_parasite_mind }
+		is_ruler = yes
+	}
+	initial = yes
+	councilor_modifier = {
+		country_energy_produces_mult = 0.04
+		country_minerals_produces_mult = 0.04
+		country_unity_produces_mult = 0.04
+		country_base_influence_produces_add = 0.2
+		country_subject_power_penalty_mult = -0.05
+		planet_stability_add = 4
+	}
+	leader_class = { scientist commander official }
+}
+
+########################
+######LBM trait#########
+########################
+
+leader_trait_lbmini_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_lbmini_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		exists = From
+		From = { has_ascension_perk = ap_lbm_lust_node }
+		species = { has_trait = trait_machine_desire_body }
+		is_ruler = yes
+	}
+	councilor_modifier = {
+		country_unity_produces_mult = 0.03
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_trait_lbmap2_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_lbmap2_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 1
+	}
+	initial = no
+	leader_potential_add = {
+		exists = From
+		From = { has_ascension_perk = ap_lbm_desire_agreement }
+		species = { has_trait = trait_lbm_scarlet_desire }
+		is_ruler = yes
+	}
+	councilor_modifier = {
+		country_energy_produces_mult = 0.02
+		country_minerals_produces_mult = 0.02
+		country_unity_produces_mult = 0.03
+		country_trust_growth = 0.04
+		country_trade_attractiveness = 0.04
+		country_organic_trust_cap_add = 12
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_trait_lbmap3_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_lbmap3_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 2
+	}
+	initial = no
+	leader_potential_add = {
+		exists = From
+		From = { has_ascension_perk = ap_lbm_full_of_pathos }
+		species = { has_trait = trait_lbm_fantastic_dance }
+		is_ruler = yes
+	}
+	councilor_modifier = {
+		country_energy_produces_mult = 0.04
+		country_minerals_produces_mult = 0.04
+		country_unity_produces_mult = 0.06
+		country_trust_growth = 0.08
+		country_trade_attractiveness = 0.08
+		country_organic_trust_cap_add = 24
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_trait_lbmap4_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_lbmap4_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = 3
+	}
+	initial = no
+	leader_potential_add = {
+		exists = From
+		From = { has_ascension_perk = ap_lbm_end_of_night }
+		species = { has_trait = trait_lbm_nice_dance }
+		is_ruler = yes
+	}
+	councilor_modifier = {
+		country_energy_produces_mult = 0.08
+		country_minerals_produces_mult = 0.08
+		country_unity_produces_mult = 0.1
+		country_trust_growth = 0.1
+		country_trade_attractiveness = 0.1
+		country_organic_trust_cap_add = 30
+	}
+	leader_class = { scientist commander official }
+}
+
+########################
+######SOS trait#########
+########################
+
+leader_trait_degenerate_future = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_degenerate_future"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_sos_empire = yes }
+		species = { has_trait = trait_DC_ethic_abstinence }
+		is_ruler = yes
+	}
+	initial = yes
+	councilor_modifier = {
+		country_energy_produces_mult = 0.04
+		country_minerals_produces_mult = 0.04
+		country_unity_produces_mult = 0.06
+		country_trust_growth = -0.04
+		country_trade_attractiveness = -0.04
+		country_organic_trust_cap_add = -20
+		country_naval_cap_mult = 0.08
+	}
+	leader_class = { scientist commander official }
+}
+
+leader_trait_debauchery_ruler = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_trait_debauchery_ruler"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_sos_empire = yes }
+		species = { has_trait = trait_Lust_Girl_Obscene_seed }
+		is_ruler = yes
+	}
+	initial = no
+	self_modifier = {
+		leader_lifespan_add = 50
+	}
+	councilor_modifier = {
+		country_energy_produces_mult = 0.07
+		country_minerals_produces_mult = 0.07
+		country_unity_produces_mult = 0.06
+		country_trust_growth = -0.08
+		country_trade_attractiveness = -0.08
+		country_organic_trust_cap_add = -40
+		country_subject_power_penalty_mult = -0.05
+	}
+	leader_class = { scientist commander official }
+}

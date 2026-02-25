@@ -1,0 +1,17 @@
+﻿l_simp_chinese:
+ councilor_ruler_white_eden:0 "$councilor_ruler$"
+ councilor_ruler_white_eden_female:0 "$councilor_ruler_female$"
+ councilor_ruler_white_eden_desc:0 ""
+
+
+ auth_bio_white_eden_cloning:0 "圣镜唱诗班"
+ auth_bio_white_eden_cloning_desc:0 "乍一看这个国家的$Magical_Girl$们彼此长相极其相似，仿佛同一个模子刻出来的量产品一般。但她们却并不因此困扰。她们说，神光无缺，因此不会在先天的骨血上厚此薄彼，但各人的苦修之路依然无法简单复刻。若你深入观察灵魂，便能从完美如镜的外表下窥见神国那精巧而繁复的分形结构的一隅。"
+ auth_bio_white_eden_cloning_tt:0 "领袖产生新的备用克隆体更频繁。克隆引发的§R劣化§!将随时间快速恢复。"
+
+ auth_bio_white_eden_mutation:0 "泛在天演"
+ auth_bio_white_eden_mutation_desc:0 "圣律自有其常，而吾化之。如果我们自居为圣光唯一的执行者和裁断者，便是犯下了傲慢的大罪，使之蒙尘。我们时刻保持着谦卑，以初诞者的童稚探索圣光在万物中的脉搏，诚然探索或许不会成功，但正确与错误的方向都是圣光的正确所在。"
+ auth_bio_white_eden_mutation_tt:0 "境内每种已殖民的原版自然星球类型使全国区划与星系规模降低2%，全国领袖获取经验增加15%。其中死寂星球也计作1种类，盖亚星球、行星圣殿与圣光环世界计作同一种类，且贡献3种类。光天神原视为独立种类，且贡献5种类。最大种类数可达到18。\n当前种类数：[Root.CG_INN_country_colony_diversity]"
+
+ auth_bio_white_eden_mutation_world_tree:0 "泛生新芽联结"
+ auth_bio_white_eden_mutation_world_tree_desc:0 "我们是花，我们是叶，我们是沃土滋养而复归沃土的果，我们是直入至高光天的茎干。求索不应限于膏腴之沃土；我们应于贫瘠的冻原赤足播种，我们要对炽热的沙漠倔强抽芽，我们须在死寂的废土倨傲绽放，这是要生长向净火所必经历的修行，直到高山、草地、深海各见有繁花盛开。"
+ auth_bio_white_eden_mutation_world_tree_tt:0 "境内每种已殖民的原版自然星球类型使§G世界树§!提供宜居度+10%，使全国在§G世界树§!存在的殖民地上的区划上限+0.5,全国人口规模-1%,并且使每200人口额外提供1个随§G世界树§!成长而变得愈发强大的高级医师岗位$INN_world_tree_priest$。其中死寂星球也计作1种类，盖亚星球、行星圣殿与圣光环世界计作同一种类，且贡献3种类。光天神原视为独立种类，且贡献5种类。最大种类数可达到18。\n当前种类数：[Root.CG_INN_country_colony_diversity]"

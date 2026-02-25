@@ -1,0 +1,86 @@
+#add_building是危险的设计
+INN_starts = {
+		###开局区块
+		add_deposit = d_beauty_heaven
+		add_deposit = d_searing_desert
+		add_deposit = d_buzzing_plains
+		add_deposit = d_rich_mountain
+		add_deposit = d_prosperous_mesa
+		add_deposit = d_submerged_ore_veins
+		add_deposit = d_ore_rich_caverns
+		add_deposit = d_mineral_striations
+		add_deposit = d_teeming_reef
+		add_deposit = d_lush_jungle
+		add_deposit = d_black_soil
+		add_deposit = d_fertile_lands
+		add_deposit = d_natural_farmland
+		add_deposit = d_dust_caverns
+		add_deposit = d_bubbling_swamp
+		add_deposit = d_crystal_forest
+		###开局区划
+		add_district_and_planet_size_if_needed_effect_amount = {
+			amount = 2
+			district = district_generator
+		}
+		add_district_and_planet_size_if_needed_effect_amount = {
+			amount = 2
+			district = district_mining
+		}
+		add_district_and_planet_size_if_needed_effect_amount = {
+			amount = 3
+			district = district_farming
+		}
+		###开局建筑
+		if = {
+			limit = { owner = { has_origin = origin_INN_world_tree } }
+			#add_building = building_world_tree_1
+			add_deposit = d_INN_world_tree_stem
+			set_planet_flag = INN_world_tree_stem_location
+			owner = {
+				start_situation = {
+					target = owner
+					type = situation_INN_world_tree_growth
+
+				}
+
+			}
+		}
+		else_if = {
+			limit = { owner = { has_origin = origin_INN_dragon_knight } }
+
+		}
+		else = {
+			remove_all_buildings = yes
+			add_building = building_capital
+
+			owner = {
+				clone_leader = {
+					target = owner.ruler
+					custom_description = pure_girl03_ruler_desc
+					effect = {
+						change_leader_portrait = "crook001"
+						set_name = pure_girl03_ruler_name
+						add_trait = {
+							trait = leader_destruction_light_trait_betrayer
+							show_message = no
+						}
+						add_trait = {
+							trait = leader_destruction_light_trait_selected_one
+							show_message = no
+						}
+						add_trait = {
+							trait = leader_destruction_light_trait_ruler
+							show_message = no
+						}
+						add_trait = {
+							trait = leader_destruction_light_trait_eternal_life
+							show_message = no
+						}
+					}
+				}
+				ruler = { save_event_target_as = ruler_will_be_killed }
+				set_leader = last_created_leader
+				event_target:ruler_will_be_killed = { kill_leader = { show_notification = no } }
+			}
+		}
+}

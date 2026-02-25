@@ -1,0 +1,528 @@
+#决议 神圣圆环（通用）
+#试图修复圣环决议错误地能在未修复的破碎之环上使用的big，30格神圣圆环实在是太biiiiiiiiiiiiiiiiig了！
+decision_pc_holylight_ring_world_project_normal = {
+	owned_planets_only = yes
+	icon = decision_prostitution_project
+	enactment_time = 3600
+	resources = {
+		category = decisions
+		cost = {
+			unity = 5000
+			energy = 10000
+			minerals = 10000
+			holylight_crystal = 5000
+			sr_christian = 1000
+		}
+	}
+	prerequisites = { "tech_pc_holylight_city" }
+	potential = {
+		is_ringworld = yes
+		NOR = {
+			is_planet_class = pc_holylight_ring_world
+			is_planet_class = pc_shattered_ring_habitable
+			has_modifier = resort_colony
+			has_modifier = penal_colony
+			has_modifier = slave_colony
+		}
+		exists = owner
+		owner = { is_pure_empire = yes }
+	}
+	allow = {
+		num_uncleared_blockers < 1
+	}
+	effect = {
+		custom_tooltip = decision_pc_holylight_ring_world_project_effects
+		custom_tooltip = decision_pc_holylight_ring_world_project_effects_short
+		hidden_effect = {
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_city }
+				variable = district_rw_city
+			}
+			divide_variable = { which = district_rw_city value = 4 }
+			floor_variable = district_rw_city
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_industrial }
+				variable = district_rw_industrial
+			}
+			divide_variable = { which = district_rw_industrial value = 4 }
+			floor_variable = district_rw_industrial
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_farming }
+				variable = district_rw_farming
+			}
+			divide_variable = { which = district_rw_farming value = 4 }
+			floor_variable = district_rw_farming
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_science }
+				variable = district_rw_science
+			}
+			divide_variable = { which = district_rw_science value = 4 }
+			floor_variable = district_rw_science
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_generator }
+				variable = district_rw_generator
+			}
+			divide_variable = { which = district_rw_generator value = 4 }
+			floor_variable = district_rw_generator
+			change_pc = pc_holylight_ring_world
+			add_deposit = d_holylight_city
+			add_district = district_holylight_ring_world_city
+			set_planet_entity = {
+				entity = "pc_holylight_ring_world"
+				graphical_culture = owner
+			}
+			while = {
+				count = district_rw_city
+				add_district = district_holylight_ring_world_city
+			}
+			while = {
+				count = district_rw_industrial
+				add_district = district_holylight_ring_world_private
+			}
+			while = {
+				count = district_rw_farming
+				add_district = district_holylight_ring_world_public
+			}
+			while = {
+				count = district_rw_science
+				add_district = district_holylight_ring_world_reserve
+			}
+			while = {
+				count = district_rw_generator
+				add_district = district_holylight_ring_world_reserve
+			}
+			validate_and_repair_planet_buildings_and_districts = yes
+			planet_event = { id = CG_inn.21 }
+		}
+	}
+	ai_weight = { weight = 1000 }
+}
+
+#决议 神圣圆环
+decision_pc_holylight_ring_world_project = {
+	owned_planets_only = yes
+	icon = decision_prostitution_project
+	enactment_time = 360
+	resources = {
+		category = decisions
+		cost = {
+			unity = 500
+			energy = 5000
+			minerals = 5000
+			holylight_crystal = 2000
+			sr_christian = 1000
+		}
+	}
+	potential = {
+		always = no
+		is_ringworld = yes
+		NOR = {
+			is_planet_class = pc_holylight_ring_world
+			is_planet_class = pc_shattered_ring_habitable
+			has_modifier = resort_colony
+			has_modifier = penal_colony
+			has_modifier = slave_colony
+		}
+		exists = owner
+		owner = {
+			has_technology = tech_pc_holylight_city
+			OR = {
+				has_modifier = inn_crusade_7
+				AND = {
+					has_origin = origin_INN_world_tree
+					#any_owned_planet = { has_building = building_world_tree_5 }
+					custom_tooltip = {
+						fail_text = "requires_fully_grown_world_tree"
+						has_country_flag = INN_world_tree_stage_5
+					}		
+				}
+			}
+		}
+	}
+	allow = {
+		num_uncleared_blockers < 1
+	}
+	effect = {
+		custom_tooltip = decision_pc_holylight_ring_world_project_effects
+		custom_tooltip = decision_pc_holylight_ring_world_project_effects_short
+		hidden_effect = {
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_city }
+				variable = district_rw_city
+			}
+			divide_variable = { which = district_rw_city value = 4 }
+			floor_variable = district_rw_city
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_industrial }
+				variable = district_rw_industrial
+			}
+			divide_variable = { which = district_rw_industrial value = 4 }
+			floor_variable = district_rw_industrial
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_farming }
+				variable = district_rw_farming
+			}
+			divide_variable = { which = district_rw_farming value = 4 }
+			floor_variable = district_rw_farming
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_science }
+				variable = district_rw_science
+			}
+			divide_variable = { which = district_rw_science value = 4 }
+			floor_variable = district_rw_science
+			export_trigger_value_to_variable = {
+				trigger = num_districts
+				parameters = { type = district_rw_generator }
+				variable = district_rw_generator
+			}
+			divide_variable = { which = district_rw_generator value = 4 }
+			floor_variable = district_rw_generator
+			change_pc = pc_holylight_ring_world
+			add_district = district_holylight_ring_world_city
+			add_deposit = d_holylight_city
+			set_planet_entity = {
+				entity = "pc_holylight_ring_world"
+				graphical_culture = owner
+			}
+			while = {
+				count = district_rw_city
+				add_district = district_holylight_ring_world_city
+			}
+			while = {
+				count = district_rw_industrial
+				add_district = district_holylight_ring_world_private
+			}
+			while = {
+				count = district_rw_farming
+				add_district = district_holylight_ring_world_public
+			}
+			while = {
+				count = district_rw_science
+				add_district = district_holylight_ring_world_reserve
+			}
+			while = {
+				count = district_rw_generator
+				add_district = district_holylight_ring_world_reserve
+			}
+			validate_and_repair_planet_buildings_and_districts = yes
+			planet_event = { id = CG_inn.21 }
+		}
+	}
+	ai_weight = { weight = 1000 }
+}
+
+#净火光天
+decision_mind_break = {
+	owned_planets_only = yes
+	icon = decision_holylight_god_unlimited
+	enactment_time = 999
+	resources = {
+		category = decisions
+		cost = {
+			influence = 99
+			unity = 9999
+			alloys = 9999
+			sr_beauty = 999
+		}
+	}
+	potential = {
+		is_planet_class = pc_holylight_flower
+		exists = owner
+		owner = { NOT = { has_country_flag = mind_break_finish } }
+	}
+	allow = {
+		owner = {
+			OR = {
+				has_modifier = inn_crusade_7
+				AND = {
+					has_origin = origin_INN_world_tree
+					#any_owned_planet = { has_building = building_world_tree_5 }
+					custom_tooltip = {
+						fail_text = "requires_fully_grown_world_tree"
+						has_country_flag = INN_world_tree_stage_5
+					}
+					
+				}
+				NOR = {
+					has_origin = origin_INN_world_tree
+					has_origin = origin_INN_dragon_knight
+				}
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = decision_mind_break_effects
+		hidden_effect = { planet_event = { id = mind_break.10 } }
+	}
+	ai_weight = { weight = 1000 }
+}
+
+#重做生长子树
+
+decision_INN_world_tree_transform = {
+	owned_planets_only = yes
+	resources = {
+		category = decisions
+		cost = {
+			food = 200
+		}
+	}
+	potential = {
+		is_colony = yes
+		NOR = {
+			has_deposit = d_INN_world_tree_stem
+			has_deposit = d_INN_world_tree_branch
+		}
+		exists = owner
+		owner = {
+			has_origin = origin_INN_world_tree
+			
+			country_has_situation = { SITUATION = situation_INN_world_tree_growth }
+
+			NOT = { has_country_flag = INN_world_tree_destory } #我决定暂且把这个司马的拼写错误留下来，留着给重定根系决议用，不然母树根没死你挪了干啥.jpg
+		}
+	}
+	effect = {
+		#add_modifier = { modifier = INN_world_son_tree_modifier }
+		#add_building = building_world_tree_0
+		add_deposit = d_INN_world_tree_branch
+		owner = {
+			country_event = { id = CG_INN_world_tree_growth.1001 }                   #触发母树生长局势+1的事件
+		}
+	}
+	ai_weight = { weight = 1000 }
+}
+
+
+#如果你损失了主根所在的星球，你可以重新造一个，但是会损失很多成长度
+#为什么我有很多子根还会损失成长度？废话，这个版本(4.0.x)你子根放附庸都不影响主根升级，主根升级还不要钱，也不需要维护费（可能到时候需要），你还不满意？
+#哇，价钱好贵啊，我前期守不住母树怎么办？你前期都能失守母树，母树表示带不动你，请自觉脱光全部衣物首饰鞋袜去淫魅魔女处土下座报道，此命令由亚空间中的母树下达，不得违抗。
+#哇，我后期很有钱，但是忘记给星球子根导致母树没地方秽土转生了怎么办？你打到后期完全不种子树居然混得风生水起，看来是母树太强了。至于你，别找淫魅魔女了，别人不喜欢这种坏掉的烂肉，叫都叫不好听，还是找播种者去吧。
+
+#此法令暂时作废：母树主根无法迁移，且开局就有对应flag，且会用事件周期性地依据flag重新添加（咕~）。母树主根地块不提供任何buff，所有的国家和星球buff都写在局势里
+decision_INN_world_tree_rerooting = {
+	owned_planets_only = yes
+	resources = {
+		category = decisions
+		cost = {
+			food = 20000
+			influence = 400
+			unity = 20000
+			holy_crystal = 20000
+		}
+	}
+	potential = {
+
+		always = no  #此法令暂时作废：母树主根无法迁移，且开局就有对应flag，且会用事件周期性地依据flag重新添加。母树主根地块不提供任何buff，所有的国家和星球buff都写在局势里
+		
+		is_colony = yes
+		has_deposit = d_INN_world_tree_branch
+		exists = owner
+		owner = {
+			has_origin = origin_INN_world_tree
+			any_owned_planet = {
+				NOT = { has_desposit = d_INN_world_tree_stem }
+
+			}
+			#NOT = { has_country_flag = INN_world_tree_destory } #我决定暂且把这个司马的拼写错误留下来，留着给重定根系决议用，不然母树根没死你挪了干啥.jpg 另，看上去并没有用上
+		}
+	}
+	effect = {
+		#add_modifier = { modifier = INN_world_son_tree_modifier }
+		#add_building = building_world_tree_0
+		add_deposit = d_INN_world_tree_stem
+		remove_deposit = d_INN_world_tree_branch
+		owner = {
+			remove_country_flag = INN_world_tree_destory  #再次强调，原始的拼写是错误的！请不要写对！
+			#trigger_event =  CG_INN_world_tree_growth.1010                   #触发母树生长度因为重定根系而损失的事件
+			#事实上我并没有找到添加“母树被摧毁”国家flag的来源，但是姑且移除之。事实上在这个新系统里，作为无法清理的星球地块，母树可皮实了，基本只要星球不吃烧玻璃特攻，母树不仅欣欣向荣，枝干还可以用来惩罚上文那些没能保护好母树的不称职的精灵，可能效果比播种者还好。
+			#并不保证烧玻璃一定能摧毁母树，事实上我记得我把母树和子树的地块都写了个类似“地貌改造后不变”的关键词，但是懒得测试了
+			#考虑到事实上无敌度比以前高得多的母树地块会给非母树国家一个很强大的干扰性的思潮修正，或许会给这类国家一个至少是移除子树的手段。
+		}
+	}
+	ai_weight = { weight = 1000 }
+}
+
+#世界树之祈祷
+#按钮已移动至局势槽，此法令废止
+decision_INN_world_tree_pray = {
+	owned_planets_only = yes
+	enactment_time = 50
+	resources = {
+		category = decisions
+		cost = {
+			influence = 50
+			food = 500
+			holylight_crystal = 50
+		}
+	}
+	potential = {
+		always = no
+
+
+		has_deposit = d_INN_world_tree_stem
+		exists = owner
+		owner = {
+			has_origin = origin_INN_world_tree
+			NOT = { any_owned_planet = { has_modifier = decision_INN_world_tree_pray_cooldown } }
+			NOT = { has_country_flag = INN_world_tree_destory }
+		}
+	}
+	effect = {
+		custom_tooltip = decision_INN_world_tree_pray.tooltip
+		hidden_effect = {
+			owner = {
+				every_owned_planet = {
+					limit = {
+						OR = {
+							#has_modifier = INN_world_tree_modifier
+							#has_modifier = INN_world_son_tree_modifier
+							has_deposit = d_INN_world_tree_stem
+							has_deposit = d_INN_world_tree_branch
+						}
+					}
+					create_pop_group = { species = owner_main_species }
+				}
+				every_subject = {
+					limit = {
+						any_owned_planet = {
+							has_holding = { holding = holding_world_tree owner = owner.overlord }
+						}
+					}
+					every_owned_planet = {
+						limit = {
+							has_holding = { holding = holding_world_tree owner = owner.overlord }
+						}
+						create_pop_group = { species = root.owner.owner_main_species }
+					}
+				}
+			}
+			add_modifier = { modifier = decision_INN_world_tree_pray_cooldown days = 900 }
+		}
+	}
+	ai_weight = { weight = 1000 }
+}
+
+#事实上我打算做一个从亚空间重新恢复母树扎根的决议，当然并不会很便宜，暂且咕咕（）
+
+
+#圣树启灵（此决议移除）
+decision_holy_tree = {
+	owned_planets_only = yes
+	enactment_time = 1
+	resources = {
+		category = decisions
+		cost = {
+			food = 999
+			minerals = 999
+			unity = 999
+			influence = 99
+		}
+	}
+	potential = { #此决议已移除！
+		#exists = owner
+		#owner = { has_valid_civic = civic_holy_tree }
+		always = no
+	}
+	allow = {
+		OR = {
+			has_building = building_holy_cathedral
+			has_building = building_holy_taiqing_palace
+		}
+		OR = {
+			has_modifier = INN_world_tree_modifier
+			has_modifier = INN_world_son_tree_modifier
+		}
+		solar_system = {
+			any_system_planet = {
+				OR = {
+					is_planet_class = pc_molten
+					is_planet_class = pc_barren
+					is_planet_class = pc_barren_cold
+					is_planet_class = pc_toxic
+					is_planet_class = pc_frozen
+				}
+			}
+			count_system_planet = {
+				limit = {
+					is_colony = yes
+					is_colonizable = yes
+				}
+				count < 4
+			}
+		}
+	}
+	effect = {
+		custom_tooltip = decision_holy_tree_effects_short
+		hidden_effect = {
+			solar_system = {
+				random_system_planet = {
+					limit = {
+						OR = {
+							is_planet_class = pc_molten
+							is_planet_class = pc_frozen
+							is_planet_class = pc_barren
+							is_planet_class = pc_barren_cold
+							is_planet_class = pc_toxic
+						}
+					}
+					if = {
+						limit = { is_planet_class = pc_molten }
+						random_list = {
+							42 = { change_pc = pc_desert }
+							42 = { change_pc = pc_arid }
+							15 = { change_pc = pc_continental }
+							1 = { change_pc = pc_gaia }
+						}
+					}
+					else_if = {
+						limit = { is_planet_class = pc_frozen }
+						random_list = {
+							32 = { change_pc = pc_alpine }
+							32 = { change_pc = pc_arctic }
+							20 = { change_pc = pc_ocean }
+							15 = { change_pc = pc_continental }
+							1 = { change_pc = pc_gaia }
+						}
+					}
+					else_if = {
+						limit = { is_planet_class = pc_barren }
+						random_list = {
+							84 = { change_pc = pc_savannah }
+							15 = { change_pc = pc_continental }
+							1 = { change_pc = pc_gaia }
+						}
+					}
+					else_if = {
+						limit = { is_planet_class = pc_barren_cold }
+						random_list = {
+							84 = { change_pc = pc_tundra }
+							15 = { change_pc = pc_continental }
+							1 = { change_pc = pc_gaia }
+						}
+					}
+					else = {
+						random_list = {
+							45 = { change_pc = pc_nuked }
+							31 = { change_pc = pc_tropical }
+							23 = { change_pc = pc_continental }
+							1 = { change_pc = pc_gaia }
+						}
+					}
+					reroll_planet = yes
+				}
+			}
+		}
+	}
+	#ai_weight = { weight = 100 }
+	ai_weight = { weight = 0 }
+}

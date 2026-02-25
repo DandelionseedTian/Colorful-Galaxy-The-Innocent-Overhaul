@@ -1,0 +1,148 @@
+#圣女视角计算拥有的非人工的原版宜居星球类型种类数，盖亚视为3种，行星圣殿和圆环圣殿视为盖亚。光天神原独立视为5种。
+#scope: country
+count_INN_country_owned_non_artificial_planet_varieties = {
+	base = 0
+
+
+	# modifier = {
+	# 	add = 100
+	# 	always = yes
+	# }
+	modifier = {
+		add = 3
+		any_owned_planet = {
+			OR = {
+				is_planet_class = pc_gaia
+				is_planet_class = pc_holylight_city
+				is_planet_class = pc_holylight_ring_world
+			}
+		}
+	}
+
+	modifier = {
+		add = 5
+		any_owned_planet = {
+			is_planet_class = pc_holylight_flower
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_continental
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_tropical
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_ocean
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_desert
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_savannah
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_arid
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_alpine
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_tundra
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_arctic
+		}
+	}
+
+	modifier = {
+		add = 1
+		any_owned_planet = {
+			is_planet_class = pc_nuked
+		}
+	}
+}
+
+
+#scope:country
+calculate_INN_world_tree_priest_jobs_per_pop = {
+	base = $INN_COUNTRY_PLANET_CLASS_DIVERSITY$
+	mult = @INN_world_tree_jobs_per_pop_per_variety
+}
+
+#scope:country
+# calculate_INN_mutation_authority_hospitality_bonus = {
+# 	base = 0
+	
+# 	modifier = {
+# 		has_origin = origin_INN_world_tree
+# 		set = @INN_mutation_auth_hospitality_for_world_tree
+# 	}
+# 	modifier = {
+# 		NOT = { has_origin = origin_INN_world_tree }
+# 		set = @INN_mutation_auth_hospitality_for_non_world_tree
+# 	}
+# }
+
+# calculate_INN_mutation_authority_districts_limit_bonus = {
+
+# 	base = $INN_COUNTRY_PLANET_CLASS_DIVERSITY$
+# 	mult = @INN_mutation_auth_districts_limit
+# }
+
+#scope:country
+calculate_INN_world_tree_priest_pop_growth_bonus = {
+	base = @INN_world_tree_priest_assembly_1
+	modifier = {
+		set = @INN_world_tree_priest_assembly_2
+		country_has_INN_world_tree_stage_4_or_greater = yes
+	}
+}
+
+
+
+CG_debug_constant = {
+	base = 18
+}
+
+# get_auth_bio_white_eden_mutation_environment_tolerance_bonus = {
+# 	base = @INN_mutation_auth_hospitality_for_non_world_tree
+# 	modifier = {
+# 		set = @INN_mutation_auth_hospitality_for_world_tree
+# 		has_origin = origin_INN_world_tree
+# 	}
+# }

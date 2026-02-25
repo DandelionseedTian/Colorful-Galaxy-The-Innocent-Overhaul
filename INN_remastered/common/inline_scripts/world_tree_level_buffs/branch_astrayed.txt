@@ -1,0 +1,11 @@
+#This is the effect tied to THE TREE DEPOSIT interfering those who try to conquer the tree-country.
+
+triggered_planet_modifier = {
+
+	potential = {
+		exists = owner
+		owner = { NOT = { has_origin = origin_INN_world_tree } }
+	}
+	pop_ethic_pacifist_attraction_mult = 1.25
+	pop_ethic_spiritualist_attraction_mult = 0.75
+}

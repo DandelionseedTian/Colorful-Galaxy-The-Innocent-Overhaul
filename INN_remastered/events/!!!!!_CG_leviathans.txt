@@ -1,0 +1,121 @@
+namespace = CG_anomaly
+
+#鮟鱇鱼
+country_event = {
+	id = CG_anomaly.263
+	title = CG_anomaly.261.name
+	desc = CG_anomaly.263.desc
+	picture = GFX_evt_CG_anomaly261
+	trackable = yes
+	is_triggered_only = yes
+	trigger = {
+		is_country_type = default
+		from = { is_country_type = guardian_cg_monkfish }
+		fromfromfrom = { has_ship_flag = cg_monkfish_ship }
+	}
+	immediate = {
+		fromfromfrom = {
+			owner = {
+				clear_global_event_target = cg_monkfish_country
+				destroy_country = yes
+			}
+		}
+		set_country_flag = cg_kill_monkfish_country
+	}
+	option = {
+		name = leviathans.1016.a
+
+
+		if = {
+			limit = {
+				can_harvest_dna = yes
+			}
+			set_country_flag = harvested_cg_monkfish_dna
+			custom_tooltip = CG_leviathan_harvested_monkfish_tt
+		}
+		if = {
+			limit = {
+				OR = {
+					has_country_flag = holylight_world_tree_leaf
+					has_country_flag = holylight_world_tree_stem
+				}
+			}
+			country_event = { id = CG_anomaly.264 }
+		}
+		else = {
+			add_monthly_resource_mult = {
+				resource = society_research
+				value = @tier4researchreward
+				min = @tier4researchmin
+				max = @tier4researchmax
+			}
+			add_monthly_resource_mult = {
+				resource = minerals
+				value = @tier2materialreward
+				min = @tier2materialmin
+				max = @tier2materialmax
+			}
+			add_monthly_resource_mult = {
+				resource = influence
+				value = @tier2influencereward
+				min = @tier2influencemin
+				max = @tier2influencemax
+			}
+		}
+	}
+	option = {
+		name = CG_anomaly.263.a
+		if = {
+			limit = { num_owned_planets > 0 }
+			generate_parade_city = yes
+			start_situation = {
+				type = leviathan_cg_celebration_opportunity
+				target = event_target:parade_city
+				effect = {
+					set_situation_flag = celebration_cg_monkfish
+					set_situation_flag = standard_unity_reward
+				}
+			}
+		}
+	}
+}
+
+#宝箱怪的末日
+country_event = {
+	id = CG_anomaly.119
+	title = CG_anomaly.119.name
+	desc = CG_anomaly.119.desc
+	picture = GFX_evt_CG_anomaly119
+	is_triggered_only = yes
+	show_sound = event_default
+	fire_only_once = yes
+	location = FromFrom
+	trigger = {
+		FromFromFrom = { is_ship_size = space_mimic_monster }
+		is_country_type = default
+	}
+	immediate = {
+		save_event_target_as = CG_anomaly119_country
+		FromFrom.solar_system = { save_event_target_as = CG_anomaly119_system }
+		observer_event = { id = CG_observer.1 }
+		every_playable_country = {
+			limit = {
+				is_ai = no
+				has_communications = root
+				NOT = { is_same_value = root }
+			}
+			country_event = { id = CG_observer.2 }
+		}
+	}
+	option = {
+		name = CG_anomaly.119.a
+		if = {
+			limit = {
+				can_harvest_dna = yes
+			}
+			set_country_flag = harvested_cg_mimic_dna
+			custom_tooltip = CG_leviathan_harvested_mimic_tt
+		}
+		hidden_effect = { set_country_flag = owned_mimic_megastructures }
+	}
+}

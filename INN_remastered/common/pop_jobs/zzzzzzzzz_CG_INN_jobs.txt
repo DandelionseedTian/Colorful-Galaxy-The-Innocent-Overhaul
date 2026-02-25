@@ -1,0 +1,2183 @@
+#世界树祭司
+#既然地块bug已经修复了，这玩意现在从初始岗位变成了变异线独占的高贵岗位了。
+#我感觉这玩意应该定义成医务工作者职业，甚至应当吃基飞传统加成，但是咕。
+INN_world_tree_priest = {
+	category = ruler
+	swappable_data = {
+		default = {
+			condition_string = RULER_JOB_TRIGGER
+			building_icon = building_purity_fountain
+			icon = healthcare #不确定是否有效
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+		is_enslaved = no
+	}
+	tags = { pop_growth pop_assembly amenities research unity }
+	possible_precalc = can_fill_ruler_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+
+	resources = {
+		category = planet_holyclergy
+		
+		upkeep = {
+			food = 7
+			consumer_goods = 0.5
+		}
+		produces = {
+			#society_research = 6
+			unity = 10
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = { country_has_INN_world_tree_stage_2_or_greater = yes }
+			}
+			holylight_crystal = 3
+			#society_research = 1
+			#unity = 1
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = { country_has_INN_world_tree_stage_3_or_greater = yes }
+			}
+			
+			sr_christian = 1.5
+			#society_research = 2
+			#unity = 2
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = { country_has_INN_world_tree_stage_4_or_greater = yes }
+			}
+			#sr_beauty = 1.25
+			#food = 2
+			#unity = 2
+			#astral_threads = 0.05
+			#minor_artifacts = 0.05
+		}
+		produces = {
+			trigger = {
+				exists = owner
+				owner = { country_has_INN_world_tree_stage_5_or_greater = yes }
+			}
+			sr_beauty = 0.1
+			#astral_threads = 1
+			#minor_artifacts = 1.5
+		}
+
+		#复制原版的基因研究员代码
+		# Job Swap - Genomic Researcher
+		produces = {
+			trigger = {
+				exists = planet
+				planet = {
+					healthcare_is_genomic_researcher_trigger = yes
+				}
+			}
+			society_research = 6
+		}
+		produces = {
+			trigger = {
+				exists = planet
+				planet = {
+					healthcare_is_genomic_researcher_trigger = yes
+				}
+				exists = owner
+				owner = {
+					has_completed_genetic_situation = yes
+				}
+			}
+			society_research = 3
+		}
+		upkeep = {
+			trigger = {
+				exists = planet
+				planet = {
+					healthcare_is_genomic_researcher_trigger = yes
+				}
+			}
+			consumer_goods = 2
+		}
+
+		
+	}
+
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			#always = yes
+			has_trait = trait_DC_ethic_asceticism
+			#exists = owner
+			#owner = { has_country_flag = INN_world_tree_stage_1 }
+		}
+		bonus_pop_growth = 1
+		#custom_tooltip = debug_world_tree_flourished_tt
+		mult = value:owner.calculate_INN_world_tree_priest_pop_growth_bonus
+	}
+	
+	planet_modifier = {
+		planet_amenities_add = 600
+		fake_pop_growth_mod = 1
+		mult = value:owner.calculate_INN_world_tree_priest_pop_growth_bonus
+	}
+
+	#抄原版基因研究员代码
+	inline_script = "world_tree_priest_output/world_tree_priest_modifiers_as_gene_empire"
+	
+
+	#抄自原版医护工作者代码
+	weight = {
+		weight = @ruler_job_weight
+		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+		modifier = {
+			factor = 0
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 2
+			owner = { has_valid_civic = civic_private_healthcare_corporate }
+		}
+		modifier = {
+			factor = 1.5
+			planet = {
+				has_branch_office = yes
+				branch_office_owner = {
+					has_valid_civic = civic_private_healthcare_corporate
+				}
+			}
+		}
+		modifier = {
+			factor = 0
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+		modifier = {
+			factor = 10
+			planet = {
+				free_amenities < 0
+				has_available_jobs = healthcare
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = ruler
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+#神谕者
+holylight_doctor = {
+	category = ruler
+	swappable_data = {
+		default = {
+			condition_string = RULER_JOB_TRIGGER
+			building_icon = building_national_cathedral
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+		is_enslaved = no
+	}
+	possible_precalc = can_fill_ruler_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 62.5
+			engineering_research = 62.5
+			society_research = 62.5
+		}
+		upkeep = {
+			sr_beauty = 1
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			physics_research = 12.5
+			engineering_research = 12.5
+			society_research = 12.5
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			sr_beauty = 0.2
+		}
+		produces = {
+			astral_threads = 8
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_astral_weave
+				}
+			}
+		}
+		produces = {
+			astral_threads = 2
+			trigger = {
+				owner = {
+					AND = {
+						has_technology = tech_holylight_god_astral_weave
+						has_origin = origin_INN_world_tree
+					}
+				}
+			}
+		}
+
+		produces = {
+			minor_artifacts = 8
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_archaeology
+				}
+			}
+		}
+		produces = {
+			minor_artifacts = 2
+			trigger = {
+				owner = {
+					AND = {
+						has_technology = tech_holylight_god_archaeology
+						has_origin = origin_INN_world_tree
+					}
+				}
+			}
+		}
+
+		# #神谕者，领谕者不需要对应建筑即可产出星界丝缕和文物，但也不会享受科研基础值提升。这些星界丝缕和文物是从虚空中获得的神谕的一部分！
+		# #星界丝缕产出
+		# produces = {
+		# 	astral_threads = 7.8125
+		# 	trigger = {
+		# 		owner = {
+		# 			check_variable = {
+		# 				which = astral_siphon_unlocked
+		# 				value >=1
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 7.8125
+		# 	trigger = {
+		# 		owner = {
+		# 			check_variable = {
+		# 				which = astral_siphon_unlocked
+		# 				value >=2
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 7.8125
+		# 	trigger = {
+		# 		owner = {
+		# 			check_variable = {
+		# 				which = astral_siphon_unlocked
+		# 				value >=3
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 1.5625
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				check_variable = {
+		# 					which = astral_siphon_unlocked
+		# 					value >=1
+		# 				}
+		# 				has_origin = origin_INN_world_tree
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 1.5625
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				check_variable = {
+		# 					which = astral_siphon_unlocked
+		# 					value >=2
+		# 				}
+		# 				has_origin = origin_INN_world_tree
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 1.5625
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				check_variable = {
+		# 					which = astral_siphon_unlocked
+		# 					value >=3
+		# 				}
+		# 				has_origin = origin_INN_world_tree
+		# 			}
+		# 		}
+		# 	}
+		# }
+
+		# #文物产出
+		# produces = {
+		# 	minor_artifacts = 7.8125
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				always = YES
+		# 				has_technology = tech_archaeostudies
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	minor_artifacts = 1.5625
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				has_origin = origin_INN_world_tree
+		# 				has_technology = tech_archaeostudies
+		# 			}
+		# 		}
+		# 	}
+		# }
+	}
+	weight = {
+		weight = @ruler_job_weight
+		mult = value:job_weights_research_modifier|JOB|holylight_doctor|
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			is_a_fool = yes
+		}
+		modifier = {
+			factor = 10
+			exists = planet
+			planet = { has_available_jobs = "holylight_doctor" }
+			is_unemployed = yes
+			is_pop_category = ruler
+		}
+		modifier = {
+			factor = 5
+			exists = planet
+			planet = { has_available_jobs = "holylight_doctor" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+	country_modifier = {
+		all_technology_research_speed = 0.03
+	}
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+###################
+# Specialist Jobs
+###################
+
+#圣光学士
+holylight_researcher = {
+	category = specialist
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_specialist_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 4
+			engineering_research = 4
+			society_research = 4
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_destruction_light } }
+			holylight_crystal = 2
+		}
+		upkeep = {
+			consumer_goods = 2
+			holylight_crystal = 1
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			physics_research = 1
+			engineering_research = 1
+			society_research = 1
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			consumer_goods = 0.5
+		}
+		produces = {
+			unity = 4
+			trigger = { planet = { colony_type = col_pure_research } }
+		}
+
+		produces = {
+			astral_threads = 2
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_astral_weave
+				}
+			}
+		}
+		produces = {
+			astral_threads = 0.5
+			trigger = {
+				owner = {
+					AND = {
+						has_technology = tech_holylight_god_astral_weave
+						has_origin = origin_INN_world_tree
+					}
+				}
+			}
+		}
+
+		produces = {
+			minor_artifacts = 2
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_archaeology
+				}
+			}
+		}
+		produces = {
+			minor_artifacts = 0.5
+			trigger = {
+				owner = {
+					AND = {
+						has_technology = tech_holylight_god_archaeology
+						has_origin = origin_INN_world_tree
+					}
+				}
+			}
+		}
+
+		# #星界丝缕产出
+		# produces = {
+		# 	trigger = {
+		# 		planet = { has_building = building_astral_siphon_1 }
+				
+		# 	}
+		# 	astral_threads = 0.5
+		# 	physics_research = 1
+		# }
+		# produces = {
+		# 	trigger = {
+		# 		planet = { has_building = building_astral_siphon_2 }
+				
+		# 	}
+		# 	astral_threads = 1
+		# 	physics_research = 2
+		# }
+		# produces = {
+		# 	trigger = {
+		# 		planet = { has_building = building_astral_siphon_3 }
+				
+		# 	}
+		# 	astral_threads = 1.5
+		# 	physics_research = 3
+		# }
+		# upkeep = {
+		# 	trigger = {
+		# 		planet = { has_building = building_astral_siphon_1 }
+				
+		# 	}
+		# 	consumer_goods =1
+		# }
+		# upkeep = {
+		# 	trigger = {
+		# 		planet = { has_building = building_astral_siphon_2 }
+				
+		# 	}
+		# 	consumer_goods =2
+		# }
+		# upkeep = {
+		# 	trigger = {
+		# 		planet = { has_building = building_astral_siphon_3 }
+				
+		# 	}
+		# 	consumer_goods =3
+		# }
+
+		# produces = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_astral_siphon_1 }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	astral_threads = 0.125
+		# 	physics_research = 0.25
+		# }
+		# produces = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_astral_siphon_2 }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	astral_threads = 0.25
+		# 	physics_research = 0.5
+		# }
+		# produces = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_astral_siphon_3 }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	astral_threads = 0.375
+		# 	physics_research = 0.75
+		# }
+		# upkeep = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_astral_siphon_1 }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	consumer_goods = 0.25
+		# }
+		# upkeep = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_astral_siphon_2 }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	consumer_goods = 0.5
+		# }
+		# upkeep = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_astral_siphon_3 }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	consumer_goods = 0.75
+		# }
+
+		# #文物产出
+		# produces = {
+		# 	trigger = {
+		# 		planet = { has_building = building_archaeostudies_faculty }
+		# 	}
+		# 	society_research = 1
+		# }
+		# produces = {
+		# 	trigger = {
+		# 		planet = {
+		# 			AND = {
+		# 				has_building = building_archaeostudies_faculty
+		# 				is_planet_class = pc_relic
+		# 			}
+		# 		}
+		# 	}
+		# 	minor_artifacts = 0.5
+		# }
+		
+		# produces = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_archaeostudies_faculty }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	society_research = 0.25
+		# }
+		# produces = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = {
+		# 				AND = {
+		# 					has_building = building_archaeostudies_faculty
+		# 					is_planet_class = pc_relic
+		# 				}
+		# 			}
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	minor_artifacts = 0.125
+		# }
+		
+		# upkeep = {
+		# 	trigger = {
+		# 		planet = { has_building = building_archaeostudies_faculty }
+		# 	}
+		# 	consumer_goods = 1
+		# }
+
+		# upkeep = {
+		# 	trigger = {
+		# 		AND = {
+		# 			planet = { has_building = building_archaeostudies_faculty }
+		# 			owner = { has_origin = origin_INN_world_tree }
+		# 		}
+		# 	}
+		# 	cunsumer_goods = 0.25
+		# }
+
+	}
+	weight = {
+		weight = @specialist_job_weight
+		mult = value:job_weights_research_modifier|JOB|holylight_researcher|
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+		modifier = {
+			factor = 0.1
+			is_a_fool = yes
+		}
+		modifier = {
+			factor = 1.1
+			is_has_pure_trait = yes
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_researcher" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+holylight_analyzer = {
+	category = specialist
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_specialist_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 4
+			engineering_research = 4
+			society_research = 4
+			unity = 4
+		}
+		upkeep = {
+			consumer_goods = 1
+			holylight_crystal = 1
+		}
+
+		produces = {
+			astral_threads = 2
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_astral_weave
+				}
+			}
+		}
+		produces = {
+			minor_artifacts = 2
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_archaeology
+				}
+			}
+		}
+	}
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			always = yes
+		}
+		pop_happiness = -0.3
+	}
+	planet_modifier = {
+		logistic_growth_mult = 0.02
+	}
+	weight = {
+		weight = @specialist_job_weight
+		mult = value:job_weights_research_modifier|JOB|holylight_analyzer|
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+		modifier = {
+			factor = 0.1
+			is_a_fool = yes
+		}
+		modifier = {
+			factor = 1.1
+			is_has_pure_trait = yes
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_analyzer" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+
+
+#圣能调控者
+holylight_worker = {
+	category = specialist
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_specialist_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			energy = 7.5
+			minerals = 5
+			food = 7.5
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			energy = 1.5
+			minerals = 1
+			food = 1.5
+		}
+		produces = {
+			trigger = { owner = { has_policy_flag = holy_control_energy_flag } }
+			energy = 3.75
+			minerals = -1.25
+			food = -1.875
+		}
+		produces = {
+			trigger = { owner = { has_policy_flag = holy_control_mineral_flag } }
+			energy = -1.875
+			minerals = 2.5
+			food = -1.875
+		}
+		produces = {
+			trigger = { owner = { has_policy_flag = holy_control_food_flag } }
+			energy = -1.875
+			minerals = -1.25
+			food = 3.75
+		}
+		produces = {
+			trigger = {
+				owner = { has_policy_flag = holy_control_auto_flag }
+				planet = {
+					OR = {
+						has_building = building_energy_grid
+						has_building = building_energy_nexus
+					}
+				}
+			}
+			energy = 3.75
+			minerals = -1.25
+			food = -1.875
+		}
+		produces = {
+			trigger = {
+				owner = { has_policy_flag = holy_control_auto_flag }
+				planet = {
+					OR = {
+						has_building = building_mineral_purification_plant
+						has_building = building_mineral_purification_hub
+					}
+				}
+			}
+			energy = -1.875
+			minerals = 2.5
+			food = -1.875
+		}
+		produces = {
+			trigger = {
+				owner = { has_policy_flag = holy_control_auto_flag }
+				planet = {
+					OR = {
+						has_building = building_food_processing_facility
+						has_building = building_food_processing_center
+					}
+				}
+			}
+			energy = -1.875
+			minerals = -1.25
+			food = 3.75
+		}
+		produces = {
+			trigger = {
+				planet = {
+					OR = {
+						has_building = building_food_processing_facility
+						has_building = building_food_processing_center
+					}
+				}
+			}
+			energy = -6
+			minerals = -4
+			food = 12
+		}
+		produces = {
+			trigger = {
+				planet = {
+					OR = {
+						has_building = building_mineral_purification_plant
+						has_building = building_mineral_purification_hub
+					}
+				}
+			}
+			energy = -6
+			minerals = 8
+			food = -6
+		}
+		produces = {
+			trigger = {
+				planet = {
+					OR = {
+						has_building = building_energy_grid
+						has_building = building_energy_nexus
+					}
+				}
+			}
+			energy = 12
+			minerals = -4
+			food = -6
+		}
+		produces = {
+			trigger = { planet = { has_building = building_energy_grid } }
+			energy = 1
+		}
+		produces = {
+			trigger = { planet = { has_building = building_energy_nexus } }
+			energy = 2
+		}
+		produces = {
+			trigger = { planet = { has_building = building_mineral_purification_plant } }
+			minerals = 1
+		}
+		produces = {
+			trigger = { planet = { has_building = building_mineral_purification_hub } }
+			minerals = 2
+		}
+		produces = {
+			trigger = { planet = { has_building = building_food_processing_facility } }
+			food = 1
+		}
+		produces = {
+			trigger = { planet = { has_building = building_food_processing_center } }
+			food = 2
+		}
+		produces = {
+			trigger = { planet = { colony_type = col_pure_produce } }
+			energy = 1
+			minerals = 1
+			food = 1
+		}
+		upkeep = {
+			holylight_crystal = 8
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			holylight_crystal = 1.5
+		}
+	}
+	weight = {
+		weight = @high_prio_specialist_job_weight
+		# low income modifier
+		modifier = {
+			factor = 1.2
+			exists = planet
+			planet = { has_available_jobs = "holylight_worker" }
+			exists = owner
+			owner = {
+				is_ai = yes
+				OR = {
+					has_monthly_income = { resource = energy value < 0 }
+					has_monthly_income = { resource = minerals value < 0 }
+					has_monthly_income = { resource = food value < 0 }
+				}
+			}
+		}
+		modifier = {
+			factor = 1.1
+			is_has_pure_trait = yes
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_worker" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+
+#领谕者（圣光研究员）
+holylight_researcher2 = {
+	category = specialist
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_specialist_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_researchers
+		produces = {
+			physics_research = 6
+			engineering_research = 6
+			society_research = 6
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			physics_research = 1.5
+			engineering_research = 1.5
+			society_research = 1.5
+		}
+		upkeep = {
+			consumer_goods = 1
+			holylight_crystal = 3
+			sr_christian = 0.5
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			consumer_goods = 0.25
+			sr_christian = 0.125
+		}
+
+		produces = {
+			astral_threads = 4
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_astral_weave
+				}
+			}
+		}
+		produces = {
+			astral_threads = 1
+			trigger = {
+				owner = {
+					AND = {
+						has_technology = tech_holylight_god_astral_weave
+						has_origin = origin_INN_world_tree
+					}
+				}
+			}
+		}
+		produces = {
+			minor_artifacts = 4
+			trigger = {
+				owner = {
+					has_technology = tech_holylight_god_archaeology
+				}
+			}
+		}
+		produces = {
+			minor_artifacts = 1
+			trigger = {
+				owner = {
+					AND = {
+						has_technology = tech_holylight_god_archaeology
+						has_origin = origin_INN_world_tree
+					}
+				}
+			}
+		}
+
+		# #神谕者，领谕者不需要对应建筑即可产出星界丝缕和文物，但也不会享受科研基础值提升。这些星界丝缕和文物是从虚空中获得的神谕的一部分！
+		# #星界丝缕产出
+		# produces = {
+		# 	astral_threads = 0.75
+		# 	trigger = {
+		# 		owner = {
+		# 			check_variable = {
+		# 				which = astral_siphon_unlocked
+		# 				value >=1
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 0.75
+		# 	trigger = {
+		# 		owner = {
+		# 			check_variable = {
+		# 				which = astral_siphon_unlocked
+		# 				value >=2
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 0.75
+		# 	trigger = {
+		# 		owner = {
+		# 			check_variable = {
+		# 				which = astral_siphon_unlocked
+		# 				value >=3
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 0.1875
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				check_variable = {
+		# 					which = astral_siphon_unlocked
+		# 					value >=1
+		# 				}
+		# 				has_origin = origin_INN_world_tree
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 0.1875
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				check_variable = {
+		# 					which = astral_siphon_unlocked
+		# 					value >=2
+		# 				}
+		# 				has_origin = origin_INN_world_tree
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	astral_threads = 0.1875
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				check_variable = {
+		# 					which = astral_siphon_unlocked
+		# 					value >=3
+		# 				}
+		# 				has_origin = origin_INN_world_tree
+		# 			}
+		# 		}
+		# 	}
+		# }
+
+		# #文物产出
+		# produces = {
+		# 	minor_artifacts = 0.75
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				always = YES
+		# 				has_technology = tech_archaeostudies
+		# 			}
+		# 		}
+		# 	}
+		# }
+		# produces = {
+		# 	minor_artifacts = 0.1875
+		# 	trigger = {
+		# 		owner = {
+		# 			AND = {
+		# 				has_origin = origin_INN_world_tree
+		# 				has_technology = tech_archaeostudies
+		# 			}
+		# 		}
+		# 	}
+		# }
+		
+	}
+	triggered_planet_modifier = {
+		planet_researchers_produces_mult = 0.01
+		planet_researchers_upkeep_mult = 0.005
+	}
+	weight = {
+		weight = @high_prio_specialist_job_weight
+		mult = value:job_weights_research_modifier|JOB|holylight_researcher2|
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+		modifier = {
+			factor = 0.1
+			is_a_fool = yes
+		}
+		modifier = {
+			factor = 1.1
+			is_has_pure_trait = yes
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_researcher2" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#苦行铸刻者
+holylight_escort = {
+	category = specialist
+	swappable_data = {
+		default = {
+			building_icon = building_national_cathedral
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_specialist_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			consumer_goods = 7.5
+			alloys = 3.75
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			consumer_goods = 1.5
+			alloys = 0.75
+		}
+		upkeep = {
+			minerals = 12
+			holylight_crystal = 3
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			minerals = 3
+			holylight_crystal = 0.25
+		}
+		produces = {
+			trigger = { planet = { has_building = building_foundry_2 } }
+			alloys = 1
+		}
+		produces = {
+			trigger = { planet = { has_building = building_foundry_3 } }
+			alloys = 1
+		}
+		upkeep = {
+			trigger = { planet = { has_building = building_foundry_2 } }
+			minerals = 2
+		}
+		upkeep = {
+			trigger = { planet = { has_building = building_foundry_3 } }
+			minerals = 2
+		}
+		produces = {
+			trigger = {
+				planet = {
+					exists = orbital_defence
+					orbital_defence = {
+						exists = starbase
+						starbase = { has_starbase_building = ring_alloys_hub }
+					}
+				}
+			}
+			alloys = 1
+		}
+		upkeep = {
+			trigger = {
+				planet = {
+					exists = orbital_defence
+					orbital_defence = {
+						exists = starbase
+						starbase = { has_starbase_building = ring_alloys_hub }
+					}
+				}
+			}
+			minerals = 2
+		}
+		produces = {
+			trigger = { planet = { has_building = building_factory_2 } }
+			consumer_goods = 1
+		}
+		produces = {
+			trigger = { planet = { has_building = building_factory_3 } }
+			consumer_goods = 1
+		}
+		upkeep = {
+			trigger = { planet = { has_building = building_factory_2 } }
+			minerals = 1
+		}
+		upkeep = {
+			trigger = { planet = { has_building = building_factory_3 } }
+			minerals = 1
+		}
+		produces = {
+			trigger = {
+				planet = {
+					exists = orbital_defence
+					orbital_defence = {
+						exists = starbase
+						starbase = { has_starbase_building = ring_consumer_goods_hub }
+					}
+				}
+			}
+			consumer_goods = 2
+		}
+		upkeep = {
+			trigger = {
+				planet = {
+					exists = orbital_defence
+					orbital_defence = {
+						exists = starbase
+						starbase = { has_starbase_building = ring_consumer_goods_hub }
+					}
+				}
+			}
+			minerals = 2
+		}
+	}
+	triggered_planet_modifier = {
+		potential = { always = yes }
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	weight = {
+		weight = @high_prio_specialist_job_weight
+		mult = value:job_weights_multiple_resources_modifier|JOB|holylight_escort|RESOURCE1|alloys|WEIGHT1|0.5|RESOURCE2|consumer_goods|WEIGHT2|0.5|
+		modifier = {
+			factor = 2
+			is_enslaved = yes
+			can_take_servant_job = no
+		}
+		# low income modifier
+		modifier = {
+			factor = 1.3
+			exists = planet
+			planet = { has_available_jobs = "holylight_escort" }
+			exists = owner
+			owner = {
+				is_ai = yes
+				has_monthly_income = { resource = consumer_goods value < 5 }
+			}
+		}
+		modifier = {
+			factor = 1.1
+			is_has_pure_trait = yes
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_escort" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#圣柜看护者
+holylight_god_guard = {
+	category = ruler
+	swappable_data = {
+		default = {
+			condition_string = RULER_JOB_TRIGGER
+			building_icon = building_purity_fountain
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_ruler_job
+	possible = {
+		has_trait = trait_DC_ethic_asceticism
+		is_has_lust_trait = no
+	}
+	resources = {
+		category = planet_holyclergy
+	}
+	country_modifier = {
+		country_naval_cap_add = 5
+		ship_fire_rate_mult = 0.01
+		ship_weapon_damage = 0.01
+	}
+	weight = {
+		weight = @ruler_job_weight
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_god_guard" }
+			is_unemployed = yes
+			is_pop_category = ruler
+		}
+	}
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = ruler
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#蒙恩者
+holylight_god_grace = {
+	category = ruler
+	swappable_data = {
+		default = {
+			condition_string = RULER_JOB_TRIGGER
+			building_icon = building_purity_fountain
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_ruler_job
+	possible = {
+		has_trait = trait_DC_ethic_asceticism
+		is_has_lust_trait = no
+	}
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			energy = 3
+			food = 3
+			minerals = 2
+			physics_research = 4
+			society_research = 4
+			engineering_research = 4
+		}
+	}
+	country_modifier = {
+		planet_jobs_energy_produces_mult = 0.02
+		planet_jobs_food_produces_mult = 0.02
+		planet_jobs_minerals_produces_mult = 0.02
+		planet_jobs_physics_research_produces_mult = 0.01
+		planet_jobs_society_research_produces_mult = 0.01
+		planet_jobs_engineering_research_produces_mult = 0.01
+		logistic_growth_mult = 0.005
+	}
+	weight = {
+		weight = @ruler_job_weight
+		mult = value:job_weights_research_modifier|JOB|holylight_god_grace|
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_god_grace" }
+			is_unemployed = yes
+			is_pop_category = ruler
+		}
+	}
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = ruler
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#火祭司仪
+holylight_god_priest = {
+	category = ruler
+	swappable_data = {
+		default = {
+			condition_string = RULER_JOB_TRIGGER
+			building_icon = building_purity_fountain
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_ruler_job
+	possible = {
+		has_trait = trait_DC_ethic_asceticism
+		is_has_lust_trait = no
+	}
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			alloys = 2
+			consumer_goods = 4
+		}
+	}
+	country_modifier = {
+		planet_jobs_alloys_produces_mult = 0.02
+		planet_jobs_consumer_goods_produces_mult = 0.02
+		planet_jobs_exotic_gases_produces_mult = 0.02
+		planet_jobs_rare_crystals_produces_mult = 0.02
+		planet_jobs_volatile_motes_produces_mult = 0.02
+	}
+	weight = {
+		weight = @ruler_job_weight
+		mult = value:job_weights_multiple_resources_modifier|JOB|holylight_god_priest|RESOURCE1|alloys|WEIGHT1|0.5|RESOURCE2|consumer_goods|WEIGHT2|0.5|
+		modifier = {
+			factor = 2
+			is_enslaved = yes
+			can_take_servant_job = no
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_god_priest" }
+			is_unemployed = yes
+			is_pop_category = ruler
+		}
+	}
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = ruler
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#圣咏诗班
+holylight_god_singer = {
+	category = ruler
+	swappable_data = {
+		default = {
+			condition_string = RULER_JOB_TRIGGER
+			building_icon = building_purity_fountain
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_RULER_job
+	possible = {
+		has_trait = trait_DC_ethic_asceticism
+		is_has_lust_trait = no
+	}
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			sr_beauty = 0.5
+			sr_christian = 0.5
+			holylight_crystal = 2
+		}
+		produces = {
+			sr_beauty = 0.15
+			trigger = { owner = { has_origin = origin_INN_dragon_knight } }
+		}
+	}
+	planet_modifier = {
+		planet_jobs_sr_beauty_produces_mult = 0.01
+		planet_jobs_sr_christian_produces_mult = 0.01
+		planet_jobs_holylight_crystal_produces_mult = 0.01
+	}
+	weight = {
+		weight = @ruler_job_weight
+		mult = value:job_weights_modifier|JOB|holylight_god_singer|RESOURCE|sr_beauty|
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holylight_god_singer" }
+			is_unemployed = yes
+			is_pop_category = ruler
+		}
+	}
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = ruler
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+###################
+# Basic Jobs
+###################
+#修女
+holy_sister = {
+	category = worker
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_worker_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	triggered_planet_modifier = {
+		potential = { always = yes }
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			unity = 5
+			holylight_crystal = 1.25
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			unity = 1
+			holylight_crystal = 0.25
+		}
+		produces = {
+			trigger = {
+				planet = {
+					OR = {
+						is_planet_class = pc_holylight_city
+						is_planet_class = pc_holylight_ring_world
+					}
+				}
+			}
+			unity = -5
+			holylight_crystal = 3.5
+		}
+		produces = {
+			trigger = {
+				owner = { has_origin = origin_INN_world_tree }
+				planet = {
+					OR = {
+						is_planet_class = pc_holylight_city
+						is_planet_class = pc_holylight_ring_world
+					}
+				}
+			}
+			unity = -1
+			holylight_crystal = 1
+		}
+		produces = {
+			unity = -1
+			trigger = { planet = { is_planet_class = pc_nuked } }
+		}
+		upkeep = {
+			consumer_goods = 2
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			consumer_goods = 0.5
+		}
+	}
+	weight = {
+		weight = @specialist_job_weight
+		mult = value:job_weights_modifier|JOB|holy_sister|RESOURCE|unity|
+	}
+	promotion = {
+		time = @standard_promotion_time
+		effect = {
+			pop_amount_change_category = {
+				CATEGORY = worker
+				AMOUNT = local_pop_amount
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+holy_friar = {
+	category = worker
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_worker_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	triggered_planet_modifier = {
+		potential = { always = yes }
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	country_modifier = {
+		command_limit_add = 2
+		country_naval_cap_add = 2
+	}
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			unity = 4
+			holylight_crystal = 3.25
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			unity = 1
+			holylight_crystal = 0.25
+		}
+		produces = {
+			trigger = {
+				planet = {
+					OR = {
+						is_planet_class = pc_holylight_city
+						is_planet_class = pc_holylight_ring_world
+					}
+				}
+			}
+			unity = -4
+			holylight_crystal = 3.5
+		}
+		produces = {
+			trigger = {
+				owner = { has_origin = origin_INN_world_tree }
+				planet = {
+					OR = {
+						is_planet_class = pc_holylight_city
+						is_planet_class = pc_holylight_ring_world
+					}
+				}
+			}
+			unity = -1
+			holylight_crystal = 2
+		}
+		produces = {
+			unity = -1
+			trigger = { planet = { is_planet_class = pc_nuked } }
+		}
+		upkeep = {
+			consumer_goods = 2
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			consumer_goods = 0.5
+		}
+	}
+	weight = {
+		weight = @specialist_job_weight
+		mult = value:job_weights_modifier|JOB|holy_friar|RESOURCE|unity|
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#圣光传教士
+holylight_missionary = {
+	category = worker
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_worker_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			unity = 5
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			unity = 1
+		}
+	}
+	planet_modifier = {
+		pop_ethic_spiritualist_attraction_mult = 0.25
+	}
+	weight = {
+		weight = @worker_job_weight
+		mult = value:job_weights_modifier|JOB|holylight_missionary|RESOURCE|unity|
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#圣光警备队
+holylight_garrison = {
+	category = worker
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_worker_job
+	possible = {
+		can_fill_cg_holylight_jobs = yes
+	}
+	country_modifier = {
+		country_naval_cap_add = 18
+	}
+	triggered_country_modifier = {
+		potential = { owner = { has_technology = "tech_ground_defense_planning" } }
+		modifier = {
+			country_naval_cap_add = 2
+		}
+	}
+	planet_modifier = {
+		planet_crime_add = -50
+		planet_defense_armies_add = 10
+	}
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			trigger = { owner = { has_valid_civic = civic_citizen_service } }
+			unity = 2
+		}
+	}
+	triggered_planet_modifier = {
+		potential = { planet = { has_modifier = martial_law } }
+		modifier = {
+			planet_stability_add = 5
+		}
+	}
+	weight = {
+		weight = @high_prio_specialist_job_weight
+		modifier = {
+			factor = 10
+			planet = { planet_crime > 15 }
+		}
+		modifier = {
+			factor = 0.01
+			planet = { planet_crime <= 15 }
+		}
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 10
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_military }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#魅魔受训者
+succubus_student = {
+	category = worker
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			icon = holy_sister
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_worker_job
+	possible = { is_species_class = Magical_Bitch }
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			unity = 2
+			energy = 1.5
+			minerals = 1.5
+			food = 1.5
+		}
+	}
+	weight = {
+		weight = @worker_job_weight
+		mult = value:job_weights_modifier|JOB|succubus_student|RESOURCE|unity|
+	}
+
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+holylight_useless = {
+	category = worker
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_worker_job
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = { always = yes }
+		pop_happiness = -0.9
+		bonus_pop_growth = 2
+	}
+	triggered_planet_modifier = {
+		fake_pop_growth_mod = 2
+	}
+	planet_modifier = {
+		logistic_growth_mult = 0.03
+	}
+	resources = {
+		category = planet_holyclergy
+		upkeep = {
+			food = 2
+		}
+	}
+	weight = {
+		weight = @high_prio_specialist_job_weight
+	}
+	inline_script = "jobs/automodding_priority_holyclergy"
+}
+
+#圣光教母
+holy_mother = {
+	category = specialist
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+	possible_precalc = can_fill_specialist_job
+	possible = {
+		can_fill_cg_holylight_jobs = yes
+	}
+	triggered_planet_modifier = {
+		potential = { always = yes }
+		planet_amenities_add = 300
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	resources = {
+		category = planet_holyclergy
+		produces = {
+			sr_christian = 2.5
+		}
+		upkeep = {
+			energy = 3
+			holylight_crystal = 1
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			sr_christian = 0.5
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			energy = 0.75
+			holylight_crystal = 0.25
+		}
+	}
+	weight = {
+		weight = @high_prio_specialist_job_weight
+		mult = value:job_weights_modifier|JOB|holy_mother|RESOURCE|sr_christian|
+		modifier = {
+			factor = 1.3
+			exists = planet
+			planet = { has_available_jobs = "holy_mother" }
+			exists = owner
+			owner = {
+				is_ai = yes
+				has_monthly_income = { resource = sr_christian value < 5 }
+			}
+		}
+		modifier = {
+			factor = 3
+			exists = planet
+			planet = { has_available_jobs = "holy_mother" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+	inline_script = "jobs/automodding_priority_beauty"
+}
+
+
+#圣女黄毛教师
+beauty_teacher2 = {
+	category = specialist
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			icon = beauty_teacher
+			building_icon = building_beauty_college
+		}
+	}
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+		is_enslaved = no
+	}
+	possible_precalc = can_fill_specialist_job
+	possible = { can_fill_cg_holylight_jobs = yes }
+	resources = {
+		category = planet_beauty
+		produces = {
+			sr_beauty = 1.25
+		}
+		produces = {
+			trigger = { owner = { has_valid_civic = civic_systematic_cultivation } }
+			sr_beauty = 1
+			sr_christian = 1
+		}
+		upkeep = {
+			consumer_goods = 50
+		}
+		upkeep = {
+			trigger = { owner = { has_valid_civic = civic_systematic_cultivation } }
+			consumer_goods = 50
+		}
+		produces = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			sr_beauty = 0.25
+		}
+		upkeep = {
+			trigger = { owner = { has_origin = origin_INN_world_tree } }
+			consumer_goods = 12.5
+		}
+	}
+	triggered_planet_modifier = {
+		potential = {
+			owner_main_species = {
+				OR = {
+					has_trait = trait_charismatic
+					has_trait = trait_cute_appearance
+					has_trait = trait_clever_beauty
+					has_trait = trait_beautiful
+					has_trait = trait_virtuous
+				}
+				NOT = { has_trait = trait_repugnant }
+			}
+		}
+		planet_amenities_add = 1000
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			owner_main_species = {
+				NOR = {
+					has_trait = trait_charismatic
+					has_trait = trait_cute_appearance
+					has_trait = trait_clever_beauty
+					has_trait = trait_beautiful
+					has_trait = trait_virtuous
+				}
+			}
+		}
+		planet_amenities_add = 100
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	weight = {
+		weight = @high_prio_specialist_job_weight
+		mult = value:job_weights_modifier|JOB|beauty_teacher2|RESOURCE|sr_beauty|
+		modifier = {
+			factor = 1.3
+			OR = {
+				has_trait = trait_charismatic
+				has_trait = trait_cute_appearance
+				has_trait = trait_clever_beauty
+				has_trait = trait_beautiful
+				has_trait = trait_virtuous
+			}
+		}
+		modifier = {
+			factor = 0.9
+			OR = {
+				has_trait = trait_repugnant
+				has_trait = trait_frigid
+			}
+		}
+		modifier = {
+			factor = 10
+			exists = planet
+			planet = { has_available_jobs = "holylight_bishop" }
+			is_unemployed = yes
+			is_pop_category = ruler
+		}
+		modifier = {
+			factor = 5
+			exists = planet
+			planet = { has_available_jobs = "holylight_bishop" }
+			is_unemployed = yes
+			is_pop_category = specialist
+		}
+	}
+	inline_script = "jobs/automodding_priority_beauty"
+}

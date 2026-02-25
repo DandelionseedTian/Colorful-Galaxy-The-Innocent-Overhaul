@@ -1,0 +1,21 @@
+﻿l_simp_chinese:
+ zone_holylight_city:0 "圣殿"
+ zone_holylight_city_desc:0 "$district_holylight_city_desc$"
+
+ zone_INN_industrial:0 "微光工艺综合体"
+ zone_INN_industrial_desc:0 "$zone_holylight_foundry_desc$"
+ zone_INN_industrial_urban:0 "$zone_holylight_foundry$"
+ zone_INN_industrial_urban_desc:0 "$zone_holylight_foundry_desc$"
+
+ zone_INN_research:0 "经院"
+ zone_INN_research_desc:0 "$zone_holylight_research_desc$"
+ zone_INN_research_urban:0 "$zone_holylight_research$"
+ zone_INN_research_urban_desc:0 "$zone_holylight_research_desc$"
+
+ zone_INN_holylight_crystal_arcology:0 "圣事大堂"
+ zone_INN_holylight_crystal_arcology_desc:0 "$district_holylight_public_desc$"
+
+ zone_INN_sr:0 "修行社区"
+ zone_INN_sr_desc:0 "$district_holylight_private_desc$"
+ zone_INN_sr_urban:0 "修行社区"
+ zone_INN_sr_urban_desc:0 "$district_holylight_private_desc$"

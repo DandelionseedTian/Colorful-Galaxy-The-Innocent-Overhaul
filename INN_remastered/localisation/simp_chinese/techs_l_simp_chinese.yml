@@ -1,0 +1,8 @@
+﻿l_simp_chinese:
+ tech_holylight_god_astral_weave:0 "织星列轨"
+ tech_holylight_god_astral_weave_desc:0 "我们的灵知遨游星海，哪怕是最细微的时间织构都不再能避免被我们洞悉。"
+ tech_holylight_god_astral_weave_effect:0 "每100个$holylight_doctor$、$holylight_researcher2$、$holylight_researcher$、$holylight_analyzer$将各自产出8、4、2、2点$astral_threads$。"
+
+ tech_holylight_god_archaeology:0 "沧桑秉目"
+ tech_holylight_god_archaeology_desc:0 "万古沧桑，观于一粟。往昔兴衰，鉴于一手。"
+ tech_holylight_god_archaeology_effect:0 "每100个$holylight_doctor$、$holylight_researcher2$、$holylight_researcher$、$holylight_analyzer$将各自产出8、4、2、2点$minor_artifacts$。"

@@ -1,0 +1,530 @@
+#####################
+# Admiral Traits  # 
+#####################
+#晨星之光
+leader_trait_valkyrie_admiral = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_valkyrie_admiral"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_pure_empire = yes }
+		species = { has_trait = trait_DC_ethic_asceticism }
+	}
+	initial = yes
+	fleet_modifier = {
+		ship_weapon_damage = 0.1
+		ship_fire_rate_mult = 0.1
+		ship_tracking_mult = 0.15
+		ship_speed_mult = 0.2
+		ship_experience_gain_mult = 0.25
+	}
+	leader_class = { commander }
+}
+
+#黑玫瑰
+#此特质已移出随机池
+leader_trait_valkyrie_overlord = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_valkyrie_overlord"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_country_flag = has_ap_pure_ascension }
+		species = { has_trait = trait_mind_evolution }
+	}
+	self_modifier = {
+		leader_lifespan_add = 100
+	}
+	fleet_modifier = {
+		ship_weapon_damage = 0.1
+		ship_fire_rate_mult = 0.1
+	}
+	leader_class = { commander }
+}
+
+#狂热者提督
+leader_trait_zealot_admiral = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_zealot_admiral"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { has_technology = tech_heretic_salvation }
+		species = { has_trait = trait_DC_ethic_asceticism }
+	}
+	initial = no
+	fleet_modifier = {
+		ship_weapon_damage = 0.15
+		ship_shield_mult = -0.15
+		ship_fire_rate_mult = 0.15
+		ship_accuracy_mult = 0.15
+		ship_evasion_mult = -0.2
+		ship_armor_damage_mult = 0.15
+		ship_speed_mult = 0.1
+		ship_disengage_chance_mult = -1
+	}
+	leader_class = { commander }
+}
+
+#战女神
+leader_trait_valkyrie_general = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_valkyrie_general"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_pure_empire = yes }
+		species = { has_trait = trait_DC_ethic_asceticism }
+	}
+	initial = yes
+	army_modifier = {
+		army_morale = 0.5
+		army_damage_mult = 0.2
+		army_morale_damage_mult = 0.2
+		army_collateral_damage_mult = 0.2
+		armies_upkeep_mult = -0.1
+	}
+	leader_class = { commander }
+}
+
+#女武神之主
+#此特质已移出随机池
+leader_trait_valkyrie_lord = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_trait_valkyrie_lord"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_country_flag = has_ap_pure_ascension }
+		species = { has_trait = trait_mind_evolution }
+	}
+	self_modifier = {
+		leader_lifespan_add = 150
+	}
+	army_modifier = {
+		army_health = 0.25
+		army_morale = 0.5
+		army_damage_mult = 0.25
+		army_morale_damage_mult = 0.5
+		armies_upkeep_mult = -0.15
+		army_experience_gain_mult = 0.5
+	}
+	leader_class = { commander }
+}
+
+#纯洁总督
+leader_trait_pure_governor = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_pure_governor"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_pure_empire = yes }
+		species = { has_trait = trait_DC_ethic_asceticism }
+	}
+	initial = yes
+	planet_modifier = {
+		planet_jobs_worker_produces_mult = 0.05
+		planet_jobs_specialist_produces_mult = 0.05
+		armies_cost_mult = -0.15
+		planet_buildings_cost_mult = -0.1
+		planet_districts_cost_mult = -0.1
+		planet_building_build_speed_mult = 0.1
+		deposit_blockers_cost_mult = -0.1
+		planet_clear_blocker_time_mult = -0.1
+	}
+	sector_modifier = {
+		planet_jobs_worker_produces_mult = 0.025
+		planet_jobs_specialist_produces_mult = 0.025
+		armies_cost_mult = -0.075
+		planet_buildings_cost_mult = -0.05
+		planet_districts_cost_mult = -0.05
+		planet_building_build_speed_mult = 0.05
+		deposit_blockers_cost_mult = -0.05
+		planet_clear_blocker_time_mult = -0.05
+	}
+	leader_class = { official }
+}
+
+#神圣卫戍官
+#此特质已移出随机池
+leader_trait_holy_governor = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_holy_governor"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_country_flag = has_ap_pure_ascension }
+		species = { has_trait = trait_mind_evolution }
+	}
+	self_modifier = {
+		leader_lifespan_add = 100
+	}
+	planet_modifier = {
+		planet_stability_add = 5
+		planet_building_build_speed_mult = 0.1
+		starbase_shipyard_build_speed_mult = 0.1
+		shipclass_military_station_build_speed_mult = 0.1
+	}
+	sector_modifier = {
+		planet_stability_add = 2.5
+		planet_building_build_speed_mult = 0.05
+		starbase_shipyard_build_speed_mult = 0.05
+		shipclass_military_station_build_speed_mult = 0.05
+	}
+	leader_class = { official }
+}
+
+#####飞升改造特质#####
+leader_trait_zealot_governor = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_trait_zealot_governor"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { has_technology = tech_heretic_salvation }
+		species = {
+			OR = {
+				has_trait = trait_heartless_shojo
+				has_trait = trait_DC_ethic_asceticism
+			}
+		}
+	}
+	initial = yes
+	planet_modifier = {
+		planet_holyclergy_produces_mult = 0.05
+		planet_jobs_physics_research_produces_mult = -0.05
+		planet_jobs_engineering_research_produces_mult = -0.05
+		planet_jobs_society_research_produces_mult = -0.05
+	}
+	sector_modifier = {
+		planet_holyclergy_produces_mult = 0.025
+		planet_jobs_physics_research_produces_mult = -0.025
+		planet_jobs_engineering_research_produces_mult = -0.025
+		planet_jobs_society_research_produces_mult = -0.025
+	}
+	leader_class = { official }
+}
+
+#纯洁学者
+leader_trait_innocent_scientist = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_innocent_scientist"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		exists = From
+		From = { is_pure_empire = yes }
+		species = { has_trait = trait_DC_ethic_asceticism }
+	}
+	initial = yes
+	modifier = {
+		science_ship_survey_speed = 0.2
+		ship_anomaly_generation_chance_mult = 0.15
+		ship_anomaly_research_speed_mult = 0.25
+		ship_anomaly_fail_risk = -0.1
+	}
+	leader_class = { scientist }
+}
+
+#神圣治学官
+#此特质已移出随机池
+leader_trait_holy_scientist = {
+	initial = no
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_holy_scientist"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_country_flag = has_ap_pure_ascension }
+		species = { has_trait = trait_mind_evolution }
+	}
+	self_modifier = {
+		leader_lifespan_add = 50
+	}
+	councilor_modifier = {
+		all_technology_research_speed = 0.05
+		category_holy_research_speed_mult = 0.05
+	}
+	leader_class = { scientist }
+}
+
+##################### 改造随机特质 #####################
+#狂热者科学家1
+leader_trait_zealot_scientist1 = {
+	leader_potential_add = {
+		exists = From
+		From = { has_technology = tech_heretic_salvation }
+		species = { has_trait = trait_DC_ethic_asceticism }
+	}
+	initial = yes
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_trait_zealot_scientist1"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	self_modifier = {
+		leader_lifespan_add = 20
+		species_leader_exp_gain = -0.25
+	}
+	councilor_modifier = {
+		all_technology_research_speed = 0.1
+	}
+	leader_class = { scientist }
+}
+
+#海军将领特质——示圣者
+#此特质已移出随机池并弃用
+leader_holylight_trait_admiral = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_holylight_trait_admiral"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_ascension_perk = ap_holylight_god_light }
+		species = { has_trait = trait_holylight_god_light }
+	}
+	immortal_leaders = yes
+	fleet_modifier = {
+		ship_weapon_damage = 0.2
+		ship_fire_rate_mult = 0.15
+		ship_speed_mult = 0.15
+		ship_disengage_chance_mult = 0.3
+		ship_sensor_range_add = 1
+		ship_hyperlane_range_add = 1
+		ships_upkeep_mult = -0.1
+	}
+	leader_class = { commander }
+}
+
+#陆军将领特质————似神者
+#此特质已移出随机池并弃用
+leader_holylight_trait_general = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_holylight_trait_general"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_ascension_perk = ap_holylight_god_light }
+		species = { has_trait = trait_holylight_god_light }
+	}
+	immortal_leaders = yes
+	army_modifier = {
+		army_health = 0.3
+		army_morale = 0.3
+		army_damage_mult = 0.3
+		army_morale_damage_mult = 0.3
+		army_experience_gain_mult = 1
+	}
+	leader_class = { commander }
+}
+
+#总督特质——守座者
+#此特质已移出随机池并弃用
+leader_holylight_trait_governor = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_holylight_trait_governor"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_ascension_perk = ap_holylight_god_light }
+		species = { has_trait = trait_holylight_god_light }
+	}
+	immortal_leaders = yes
+	planet_modifier = {
+		planet_jobs_produces_mult = 0.05
+		planet_stability_add = 5
+		planet_crime_mult = -0.15
+		planet_building_build_speed_mult = 0.15
+		starbase_building_build_speed_mult = 0.15
+		starbase_module_build_speed_mult = 0.15
+	}
+	leader_class = { official }
+}
+
+#科学家特质——传热者
+#此特质已移出随机池并弃用
+leader_holylight_trait_scientist = {
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_holylight_trait_scientist"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = {
+		always = no
+		exists = From
+		From = { has_ascension_perk = ap_holylight_god_light }
+		species = { has_trait = trait_holylight_god_light }
+	}
+	immortal_leaders = yes
+	councilor_modifier = {
+		all_technology_research_speed = 0.05
+		science_ship_survey_speed = 0.1
+		category_holylight_research_speed_mult = 0.1
+		ship_anomaly_generation_chance_mult = 0.1
+		ship_anomaly_research_speed_mult = 0.1
+		ship_anomaly_fail_risk = -0.1
+		ship_archaeological_site_excavation_speed_mult = 0.1
+	}
+	leader_class = { scientist }
+}
+
+leader_destruction_light_trait_betrayer = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_destruction_light_trait_betrayer"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = { always = no }
+	councilor_modifier = {
+		category_holy_draw_chance_mult = 0.1
+	}
+	background_icon = "GFX_leader_background_destiny_1"
+	leader_class = { scientist official commander }
+}
+
+leader_destruction_light_trait_selected_one = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_destruction_light_trait_selected_one"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = { always = no }
+	councilor_modifier = {
+		planet_jobs_holylight_crystal_produces_mult = 0.1
+	}
+	background_icon = "GFX_leader_background_destiny_1"
+	leader_class = { scientist official commander }
+}
+
+leader_destruction_light_trait_ruler = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_destruction_light_trait_ruler"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = { always = no }
+	councilor_modifier = {
+		planet_stability_add = 20
+		planet_crime_add = -20
+	}
+	custom_tooltip_with_modifiers = leader_destruction_light_trait_ruler_effect
+	background_icon = "GFX_leader_background_destiny_1"
+	leader_class = { scientist official commander }
+}
+
+leader_destruction_light_trait_eternal_life = {
+	leader_trait_type = destiny
+	inline_script = {
+		script = trait/cg_icon
+		CLASS = leader
+		ICON = "GFX_leader_destruction_light_trait_eternal_life"
+		RARITY = paragon
+		COUNCIL = yes
+		TIER = none
+	}
+	initial = no
+	leader_potential_add = { always = no }
+	custom_tooltip_with_modifiers = leader_destruction_light_trait_eternal_life_effect
+	background_icon = "GFX_leader_background_destiny_1"
+	leader_class = { scientist official commander }
+}

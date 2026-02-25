@@ -1,0 +1,224 @@
+#更新圣女的领袖技能
+
+
+#scope: leader
+dispel_all_INN_unique_leader_traits = {
+	
+	remove_trait = leader_holylight_subclass_commander_admiral
+	remove_trait = leader_holylight_subclass_commander_general
+	remove_trait = leader_holylight_subclass_commander_councilor
+	remove_trait = leader_holylight_subclass_commander_governor
+	remove_trait = leader_holylight_subclass_official_delegate
+	remove_trait = leader_holylight_subclass_official_diplomacy_councilor
+	remove_trait = leader_holylight_subclass_official_economy_councilor
+	remove_trait = leader_holylight_subclass_official_governor
+	remove_trait = leader_holylight_subclass_scientist_councilor
+	remove_trait = leader_holylight_subclass_scientist_explorer
+	remove_trait = leader_holylight_subclass_scientist_governor
+	remove_trait = leader_holylight_subclass_scientist_scholar
+	#################
+
+	remove_trait = leader_trait_valkyrie_overlord #这是特莉亚头，管海军
+	remove_trait = leader_trait_valkyrie_lord #这是奥丁头，管陆军
+	remove_trait = leader_trait_holy_governor
+	remove_trait = leader_trait_holy_scientist
+	#上面的命名法给人带来困扰，请大家不要学！
+}
+
+
+#scope:leader
+INN_leader_trait_update = {
+	
+	if = {
+		limit = {
+			exists = owner
+
+		}
+		owner = {
+			save_event_target_as = LEADER_COUNTRY
+		}
+	}
+	if = {
+		limit = {
+			exists = species
+		}
+		species = {
+			save_event_target_as = LEADER_SPECIES
+		}
+	}
+
+	#虽然可能多此一举，检测一下某些不合法的（半）铁疙瘩总是没错的吧，除非你整出了圣光统合电路
+	if = {
+		limit = {
+			exists = THIS
+			#exists = event_target:LEADER_SPECIES
+			THIS = {
+				OR = {
+					has_trait = leader_trait_cyborg
+					has_trait = leader_trait_limited_cyborg
+					has_trait = leader_trait_ritualistic_implants_cyborg
+					has_trait = leader_trait_synthetic
+				}
+			}
+		}
+		THIS = {
+			dispel_all_INN_unique_leader_traits = yes
+		}
+	}
+
+	
+	#低级飞升技能，出门点击就送，按照类别给
+
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					exists = THIS.owner
+					THIS.owner = {
+						has_country_flag = has_ap_pure_ascension
+					}
+					exists = THIS.species
+					THIS.species = {
+						has_trait = trait_mind_evolution
+					}					
+				}
+				OR = {
+					always = no
+					#has_trait = leader_trait_admiral_star_dc_leader
+					#has_trait = leader_trait_governor_star_dc_leader
+					#has_trait = leader_trait_scientist_star_dc_leader
+				}
+			}
+			
+		}
+		THIS = {
+			if = {
+				limit = {
+					leader_class = commander
+				}
+				add_trait = {
+					trait = leader_trait_valkyrie_overlord
+				}
+				add_trait = {
+					trait = leader_trait_valkyrie_lord
+				}
+			}
+			else_if = {
+				limit = {
+					leader_class = official
+				}
+				add_trait = {
+					trait = leader_trait_holy_governor
+				}
+			}
+			else_if = {
+				limit = {
+					leader_class = scientist
+				}
+				add_trait = {
+					trait = leader_trait_holy_scientist
+				}
+			}
+			if = {
+				limit = {
+					is_ruler = yes
+				}
+				add_trait = { trait = leader_trait_holy_ruler }
+			}
+		}
+	}
+
+
+
+	#高级飞升技能，和老练一起赠送，记得检测老练特质
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					exists = THIS.owner
+					exists = THIS.species
+					THIS.owner = {
+						has_ascension_perk = ap_holylight_god_light
+					}
+					THIS.species = {
+						has_trait = trait_holylight_god_light
+					}
+				}
+				OR = {
+					always = no
+					#has_trait = leader_trait_admiral_star_dc_leader
+					#has_trait = leader_trait_governor_star_dc_leader
+					#has_trait = leader_trait_scientist_star_dc_leader
+				}
+			}
+			
+		}
+		THIS = {
+			if = {
+				limit = {
+					is_ruler = yes
+				}
+				add_trait = { trait = leader_holylight_trait_ruler }
+			}
+			if = {
+				limit = { leader_class = commander }
+				if = {
+					limit = { has_trait = subclass_commander_admiral }
+					add_trait = { trait = leader_holylight_subclass_commander_admiral } 
+				}
+				else_if = {
+					limit = { has_trait = subclass_commander_general }
+					add_trait = { trait = leader_holylight_subclass_commander_general }
+				}
+				else_if = {
+					limit = { has_trait = subclass_commander_governor }
+					add_trait = { trait = leader_holylight_subclass_commander_governor }
+				}
+				else_if = {
+					limit = { has_trait = subclass_commander_councilor }
+					add_trait = { trait = leader_holylight_subclass_commander_councilor }
+				}
+			}
+			else_if = {
+				limit = { leader_class = official }
+				if = {
+					limit = { has_trait = subclass_official_delegate }
+					add_trait = { trait = leader_holylight_subclass_official_delegate }
+				}
+				else_if = {
+					limit = { has_trait = subclass_official_diplomacy_councilor }
+					add_trait = { trait = leader_holylight_subclass_official_diplomacy_councilor }
+				}
+				else_if = {
+					limit = { has_trait = subclass_official_economy_councilor }
+					add_trait = { trait = leader_holylight_subclass_official_economy_councilor }
+				}
+				else_if = {
+					limit = { has_trait = subclass_official_governor }
+					add_trait = { trait = leader_holylight_subclass_official_governor }
+				}
+			}
+			else_if = {
+				limit = { leader_class = scientist }
+				if = {
+					limit = { has_trait = subclass_scientist_explorer }
+					add_trait = { trait = leader_holylight_subclass_scientist_explorer }
+				}
+				else_if = {
+					limit = { has_trait = subclass_scientist_scholar }
+					add_trait = { trait = leader_holylight_subclass_scientist_scholar }
+				}
+				else_if = {
+					limit = { has_trait = subclass_scientist_councilor }
+					add_trait = { trait = leader_holylight_subclass_scientist_councilor }
+				}
+				else_if = {
+					limit = { has_trait = subclass_scientist_governor }
+					add_trait = { trait = leader_holylight_subclass_scientist_governor }
+				}
+			}
+		}
+	}
+
+
+}

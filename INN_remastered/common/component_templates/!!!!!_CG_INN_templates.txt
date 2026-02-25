@@ -1,0 +1,3139 @@
+#修复圣光演算接口没有鱼雷和航母脑的问题
+#修复雷击舰不能装载可以装载在护卫舰上的圣光部件的问题
+#修复光辉夷灭系统属于三不管循环的问题
+#移除了露娜之樱和污秽探测器的ship_class_restriction以使之能正确装载在防御平台和深空擎天堡上
+#试图修复世界树之茎没有反应堆装的问题（失败）
+#上调了某些奇怪的火剑引擎数值
+#圣光装甲和圣光护盾现在可以给世界树之茎装配了
+#火剑甲盾现在有硬化了
+
+
+
+
+#由于为了给龙骑锁生物船的卫星开路，移除了几乎所有生物船黑名单
+
+
+
+#圣光跃迁引擎
+utility_component_template = {
+	key = "holy_light_jump_drive"
+	size = small
+	icon = "GFX_holy_light_jump_drive"
+	icon_frame = 1
+	power = -40
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 40
+		}
+		upkeep = {
+			energy = 0.4
+			alloys = 0.04
+		}
+	}
+	ftl = yes
+	jumpdrive = yes
+	ship_modifier = {
+		ship_windup_mult = -0.8
+		ship_ftl_jumpdrive_range_mult = 1
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_special
+#	}
+	prerequisites = { "tech_holy_light_jump_drive" }
+	component_set = "ftl_components"
+}
+
+utility_component_template = {
+	key = "CORVETTE_PURE_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 300
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 36
+		}
+		upkeep = {
+			energy = 0.36
+			alloys = 0.036
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+#	size_restriction = {
+#		corvette
+#		colonizer
+#		constructor
+#		science
+#		transport
+#	}
+
+	potential = {
+		ship_uses_corvette_reactors = yes
+#		from = {
+#			country_uses_bio_ships = no
+#		}
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "DESTROYER_PURE_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 600
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 60
+		}
+		upkeep = {
+			energy = 0.6
+			alloys = 0.06
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+#	size_restriction = {
+#		destroyer
+#	}
+
+	potential = {
+		ship_uses_destroyer_reactors = yes
+#		from = {
+#			country_uses_bio_ships = no
+#		}
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "CRUISER_PURE_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 1100
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 110
+		}
+		upkeep = {
+			energy = 1.1
+			alloys = 0.11
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+	potential = {
+		ship_uses_cruiser_reactors = yes
+#		from = {
+#			country_uses_bio_ships = no
+#		}
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "BATTLESHIP_PURE_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 2200
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 220
+		}
+		upkeep = {
+			energy = 2.2
+			alloys = 0.22
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+	potential = {
+		ship_uses_battleship_reactors = yes
+#		from = {
+#			country_uses_bio_ships = no
+#		}
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "TITAN_PURE_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 9000
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 900
+		}
+		upkeep = {
+			energy = 9
+			alloys = 0.9
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+	size_restriction = {
+		titan
+		juggernaut
+		colossus
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "PLATFORM_PURE_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 800
+	resources = {
+		category = ship_components
+		cost = {
+			energy = 0
+			food = 0
+			alloys = 100
+		}
+		upkeep = {
+			energy = 0
+			alloys = 0
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+#	class_restriction = {
+#		shipclass_military_station
+#	}
+	potential = {
+		OR = {
+			ship_uses_platform_reactors = yes
+			is_ship_size = holylight_world_tree_stem
+
+		}
+#		from = {
+#			country_uses_bio_ships = no
+#		}
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "STARBASE_PURE_POINT_REACTOR"
+	size = large
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 10000
+	resources = {
+		category = ship_components
+		cost = {
+			energy = 0
+			food = 0
+			alloys = 0
+		}
+		upkeep = {
+			energy = 0
+			alloys = 0
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+	potential = {
+		ship_uses_starbase_components = yes
+#		from = {
+#			country_uses_bio_ships = no
+#		}
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ION_PURE_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_pure_reactor_1"
+	icon_frame = 1
+	power = 10000
+	resources = {
+		category = ship_components
+		cost = {
+			energy = 0
+			food = 0
+			alloys = 275
+		}
+		upkeep = {
+			energy = 0
+			alloys = 0
+		}
+	}
+	prerequisites = { "tech_holy_energy_concentrate" }
+	component_set = "power_core"
+	size_restriction = {
+		colossus
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+
+###################################
+##########COMPUTERS###############
+###################################
+
+utility_component_template = {
+	key = "elf_swarm_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+#	size_restriction = {
+#		corvette
+#	}
+	potential = {
+		ship_uses_swarm_role = yes
+	}
+	component_set = "combat_computers"
+	ship_behavior = "swarm"
+	prerequisites = { "tech_holylighy_computers" }
+	modifier = {
+		ship_speed_mult = 0.3
+	}
+	ship_modifier = {
+		ship_fire_rate_mult = 0.25
+	}
+	ai_weight = {
+		weight = 7
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "elf_picket_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+#	size_restriction = {
+#		corvette
+#		destroyer
+#		cruiser
+#	}
+	potential = {
+		ship_uses_picket_role = yes
+	}
+	component_set = "combat_computers"
+	ship_behavior = "picket"
+	prerequisites = { "tech_holylighy_computers" }
+	modifier = {
+		ship_speed_mult = 0.1
+	}
+	ship_modifier = {
+		ship_fire_rate_mult = 0.2
+		ship_tracking_add = 40
+	}
+	ai_weight = {
+		weight = 7
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "elf_line_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+#	size_restriction = {
+#		destroyer
+#		cruiser
+#		battleship
+#	}
+	potential = {
+		ship_uses_line_role = yes
+	}
+	component_set = "combat_computers"
+	ship_behavior = "line"
+	prerequisites = { "tech_holylighy_computers" }
+	ship_modifier = {
+		ship_fire_rate_mult = 0.2
+		ship_accuracy_add = 20
+		ship_tracking_add = 15
+	}
+	ai_weight = {
+		weight = 7
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "elf_artillery_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+	size_restriction = {
+		corvette
+		frigate
+		destroyer
+		cruiser
+		battleship
+		titan
+		juggernaut
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+	}
+	component_set = "combat_computers"
+	ship_behavior = "artillery"
+	prerequisites = { "tech_holylighy_computers" }
+	ship_modifier = {
+		ship_fire_rate_mult = 0.2
+		ship_weapon_range_mult = 0.2
+		ship_tracking_add = 15
+	}
+	ai_weight = {
+		weight = 7
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#圣光鱼雷脑
+utility_component_template = {
+	key = "elf_torpedo_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+	
+	potential = {
+		ship_uses_torpedo_role = yes
+	}
+
+	component_set = "combat_computers"
+	ship_behavior = "torpedo"
+	#upgrade_path = torpedo
+	prerequisites = { "tech_holylighy_computers" }
+	ai_tags = { torpedo }
+	ai_tag_weight =0
+	ship_modifier = {		
+		weapon_type_explosive_weapon_damage_mult = 0.3
+	}
+	modifier = {
+		ship_evasion_mult = 0.25
+	}
+	ai_weight = {
+		weight = 2
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+
+
+#圣光航母脑
+utility_component_template = {
+	key = "elf_carrier_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+	
+	potential = {
+		ship_uses_carrier_role = yes
+	}
+
+	component_set = "combat_computers"
+	ship_behavior = "carrier"
+	#upgrade_path = carrier
+	prerequisites = { "tech_holylighy_computers" }
+	ai_tags = { carrier }
+	ai_tag_weight =0
+	ship_modifier = {
+		ship_engagement_range_mult = 1.75
+		ship_tracking_add = 25
+	}
+	ai_weight = {
+		weight = 2
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+
+
+utility_component_template = {
+	key = "elf_platform_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+#	class_restriction = {
+#		shipclass_military_station
+#	}
+	potential = {
+		ship_uses_platform_computers = yes
+#		from = {
+#			country_uses_bio_ships = no
+#		}
+	}
+	component_set = "combat_computers"
+	ship_behavior = "platform"
+	prerequisites = { "tech_holylighy_computers" }
+	ship_modifier = {
+		ship_fire_rate_mult = 0.2
+		ship_tracking_add = 20
+		ship_accuracy_add = 15
+	}
+	ai_weight = {
+		weight = 7
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "elf_starbase_computers"
+	size = small
+	icon = "GFX_elf_computers"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 30
+		}
+	}
+#	class_restriction = {
+#		shipclass_starbase
+#	}
+	potential = {
+		ship_uses_starbase_components = yes
+
+	}
+	component_set = "combat_computers"
+	ship_behavior = "platform"
+	prerequisites = { "tech_holylighy_computers" }
+	ship_modifier = {
+		ship_fire_rate_mult = 0.2
+		ship_tracking_add = 40
+	}
+	ai_weight = {
+		weight = 7
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "dirty_sensor"
+	size = medium
+	icon = "GFX_dirty_sensor"
+	icon_frame = 1
+	power = -25
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 10
+		}
+		upkeep = {
+			energy = 0.1
+			alloys = 0.01
+		}
+	}
+	sensor_range = 5
+	hyperlane_range = 12
+	ship_modifier = {
+		ship_tracking_add = 20
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_dirty_sensor" }
+	component_set = "sensor_components"
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#小型圣光护盾
+utility_component_template = {
+	key = "small_holy_light_shield"
+	size = small
+	icon = "GFX_holy_light_shield"
+	icon_frame = 1
+	power = -50
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 26
+		}
+		upkeep = {
+			energy = 0.26
+			alloys = 0.052
+		}
+	}
+	modifier = {
+		ship_shield_add = 204
+		ship_shield_regen_add_static = 2
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#		holylight_world_tree_stem
+#	}
+	prerequisites = { "tech_holy_light_shield" }
+	component_set = "holy_light_shield"
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#中型圣光护盾
+utility_component_template = {
+	key = "medium_holy_light_shield"
+	size = medium
+	icon = "GFX_holy_light_shield"
+	icon_frame = 1
+	power = -110
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 28
+		}
+		upkeep = {
+			energy = 0.28
+			alloys = 0.056
+		}
+	}
+	modifier = {
+		ship_shield_add = 526
+		ship_shield_regen_add_static = 5.26
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#		holylight_world_tree_stem
+#	}
+	prerequisites = { "tech_holy_light_shield" }
+	component_set = "holy_light_shield"
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#大型圣光护盾
+utility_component_template = {
+	key = "large_holy_light_shield"
+	size = large
+	icon = "GFX_holy_light_shield"
+	icon_frame = 1
+	power = -220
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 43
+		}
+		upkeep = {
+			energy = 0.43
+			alloys = 0.086
+		}
+	}
+	modifier = {
+		ship_shield_add = 1253
+		ship_shield_regen_add_static = 12.53
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#		holylight_world_tree_stem
+#	}
+	prerequisites = { "tech_holy_light_shield" }
+	component_set = "holy_light_shield"
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+##################
+#####THRUSTERS####
+##################
+
+
+
+utility_component_template = {
+	key = "holy_light_engine"
+	size = small
+	icon = "GFX_holy_light_engine"
+	icon_frame = 1
+	power = -30
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 15
+		}
+		upkeep = {
+			energy = 0.15
+			alloys = 0.015
+		}
+	}
+	modifier = {
+		ship_speed_mult = 1.25
+		ship_evasion_add = 25
+	}
+	prerequisites = { "tech_holy_light_engine" }
+	component_set = "thruster_components"
+#	size_restriction = {
+#		corvette
+#		colonizer
+#		constructor
+#		science
+#		transport
+#	}
+
+	potential = {
+		ship_uses_corvette_components = yes
+
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "destroyer_holy_light_engine"
+	size = small
+	icon = "GFX_holy_light_engine"
+	icon_frame = 1
+	power = -60
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 37.5
+		}
+		upkeep = {
+			energy = 0.375
+			alloys = 0.0375
+		}
+	}
+	modifier = {
+		ship_speed_mult = 1.25
+		ship_evasion_add = 20
+	}
+	prerequisites = { "tech_holy_light_engine" }
+	component_set = "thruster_components"
+#	size_restriction = {
+#		destroyer
+#	}
+	potential = {
+		ship_uses_destroyer_components = yes
+
+	}
+	
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "cruiser_holy_light_engine"
+	size = small
+	icon = "GFX_holy_light_engine"
+	icon_frame = 1
+	power = -120
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 54
+		}
+		upkeep = {
+			energy = 0.54
+			alloys = 0.054
+		}
+	}
+	modifier = {
+		ship_speed_mult = 1.25
+		ship_evasion_add = 15
+	}
+	prerequisites = { "tech_holy_light_engine" }
+	component_set = "thruster_components"
+#	size_restriction = {
+#		cruiser
+#	}
+	potential = {
+		ship_uses_cruiser_components = yes
+
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "battleship_holy_light_engine"
+	size = small
+	icon = "GFX_holy_light_engine"
+	icon_frame = 1
+	power = -240
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 108
+		}
+		upkeep = {
+			energy = 1.08
+			alloys = 0.108
+		}
+	}
+	modifier = {
+		ship_speed_mult = 1.25
+		ship_evasion_add = 10
+	}
+	prerequisites = { "tech_holy_light_engine" }
+	component_set = "thruster_components"
+#	size_restriction = {
+#		battleship
+#	}
+	potential = {
+		ship_uses_battleship_components = yes
+
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "titan_holy_light_engine"
+	size = small
+	icon = "GFX_holy_light_engine"
+	icon_frame = 1
+	power = -480
+	resources = {
+		category = ship_components
+		cost = {
+			energy = 15
+			food = 0
+			alloys = 15
+		}
+		upkeep = {
+			energy = 0
+			alloys = 0
+		}
+	}
+	modifier = {
+		ship_speed_mult = 1.25
+		ship_evasion_add = 5
+	}
+	prerequisites = { "tech_holy_light_engine" }
+	component_set = "thruster_components"
+	size_restriction = {
+		titan
+		juggernaut
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "colossus_holy_light_engine"
+	size = small
+	icon = "GFX_holy_light_engine"
+	icon_frame = 1
+	power = -600
+	resources = {
+		category = ship_components
+		cost = {
+			energy = 15
+			food = 0
+			alloys = 15
+		}
+		upkeep = {
+			energy = 0
+			alloys = 0
+		}
+	}
+	modifier = {
+		ship_speed_mult = 1.25
+	}
+	prerequisites = { "tech_holy_light_engine" }
+	component_set = "thruster_components"
+	size_restriction = {
+		colossus
+	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#小型圣光装甲
+utility_component_template = {
+	key = "SMALL_holylighy_armor"
+	size = small
+	icon = "GFX_ship_holy_light_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 46
+		}
+		upkeep = {
+			energy = 0.46
+			alloys = 0.092
+		}
+	}
+	modifier = {
+		ship_armor_add = 204
+		ship_hull_add = 100
+		ship_hull_regen_add_static = 1
+		ship_armor_regen_add_static = 3
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#		holylight_world_tree_stem
+#	}
+	prerequisites = { "tech_holylighy_armor" }
+	component_set = "holylighy_armor"
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#中型圣光装甲
+utility_component_template = {
+	key = "medium_holylighy_armor"
+	size = medium
+	icon = "GFX_ship_holy_light_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 52.5
+		}
+		upkeep = {
+			energy = 0.525
+			alloys = 0.15
+		}
+	}
+	modifier = {
+		ship_armor_add = 526
+		ship_hull_add = 250
+		ship_hull_regen_add_static = 2
+		ship_armor_regen_add_static = 6
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#		holylight_world_tree_stem
+#	}
+	prerequisites = { "tech_holylighy_armor" }
+	component_set = "holylighy_armor"
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#大型圣光装甲
+utility_component_template = {
+	key = "large_holylighy_armor"
+	size = large
+	icon = "GFX_ship_holy_light_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 80
+		}
+		upkeep = {
+			energy = 0.8
+			alloys = 0.16
+		}
+	}
+	modifier = {
+		ship_armor_add = 1253
+		ship_hull_add = 625
+		ship_hull_regen_add_static = 3
+		ship_armor_regen_add_static = 9
+	}
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#		holylight_world_tree_stem
+#	}
+	prerequisites = { "tech_holylighy_armor" }
+	component_set = "holylighy_armor"
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#小型圣光镭射炮
+weapon_component_template = {
+	key = "SMALL_holy_light_laser"
+	size = small
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_holy_light_laser"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 28
+		}
+		upkeep = {
+			energy = 0.28
+			alloys = 0.056
+		}
+	}
+	power = -25
+	damage = { min = 27 max = 65 }
+	windup = { min = 3 max = 25 }
+	hull_damage = 1.1
+	shield_damage = 0.75
+	armor_damage = 1.75
+	total_fire_time = 40
+	range = 60
+	accuracy = 0.9
+	tracking = 0.5
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser" }
+	component_set = "holy_light_laser"
+	projectile_gfx = "xray_laser_s"
+	tags = { weapon_type_energy }
+	ai_tags = { weapon_role_anti_armor }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#中型圣光镭射炮
+weapon_component_template = {
+	key = "MEDIUM_holy_light_laser"
+	size = medium
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_holy_light_laser"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 57
+		}
+		upkeep = {
+			energy = 0.57
+			alloys = 0.114
+		}
+	}
+	power = -45
+	damage = { min = 70 max = 180 }
+	windup = { min = 3 max = 25 }
+	hull_damage = 1.1
+	shield_damage = 0.75
+	armor_damage = 1.75
+	total_fire_time = 40
+	range = 80
+	accuracy = 0.85
+	tracking = 0.3
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser" }
+	component_set = "holy_light_laser"
+	projectile_gfx = "xray_laser_m"
+	tags = { weapon_type_energy }
+	ai_tags = { weapon_role_anti_armor }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#大型圣光镭射炮
+weapon_component_template = {
+	key = "LARGE_holy_light_laser"
+	size = large
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_holy_light_laser"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 148
+		}
+		upkeep = {
+			energy = 1.48
+			alloys = 0.296
+		}
+	}
+	power = -120
+	damage = { min = 200 max = 950 }
+	windup = { min = 3 max = 25 }
+	hull_damage = 1.1
+	shield_damage = 0.75
+	armor_damage = 1.75
+	total_fire_time = 55
+	range = 130
+	accuracy = 0.85
+	tracking = 0.15
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser" }
+	component_set = "holy_light_laser"
+	projectile_gfx = "dimensional_horror_spike_weapon"
+	tags = { weapon_type_energy }
+	ai_tags = { weapon_role_anti_armor }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#战列级圣光镭射炮
+weapon_component_template = {
+	key = "holy_light_laser_xl"
+	size = extra_large
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_holy_light_laser_xl"
+	icon_frame = 1
+	firing_arc = 35
+	min_range = 10
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 300
+		}
+		upkeep = {
+			energy = 3
+			alloys = 0.6
+		}
+	}
+	power = -300
+	damage = { min = 600 max = 1800 }
+	windup = { min = 1 max = 19 }
+	hull_damage = 2
+	armor_penetration = 1
+	total_fire_time = 70
+	range = 150
+	accuracy = 0.9
+	tracking = 0.1
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser_xl" }
+	component_set = "holy_light_laser_xl"
+	projectile_gfx = "stellarite_titan_laser"
+	tags = { weapon_type_energy }
+	ai_tags = { weapon_role_artillery }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#泰坦级圣光镭射炮
+weapon_component_template = {
+	key = "holy_light_laser_T"
+	size = titanic
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_holy_light_laser_T"
+	icon_frame = 1
+	prio_projectile = yes
+	firing_arc = 35
+	min_range = 10
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 296
+		}
+		upkeep = {
+			energy = 2.96
+			alloys = 0.592
+		}
+	}
+	power = -800
+	damage = { min = 1500 max = 5000 }
+	windup = { min = 30 max = 45 }
+	hull_damage = 2
+	armor_penetration = 1
+	total_fire_time = 180
+	range = 260
+	accuracy = 0.8
+	tracking = 0
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser_T" }
+	component_set = "holy_light_laser_T"
+	projectile_gfx = "dimensional_titan_laser"
+	tags = { weapon_type_energy }
+	ai_tags = { weapon_role_artillery }
+	ai_tag_weight = 15
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#小型净化者光炮
+weapon_component_template = {
+	key = "SMALL_purifier"
+	size = small
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_purifier"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 28
+		}
+		upkeep = {
+			energy = 0.28
+			alloys = 0.056
+		}
+	}
+	power = -25
+	damage = { min = 23 max = 65 }
+	windup = { min = 3 max = 25 }
+	hull_damage = 1.1
+	shield_damage = 1.75
+	armor_damage = 0.75
+	total_fire_time = 40
+	range = 60
+	accuracy = 0.85
+	tracking = 0.55
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_purifier" }
+	component_set = "purifier"
+	projectile_gfx = "blue_laser_s"
+	tags = { weapon_type_kinetic }
+	ai_tags = { weapon_role_anti_hull }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#中型净化者光炮
+weapon_component_template = {
+	key = "MEDIUM_purifier"
+	size = medium
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_purifier"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 57
+		}
+		upkeep = {
+			energy = 0.57
+			alloys = 0.114
+		}
+	}
+	power = -45
+	damage = { min = 100 max = 140 }
+	windup = { min = 3 max = 25 }
+	hull_damage = 1.1
+	shield_damage = 1.75
+	armor_damage = 0.75
+	total_fire_time = 40
+	range = 80
+	accuracy = 0.85
+	tracking = 0.35
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_purifier" }
+	component_set = "purifier"
+	projectile_gfx = "blue_laser_m"
+	tags = { weapon_type_kinetic }
+	ai_tags = { weapon_role_anti_hull }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#大型净化者光炮
+weapon_component_template = {
+	key = "LARGE_purifier"
+	size = large
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_purifier"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 148
+		}
+		upkeep = {
+			energy = 1.48
+			alloys = 0.296
+		}
+	}
+	power = -120
+	damage = { min = 400 max = 660 }
+	windup = { min = 3 max = 25 }
+	hull_damage = 1.1
+	shield_damage = 2.25
+	armor_damage = 0.75
+	total_fire_time = 55
+	range = 130
+	accuracy = 0.85
+	tracking = 0.2
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_purifier" }
+	component_set = "purifier"
+	projectile_gfx = "tachyon_lance"
+	tags = { weapon_type_kinetic }
+	ai_tags = { weapon_role_anti_hull }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#战列级净化者光炮
+weapon_component_template = {
+	key = "purifier_xl"
+	size = extra_large
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_purifier_xl"
+	icon_frame = 1
+	firing_arc = 35
+	min_range = 10
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 300
+		}
+		upkeep = {
+			energy = 3
+			alloys = 0.6
+		}
+	}
+	power = -300
+	damage = { min = 500 max = 1800 }
+	windup = { min = 1 max = 19 }
+	hull_damage = 2
+	shield_penetration = 1
+	total_fire_time = 70
+	range = 160
+	accuracy = 0.8
+	tracking = 0.1
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_purifier_xl" }
+	component_set = "purifier_xl"
+	projectile_gfx = "technosphere_weapon"
+	tags = { weapon_type_kinetic }
+	ai_tags = { weapon_role_artillery }
+	ai_tag_weight = 10
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#泰坦级净化者光炮
+weapon_component_template = {
+	key = "purifier_T"
+	size = titanic
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_purifier_T"
+	icon_frame = 1
+	prio_projectile = yes
+	firing_arc = 35
+	min_range = 10
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 295
+		}
+		upkeep = {
+			energy = 2.95
+			alloys = 0.59
+		}
+	}
+	power = -800
+	damage = { min = 3000 max = 4100 }
+	windup = { min = 30 max = 45 }
+	hull_damage = 2
+	shield_penetration = 1
+	total_fire_time = 180
+	range = 260
+	accuracy = 0.8
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_purifier_T" }
+	component_set = "purifier_T"
+	projectile_gfx = "ion_cannon"
+	tags = { weapon_type_kinetic }
+	ai_tags = { weapon_role_artillery }
+	ai_tag_weight = 15
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SMALL_HOLY_LIGHT_FIRE_WORKS"
+	size = small
+	type = instant
+	entity = "invisible_turret_entity"
+	icon = "GFX_HOLY_LIGHT_FIRE_WORKS"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 33
+			holylight_crystal = 2.5
+		}
+		upkeep = {
+			energy = 0.33
+			alloys = 0.07
+		}
+	}
+	power = -25
+	damage = { min = 50 max = 70 }
+	windup = { min = 3 max = 3 }
+	shield_penetration = 1.0
+	armor_penetration = 1.0
+	hull_damage = 1.5
+	total_fire_time = 45
+	range = 50
+	accuracy = 1.0
+	tracking = 0.5
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser" }
+	component_set = "HOLY_LIGHT_FIRE_WORKS"
+	projectile_gfx = "gauss_cannon_s"
+	tags = { weapon_type_explosive s_slot }
+	ai_tags = { weapon_role_anti_hull }
+	ai_tag_weight = 20
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = holylight_crystal }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "MEDIUM_HOLY_LIGHT_FIRE_WORKS"
+	size = medium
+	type = instant
+	entity = "invisible_turret_entity"
+	icon = "GFX_HOLY_LIGHT_FIRE_WORKS"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			holylight_crystal = 5
+			alloys = 66
+		}
+		upkeep = {
+			energy = 0.66
+			alloys = 0.13
+		}
+	}
+	power = -45
+	damage = { min = 120 max = 180 }
+	windup = { min = 4 max = 4 }
+	shield_penetration = 1.0
+	armor_penetration = 1.0
+	hull_damage = 1.5
+	total_fire_time = 45
+	range = 70
+	accuracy = 1.0
+	tracking = 0.5
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser" }
+	component_set = "HOLY_LIGHT_FIRE_WORKS"
+	projectile_gfx = "gauss_cannon_m"
+	tags = { weapon_type_explosive s_slot }
+	ai_tags = { weapon_role_anti_hull }
+	ai_tag_weight = 20
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = holylight_crystal }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "LARGE_HOLY_LIGHT_FIRE_WORKS"
+	size = large
+	type = instant
+	entity = "invisible_turret_entity"
+	icon = "GFX_HOLY_LIGHT_FIRE_WORKS"
+	icon_frame = 1
+	resources = {
+		category = ship_components
+		cost = {
+			holylight_crystal = 15
+			alloys = 170
+		}
+		upkeep = {
+			energy = 1.7
+			alloys = 0.35
+		}
+	}
+	power = -120
+	damage = { min = 600 max = 1000 }
+	windup = { min = 10 max = 10 }
+	shield_penetration = 1.0
+	armor_penetration = 1.0
+	hull_damage = 1.5
+	total_fire_time = 70
+	range = 110
+	accuracy = 1.0
+	tracking = 0.5
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holy_light_laser" }
+	component_set = "HOLY_LIGHT_FIRE_WORKS"
+	projectile_gfx = "gauss_cannon_l"
+	tags = { weapon_type_explosive s_slot }
+	ai_tags = { weapon_role_anti_hull }
+	ai_tag_weight = 20
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = holylight_crystal }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+
+#光辉夷灭系统
+#试图修复不吃循环的问题
+weapon_component_template = {
+	type = point_defence
+	key = "RADIANT_DESTRUCTION_SYSTEM_POINT_DEFENSE"
+	size = point_defence
+	entity = "invisible_turret_entity"
+	damage = { min = 12 max = 12 }
+	windup = { min = 4 max = 4 }
+	total_fire_time = 4
+	hull_damage = 1.5
+	range = 45
+	accuracy = 1
+	tracking = 0.8
+	power = -20
+	icon = "GFX_RADIANT_DESTRUCTION_SYSTEM_POINT_DEFENSE"
+	icon_frame = 1
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_purifier" }
+	component_set = "RADIANT_DESTRUCTION_SYSTEM_POINT_DEFENSE"
+	projectile_gfx = "flak_pd_3"
+	tags = { weapon_type_point_defense weapon_type_kinetic weapon_type_energy  weapon_type_explosive }
+	ai_tags = { weapon_role_point_defense }
+	point_defence_targets = { "missile" "strike_craft" }
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 15
+		}
+		upkeep = {
+			energy = 0.15
+		}
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "HOLY_LIGHT_CO_FREQUENCY_RESONATOR"
+	size = torpedo
+	entity = "invisible_turret_entity"
+	icon = "GFX_HOLY_LIGHT_CO_FREQUENCY_RESONATOR"
+	icon_frame = 1
+	type = missile
+	component_set = "HOLY_LIGHT_CO_FREQUENCY_RESONATOR"
+	projectile_gfx = "large_torpedo_03"
+	tags = { weapon_type_explosive }
+	ai_tags = { weapon_role_anti_shield explosive }
+	firing_arc = 25.0
+	damage = { min = 220 max = 250 }
+	windup = { min = 5 max = 10 }
+	total_fire_time = 450
+	range = 30.0
+	accuracy = 1.0
+	tracking = 0.5
+	power = -40
+	size_damage_factor = 1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 40
+			holylight_crystal = 20
+		}
+		upkeep = {
+			energy = 0.5
+		}
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+	missile_speed = 18
+	missile_evasion = 1
+	missile_shield = 150
+	missile_armor = 150
+	missile_health = 100
+	missile_retarget_range = 100
+	shield_penetration = 1.5
+	armor_damage = 4.0
+#	class_restriction = {
+#		shipclass_military
+#	}
+	prerequisites = { "tech_dirty_sensor" }
+}
+
+weapon_component_template = {
+	key = "HOLY_LIGHT_FOCUSED_MISSILE"
+	size = small
+	entity = "invisible_turret_entity"
+	icon = "GFX_HOLY_LIGHT_FOCUSED_MISSILE"
+	icon_frame = 1
+	type = missile
+	component_set = "HOLY_LIGHT_FOCUSED_MISSILE"
+	projectile_gfx = "small_missile"
+	tags = { weapon_type_explosive }
+	ai_tags = { weapon_role_artillery }
+	damage = { min = 120 max = 150 }
+	windup = { min = 40 max = 40 }
+	total_fire_time = 80
+	range = 100
+	accuracy = 1.0
+	tracking = 1.0
+	power = -20
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 20
+			holylight_crystal = 10
+		}
+		upkeep = {
+			energy = 0.2
+		}
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+	missile_speed = 500
+	missile_evasion = 0.4
+	missile_shield = 0
+	missile_armor = 10
+	missile_health = 100
+	armor_penetration = 1
+	shield_penetration = 1
+	missile_retarget_range = 100
+	class_restriction = {
+		shipclass_military
+	}
+	prerequisites = { "tech_holy_light_engine" }
+}
+
+strike_craft_component_template = {
+	key = "HOLY_LIGHT_LUNA_SAKURA"
+	size = LARGE
+	entity = "bomber_entity"
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 80
+			holylight_crystal = 20
+		}
+	}
+	power = -60
+	count = 8
+	regeneration_per_day = 0.5
+	launch_time = 2
+	damage = { min = 15 max = 25 }
+	cooldown = 2.3
+	range = 10
+	engagement_range = 125
+	accuracy = 1.0
+	tracking = 0.8
+	health = 15
+	armor = 20
+	shield = 0
+	evasion = 0.80
+	speed = 700
+	rotation_speed = 0.8
+	acceleration = 1
+	armor_penetration = 1
+	shield_penetration = 1
+	hull_damage = 2
+	ship_behavior = "fighters_behavior"
+	weapon_type = instant
+	projectile_gfx = "strike_craft_laser_3"
+#	class_restriction = {
+#		shipclass_military
+#		shipclass_military_station
+#	}
+	prerequisites = { "tech_holylighy_computers" }
+	component_set = "HOLY_LIGHT_LUNA_SAKURA"
+	icon = "GFX_HOLY_LIGHT_LUNA_SAKURA"
+	icon_frame = 1
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+	tags = { weapon_type_strike_craft weapon_type_space_fauna }
+}
+
+#圣洁之光
+utility_component_template = {
+	key = "pure_holy_light_aux"
+	size = aux
+	icon = "GFX_pure_holy_light"
+	icon_frame = 1
+	power = -200
+	resources = {
+		category = ship_components
+		cost = {
+			energy = 200
+			alloys = 86
+		}
+	}
+	ship_modifier = {
+		ship_accuracy_add = 10
+		ship_tracking_add = 10
+		ship_fire_rate_mult = 0.1
+	}
+	modifier = {
+		ship_speed_mult = 0.2
+		ship_disengage_chance_mult = 0.2
+		ship_evasion_mult = 0.1
+		ship_shield_mult = 0.1
+		ship_hull_mult = 0.1
+	}
+	prerequisites = { "tech_spiritual_gurus" }
+	component_set = "PURE_HOLY_LIGHT"
+#	class_restriction = {
+#		shipclass_military
+#	}
+	ai_weight = {
+		weight = 20
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+# 龙之威仪
+utility_component_template = {
+	key = "SHIP_AURA_INN_dragon_red"
+	size = medium
+	icon = "GFX_ship_part_aura_quantum_destabilizer"
+	icon_frame = 1
+	power = 0
+	hidden = yes
+	size_restriction = {
+		space_INN_dragon_red
+	}
+	component_set = "ship_aura_components"
+	hostile_aura = {
+		name = "aura_quantum_destabilizer"
+		radius = 80
+		apply_on = ships
+		stack_info = {
+			id = hostile_quantum_destabilizer
+			priority = 10
+		}
+		modifier = {
+			ship_shield_penetration_mult = -0.2
+			ship_armor_penetration_mult = -0.2
+			ship_shield_mult = -0.2
+			ship_armor_mult = -0.2
+			ship_hull_mult = -0.2
+			ship_hull_regen_add_perc = -0.02
+			ship_armor_regen_add_perc = -0.02
+			ship_shield_regen_add_perc = -0.02
+			ship_weapon_range_mult = -0.2
+			ship_evasion_add = -20
+			ship_fire_rate_mult = -0.2
+		}
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+}
+
+#巨像武器
+weapon_component_template = {
+	key = "PLANET_KILLER_INN1"
+	size = planet_killer
+	type = planet_killer
+	prerequisites = { "tech_inn_pk_weapon" }
+	icon = GFX_PLANET_KILLER_INN1
+	icon_frame = 1
+	size_restriction = {
+		colossus
+		holylight_god_ship
+	}
+	component_set = "PLANET_KILLER_INN1"
+	planet_destruction_gfx = "god_ray_gfx"
+	total_fire_time = 30
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#闪烁辉光
+utility_component_template = {
+	key = "holylight_god_shine"
+	size = medium
+	icon = "GFX_holylight_god_shine"
+	icon_frame = 1
+	power = -100
+	component_set = "holylightgod_expansion_slot"
+	prerequisites = { "tech_holylight_god_shine" }
+	resources = {
+		category = ship_components
+		cost = {
+			sr_beauty = 15
+		}
+	}
+	modifier = {
+		ship_evasion_mult = 0.5
+		ship_emergency_ftl_min_days_mult = -0.5
+		ship_hull_regen_add_static = 10
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#圣光灵识推进器
+#修复了被低级圣光完爆的bog
+utility_component_template = {
+	key = "holylight_god_grace"
+	size = small
+	icon = "GFX_holylight_god_grace"
+	icon_frame = 1
+	power = -500
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "thruster_components"
+	prerequisites = { "tech_holylight_god_grace" }
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 36
+			sr_beauty = 3
+		}
+		upkeep = {
+			energy = 0.36
+			alloys = 0.035
+			sr_beauty = 0.003
+		}
+	}
+	modifier = {
+		ship_base_speed_mult = 1.75
+		ship_interstellar_speed_mult = 0.35
+		ship_evasion_add = 15
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+
+
+#火剑之路的护甲和护盾增加了穿抗
+#小型魂晶装甲
+utility_component_template = {
+	key = "small_holylight_god_soul_armor"
+	size = small
+	icon = "GFX_holylight_god_soul_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 15
+			sr_beauty = 0.3
+		}
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_soul" }
+	component_set = "HOLYLIGHT_GOD_SOUL_ARMOR"
+	modifier = {
+		ship_armor_add = 720
+		ship_armor_mult = 0.03
+		ship_armor_regen_add_static = 4
+	}
+	ship_modifier = {
+		ship_armor_hardening_add = 0.2
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#中型魂晶装甲
+utility_component_template = {
+	key = "medium_holylight_god_soul_armor"
+	size = medium
+	icon = "GFX_holylight_god_soul_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 78
+			sr_beauty = 2
+		}
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_soul" }
+	component_set = "HOLYLIGHT_GOD_SOUL_ARMOR"
+	modifier = {
+		ship_armor_add = 2160
+		ship_armor_mult = 0.06
+		ship_armor_regen_add_static = 9
+	}
+	ship_modifier = {
+		ship_armor_hardening_add = 0.2
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#大型魂晶装甲
+utility_component_template = {
+	key = "large_holylight_god_soul_armor"
+	size = large
+	icon = "GFX_holylight_god_soul_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 117
+			sr_beauty = 5
+		}
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_soul" }
+	component_set = "HOLYLIGHT_GOD_SOUL_ARMOR"
+	modifier = {
+		ship_armor_add = 4800
+		ship_armor_mult = 0.09
+		ship_armor_regen_add_static = 20
+	}
+	ship_modifier = {
+		ship_armor_hardening_add = 0.2
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#神海识群（电脑）
+utility_component_template = {
+	key = "holylight_god_ocean"
+	size = small
+	icon = "GFX_holylight_god_ocean"
+	icon_frame = 1
+	power = -500
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "combat_computers"
+	ship_behavior = "holylight_god_awareness"
+	prerequisites = { "tech_holylight_god_ocean" }
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 35
+			sr_beauty = 1
+		}
+	}
+	ship_modifier = {
+		ship_weapon_damage = 0.15
+		ship_fire_rate_mult = 0.3
+		ship_weapon_range_mult = 0.2
+		ship_experience_gain_mult = 0.66
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#神使共鸣
+utility_component_template = {
+	key = "holylight_god_aura_empty"
+	size = medium
+	icon = "GFX_ship_part_empty_ftl_drive"
+	icon_frame = 1
+	power = 0
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "HOLYLIGHT_GOD_AURA"
+	ai_weight = { weight = 0 }
+}
+
+#神使共鸣-激昂
+utility_component_template = {
+	key = "holylight_god_resonance_aura_type_fervent"
+	size = medium
+	icon = "GFX_holylight_god_resonance_aura_type_fervent"
+	icon_frame = 1
+	power = -1000
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "HOLYLIGHT_GOD_AURA"
+	prerequisites = { "tech_holylight_god_resonance" }
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 60
+			sr_beauty = 15
+		}
+	}
+	friendly_aura = {
+		name = "holylight_god_resonance_aura_fervent"
+		radius = 450
+		apply_on = ships
+		stack_info = {
+			id = aura_holylight_god_resonance_fervent
+			priority = 1
+		}
+		modifier = {
+			ship_shield_mult = 0.2
+			ship_shield_regen_add_perc = 0.2
+			ship_fire_rate_mult = 0.2
+			ship_weapon_damage = 0.2
+			ship_weapon_range_mult = 0.2
+			ship_accuracy_mult = 0.16
+			ship_tracking_mult = 0.1
+		}
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 1000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+	}
+}
+
+#神使共鸣-震慑
+utility_component_template = {
+	key = "holylight_god_resonance_aura_type_intimidate"
+	size = medium
+	icon = "GFX_holylight_god_resonance_aura_type_intimidate"
+	icon_frame = 1
+	power = -1000
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "HOLYLIGHT_GOD_AURA"
+	prerequisites = { "tech_holylight_god_resonance" }
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 60
+			sr_beauty = 15
+		}
+	}
+	hostile_aura = {
+		name = "holylight_god_resonance_aura_intimidate"
+		radius = 800
+		apply_on = ships
+		stack_info = {
+			id = aura_holylight_god_resonance_intimidate
+			priority = 1
+		}
+		modifier = {
+			ship_shield_mult = -0.15
+			ship_fire_rate_mult = -0.15
+			ship_accuracy_mult = -0.15
+			ship_tracking_mult = -0.15
+			ship_emergency_ftl_min_days_mult = 0.25
+			ship_disengage_chance_mult = -0.16
+		}
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	ai_weight = {
+		weight = 1000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+	}
+}
+
+#小型帷幕核心
+utility_component_template = {
+	key = "small_holylight_god_curtain_core_field"
+	size = small
+	icon = "GFX_holylight_god_curtain_core_field"
+	icon_frame = 1
+	power = -75
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 2.15
+			sr_beauty = 0.3
+		}
+	}
+	modifier = {
+		ship_shield_add = 720
+		ship_shield_mult = 0.03
+		ship_shield_regen_add_static = 6
+	}
+	ship_modifier = {
+		ship_shield_hardening_add = 0.2
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_curtain" }
+	component_set = "HOLYLIGHT_GOD_CURTAIN_CORE_FIELD"
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#中型帷幕核心
+utility_component_template = {
+	key = "medium_holylight_god_curtain_core_field"
+	size = medium
+	icon = "GFX_holylight_god_curtain_core_field"
+	icon_frame = 1
+	power = -150
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 56
+			sr_beauty = 2
+		}
+	}
+	modifier = {
+		ship_shield_add = 2160
+		ship_shield_mult = 0.06
+		ship_shield_regen_add_static = 15
+	}
+	ship_modifier = {
+		ship_shield_hardening_add = 0.2
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_curtain" }
+	component_set = "HOLYLIGHT_GOD_CURTAIN_CORE_FIELD"
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#大型帷幕核心
+utility_component_template = {
+	key = "large_holylight_god_curtain_core_field"
+	size = large
+	icon = "GFX_holylight_god_curtain_core_field"
+	icon_frame = 1
+	power = -225
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 73
+			sr_beauty = 5
+		}
+	}
+	modifier = {
+		ship_shield_add = 4800
+		ship_shield_mult = 0.09
+		ship_shield_regen_add_static = 40
+	}
+	ship_modifier = {
+		ship_shield_hardening_add = 0.2
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_curtain" }
+	component_set = "HOLYLIGHT_GOD_CURTAIN_CORE_FIELD"
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#小型圣殿装甲
+utility_component_template = {
+	key = "small_holylight_god_authority_armor"
+	size = small
+	icon = "GFX_holylight_god_authority_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 3.38
+			sr_beauty = 0.01
+		}
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_authority" }
+	component_set = "HOLYLIGHT_GOD_AUTHORITY_ARMOR"
+	modifier = {
+		ship_hull_add = 360
+		ship_hull_mult = 0.02
+		ship_hull_regen_add_static = 5
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#中型圣殿装甲
+utility_component_template = {
+	key = "medium_holylight_god_authority_armor"
+	size = medium
+	icon = "GFX_holylight_god_authority_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 5.28
+			sr_beauty = 0.1
+		}
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_authority" }
+	component_set = "HOLYLIGHT_GOD_AUTHORITY_ARMOR"
+	modifier = {
+		ship_hull_add = 1080
+		ship_hull_mult = 0.04
+		ship_hull_regen_add_static = 10
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#大型圣殿装甲
+utility_component_template = {
+	key = "large_holylight_god_authority_armor"
+	size = large
+	icon = "GFX_holylight_god_authority_armor"
+	icon_frame = 1
+	power = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 10.17
+			sr_beauty = 0.2
+		}
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_authority" }
+	component_set = "HOLYLIGHT_GOD_AUTHORITY_ARMOR"
+	modifier = {
+		ship_hull_add = 2400
+		ship_hull_mult = 0.06
+		ship_hull_regen_add_static = 25
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#净火炉心
+utility_component_template = {
+	key = "holylight_god_origin_fire_reactor"
+	size = small
+	icon = "GFX_holylight_god_origin_fire_reactor"
+	icon_frame = 1
+	power = 99999
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+
+		holylight_world_tree_stem
+	}
+	component_set = "power_core"
+	prerequisites = { "tech_holylight_god_origin" }
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 1600
+			sr_beauty = 75
+		}
+		upkeep = {
+			energy = 16
+			alloys = 1.6
+			sr_beauty = 0.075
+		}
+	}
+	modifier = {
+		ship_shield_regen_add_perc = 0.04
+		ship_shield_regen_add_static = 12
+		ship_shield_mult = 0.5
+		ships_upkeep_mult = -0.1
+	}
+	ai_weight = {
+		weight = 5000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#神舆铁杖（圣光推进器）
+utility_component_template = {
+	key = "holylight_god_reed_jump_drive"
+	hidden = no
+	size = small
+	icon = "GFX_holylight_god_reed_jump_drive"
+	icon_frame = 1
+	power = -1000
+	ftl = yes
+	jumpdrive = yes
+	size_restriction = {
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "ftl_components"
+	prerequisites = { "tech_holylight_god_reed" }
+	resources = {
+		category = ship_components
+		cost = {
+			sr_beauty = 100
+		}
+		upkeep = {
+			sr_beauty = 0.5
+		}
+	}
+	ship_modifier = {
+		ship_ftl_jumpdrive_range_mult = 2
+		ship_jumpdrive_cooldown_mult = -1
+	}
+	ai_weight = {
+		weight = 2000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#神海潜沉核心(普通舰船推进器)
+utility_component_template = {
+	key = "holylight_god_reed_jump_drive_empty"
+	size = small
+	icon = "GFX_holylight_god_reed_jump_drive"
+	icon_frame = 1
+	power = -200
+	ftl = yes
+	jumpdrive = yes
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "ftl_components"
+	prerequisites = { "tech_holylight_god_reed" }
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 70
+			sr_beauty = 2
+		}
+		upkeep = {
+			energy = 0.7
+			alloys = 0.07
+			sr_beauty = 0.002
+		}
+	}
+	ship_modifier = {
+		ship_windup_mult = -0.25
+		ship_winddown_mult = -0.2
+		ship_ftl_jumpdrive_range_mult = 5
+		ship_emergency_ftl_min_days_mult = -0.85
+		ship_emergency_ftl_mult = -0.8
+	}
+	ai_weight = {
+		weight = 100
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#知觉之塔
+utility_component_template = {
+	key = "holylight_god_tower_sensor"
+	size = medium
+	icon = "GFX_holylight_god_tower_sensor"
+	icon_frame = 1
+	power = -1000
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 13
+			sr_beauty = 1
+		}
+	}
+	sensor_range = 12
+	hyperlane_range = 18
+	ship_modifier = {
+		ship_tracking_add = 30
+		ship_accuracy_mult = 0.3
+	}
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	prerequisites = { "tech_holylight_god_tower" }
+	component_set = "sensor_components"
+	ai_weight = {
+		weight = 10000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#净火光矛
+weapon_component_template = {
+	key = "holylight_god_crown_LANCE_T"
+	size = titanic
+	entity = "invisible_turret_entity"
+	type = instant
+	prio_projectile = yes
+	icon = "GFX_holylight_god_crown_LANCE_T"
+	icon_frame = 1
+	firing_arc = 25
+	min_range = 5
+	damage = { min = 15000 max = 16000 }
+	windup = { min = 10 max = 30 }
+	total_fire_time = 60
+	range = 320
+	accuracy = 1
+	shield_penetration = 1
+	armor_penetration = 1
+	hull_damage = 1.5
+	shield_damage = 2
+	armor_damage = 2
+	tracking = 0.2
+	power = -1000
+	prerequisites = { "tech_holylight_god_crown" }
+	tags = { weapon_type_energy weapon_type_kinetic weapon_type_explosive }
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "HOLYLIGHT_GOD_CROWN_LANCE"
+	projectile_gfx = "lustgod_lance_white"
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 2000
+			sr_beauty = 80
+		}
+		upkeep = {
+			energy = 20
+			alloys = 4
+			sr_beauty = 0.08
+		}
+	}
+	ai_weight = {
+		weight = 1000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#离火之枪
+weapon_component_template = {
+	key = "holylight_god_fire_lance_X"
+	size = extra_large
+	entity = "invisible_turret_entity"
+	type = instant
+	icon = "GFX_holylight_god_fire_lance"
+	icon_frame = 1
+	firing_arc = 25
+	min_range = 5
+	damage = { min = 4000 max = 8000 }
+	windup = { min = 5 max = 15 }
+	total_fire_time = 90
+	range = 300
+	accuracy = 1
+	shield_damage = 1.75
+	shield_penetration = 0.75
+	armor_damage = 2
+	armor_penetration = 0.75
+	hull_damage = 1.5
+	power = -600
+	prerequisites = { "tech_holylight_god_resonance" }
+	size_restriction = {
+		holylight_god_mother_ship
+		holylight_god_worship
+		holylight_god_titan
+		holylight_god_ship
+		holylight_world_tree
+		holylight_dragon_paopao
+	}
+	component_set = "HOLYLIGHT_GOD_FIRE_LANCE"
+	projectile_gfx = "lustgod_lance_blue"
+	tags = { weapon_type_energy weapon_type_kinetic }
+	ai_tags = { weapon_role_artillery }
+	ai_tag_weight = 0
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = 1350
+			sr_beauty = 54
+		}
+		upkeep = {
+			energy = 13.5
+			alloys = 2.7
+			sr_beauty = 0.054
+		}
+	}
+	ai_weight = {
+		weight = 1000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+#硫磺神火
+utility_component_template = {
+	key = "HOLYLIGHTGOD_SULFUROUS_BLAST"
+	size = medium
+	icon = "GFX_lustgod_pre_destroy"
+	icon_frame = 1
+	power = -100
+	component_set = "holylightgod_expansion_slot"
+	prerequisites = { "tech_holylight_god_crown" }
+	resources = {
+		category = ship_components
+		cost = {
+			sr_beauty = 15
+		}
+	}
+	modifier = {
+		ship_weapon_damage = 0.4
+		ship_orbital_bombardment_mult = 1
+		ship_accuracy_mult = 0.25
+	}
+	ai_weight = {
+		weight = 1000
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_beauty }
+		}
+		modifier = {
+			factor = 0
+			is_pure_empire = no
+		}
+	}
+}
+
+utility_component_template = {
+	key = "holylight_world_tree_stem"
+	size = medium
+	icon = "GFX_holylight_world_tree_leaf_S"
+	icon_frame = 1
+	power = 0
+	size_restriction = {
+		holylight_world_tree_stem
+	}
+	component_set = "HOLYLIGHT_WORLD_TREE_STEM_AURA"
+	resources = {
+		category = ship_components
+	}
+	hostile_aura = {
+		name = "holylight_world_tree_stem"
+		radius = 1600
+		apply_on = ships
+		stack_info = {
+			id = aura_holylight_world_tree_stem
+			priority = 1
+		}
+		damage_per_day = {
+			accuracy = 1
+			damage = {
+				min = 50
+				max = 300
+			}
+			shield_penetration = 1
+			armor_penetration = 1
+		}
+		graphics = {
+			area_effect = {
+				entity = "circle_area_entity"
+				dynamic_scale = yes
+			}
+			ship_effect = {
+				entity = "ship_aura_negative_entity"
+				dynamic_scale = no
+			}
+		}
+	}
+	# valid_for_country = { has_country_flag = holylight_world_tree_stem } #还有谁能到shipsize
+	ai_weight = { weight = 0 }
+}
+
+
+###欲望能源附件

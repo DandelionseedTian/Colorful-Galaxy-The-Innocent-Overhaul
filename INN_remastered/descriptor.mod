@@ -1,0 +1,11 @@
+version="0.4.1"
+tags={
+	"Balance"
+	"Buildings"
+	"Economy"
+	"Overhaul"
+	"Fixes"
+}
+name="圣歌少女经济系统大修与其它"
+supported_version="v4.2.*"
+remote_file_id="3501134910"

@@ -1,0 +1,213 @@
+namespace = CG_INN_auth
+
+#用于伊甸克隆制
+
+
+#周期性移除所有领袖的克隆劣化
+#每12月1次！
+country_event = {
+	id = CG_INN_auth.5001
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		is_cloning_authority = yes
+		has_authority = auth_white_eden
+	}
+	
+	immediate = {
+		every_owned_leader = {
+			limit = {
+				is_gestalt_node = no
+				is_robotic_species = no
+				NOT = {
+					has_trait = leader_trait_has_backup_clone
+					#has_leader_flag = ignore_country_clone_pulse
+
+				}
+				
+			}
+			leader_event = {
+					id = CG_INN_auth.5002
+					days = 30
+					random = 30
+			}
+		}
+		every_owned_leader = {
+			limit = {
+				is_gestalt_node = no
+				is_robotic_species = no
+				OR = {
+					#has_trait = leader_trait_has_backup_clone
+					#has_leader_flag = ignore_country_clone_pulse
+					has_trait = leader_trait_backup_clone
+					has_trait = leader_trait_backup_clone_2
+					has_trait = leader_trait_backup_clone_3
+				}
+			}
+			leader_event = {
+				id = CG_INN_auth.5003
+				days = 30
+				random = 30
+			}
+		}
+
+		every_pool_leader = {
+			limit = {
+				#is_gestalt_node = no
+				is_robotic_species = no
+				NOT = {
+					has_trait = leader_trait_has_backup_clone
+					#has_leader_flag = ignore_country_clone_pulse
+
+				}
+				
+			}
+			leader_event = {
+					id = CG_INN_auth.5002
+					days = 30
+					random = 30
+			}
+
+		}
+
+
+	}
+
+
+
+
+
+
+
+
+}
+
+leader_event = {
+	id = CG_INN_auth.5002
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		NOT = {
+			has_trait = leader_trait_has_backup_clone
+		}
+	
+	}
+	immediate = {
+		add_trait = { trait = leader_trait_has_backup_clone }
+	}
+
+}
+
+leader_event = {
+	id = CG_INN_auth.5003
+	is_triggered_only = yes
+	hide_window = yes
+
+	immediate = {
+		if = {
+			limit = { has_trait = leader_trait_backup_clone }
+			remove_trait =  leader_trait_backup_clone 
+		}
+		if = {
+			limit = { has_trait = leader_trait_backup_clone_2 }
+			remove_trait =  leader_trait_backup_clone_2 
+		}
+		if = {
+			limit = { has_trait = leader_trait_backup_clone_3 }
+			remove_trait =  leader_trait_backup_clone_3 
+		}
+
+		remove_trait =  leader_trait_backup_clone
+		remove_trait =  leader_trait_backup_clone_2
+		remove_trait =  leader_trait_backup_clone_3
+	}
+
+}
+
+
+
+country_event = {
+	id = CG_INN_auth.6001
+	#is_triggered_only = yes
+	is_triggered_only = yes
+	hide_window = yes
+
+	trigger = {
+		is_mutation_authority = yes
+		has_authority = auth_white_eden
+		NOT = { has_origin = origin_INN_dragon_knight }
+	}
+
+	immediate = {
+		THIS = {
+			update_country_colony_diversity_var = yes
+			update_country_colony_diversity_modifier = yes
+		}
+	}
+}
+
+
+planet_event = {
+	id = CG_INN_auth.6010
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		exists = owner
+		owner = {
+			is_mutation_authority = yes
+			has_authority = auth_white_eden
+		}
+	}
+	immediate = {
+		owner = {
+			country_event = {
+				id = CG_INN_auth.6001
+				days = 1
+			}
+		}
+	}
+}
+
+#用于星球所有权转移扳机
+planet_event = {
+	id = CG_INN_auth.6011
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		is_colony = yes
+	}
+	immediate = {
+		if = {
+			limit = {
+				exists = From
+				From = {
+					is_mutation_authority = yes
+					has_authority = auth_white_eden
+				}
+			}
+			From = {
+				country_event = {
+					id = CG_INN_auth.6001
+					days = 1
+				}
+			}
+		}
+		
+		if = {
+			limit = {
+				exists = FromFrom
+				FromFrom = {
+					is_mutation_authority = yes
+					has_authority = auth_white_eden
+				}
+			}
+			FromFrom = {
+				country_event = {
+					id = CG_INN_auth.6001
+					days = 1
+				}
+			}
+		}
+		
+	}
+}

@@ -1,0 +1,79 @@
+#我觉得4.x版本如果不改建筑机制的话，那么世界树建筑基本可以入土了。家人们谁懂啊，刚打下一个ai球，把世界树种到城市区划的后面去了，甚至种到矿物区了。讽刺的是，这个版本从功利上鼓励你触发这种不合理的现象。
+#保留了附庸建筑，并且数值还会增强，目标是5级母树下附庸子树直接+30忠诚
+#母树分支
+d_INN_world_tree_branch = {
+	is_for_colonizable = yes
+
+
+	should_swap_deposit_on_terraforming = no
+	potential = { always = no }
+	
+	category = deposit_cat_rare
+
+	
+
+	inline_script = world_tree_level_buffs/branch_astrayed
+	inline_script = world_tree_level_buffs/branch_0
+	inline_script = world_tree_level_buffs/branch_1
+	inline_script = world_tree_level_buffs/branch_2
+	inline_script = world_tree_level_buffs/branch_3
+	inline_script = world_tree_level_buffs/branch_4
+	inline_script = world_tree_level_buffs/branch_5
+	#inline_script = world_tree_level_buffs/branch_jobs
+	#inline_script = world_tree_level_buffs/stem_jobs
+
+	
+	inline_script = world_tree_level_buffs/mutation_deposit_jobs_cascade
+
+
+}
+
+
+#母树主干
+d_INN_world_tree_stem = {
+	is_for_colonizable = yes
+
+
+	should_swap_deposit_on_terraforming = no
+	potential = { always = no }
+	
+	category = deposit_cat_rare
+
+	
+
+
+	inline_script = world_tree_level_buffs/branch_astrayed
+	inline_script = world_tree_level_buffs/stem_0
+	inline_script = world_tree_level_buffs/stem_1
+	inline_script = world_tree_level_buffs/stem_2
+	inline_script = world_tree_level_buffs/stem_3
+	inline_script = world_tree_level_buffs/stem_4
+	inline_script = world_tree_level_buffs/stem_5
+	#inline_script = world_tree_level_buffs/stem_jobs
+
+	inline_script = world_tree_level_buffs/mutation_deposit_jobs_cascade
+	
+}
+
+
+#测试
+d_INN_world_tree_flower = {
+	is_for_colonizable = yes
+	icon = "d_progenitor"
+	category = deposit_cat_rare
+
+	potential = { always = no }
+
+	planet_modifier = {
+		fake_pop_growth_mod = 10000
+		planet_stability_add = 5
+		planet_amenities_mult = 0.2
+	}
+
+	triggered_planet_pop_group_modifier_for_all = {
+		potential = {
+			always = yes
+		}
+		bonus_pop_growth = 10000
+	}
+}

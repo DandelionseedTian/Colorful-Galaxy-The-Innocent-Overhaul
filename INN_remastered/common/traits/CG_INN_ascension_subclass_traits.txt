@@ -1,0 +1,443 @@
+#这些特质理应和老练特质一起赋予，在每次更新检查时根据老练特质直接给予对应特质
+#这些特质不能在升级时被选择！
+#目前测试出以下“时间修正”在超过-100%时会出现意料之外的问题：星海共同体否决、紧急提案冷却，MIA时间
+
+#总督
+#产业专员：守座者（同原版，+25%星球决议速度，加入同星区半额效果）
+#帝国代表：颂诗者（-1000%联邦思潮税，-1000%联邦成员变动税，+100联邦每月经验；-50%星海共同体否决、紧急议案冷却，-50%星海共同体提案花费）
+#国务顾问：施证者（+20%岗位效率，+25%行星飞升效果，-25%帝国规模效应）
+#外交使节：宣敕者（+100附庸接受度，+5每月附庸忠诚度，+100%渗透速度，+3特使数目，±2间谍行动技能对抗增益）
+#指挥官
+#提督：示圣者（同原版，增加射程）
+#将军：拟人者（同原版）
+#监督专员：镇罪者（全星区附赠超光速抑制，-200%轨道轰炸承伤（星区内减半），+200%陆军招募速度（星区内减半），+10虚空防卫军数量，-1000犯罪（星区内减半），+150%奴隶岗位效率（星区内减半））
+#战略家：启业者（+75%造舰速度，+500%恒星基地升级、模块与建筑速度,+40%护盾与装甲硬化，+75%亚光，+10力量投射）
+#科学家
+#统计学家：传热者（同原版）
+#探索者：烛夜者（+100%亚光，+5隐形强度，-1000%隐形护盾税，+100%调查速度，+75%异常发现机会，-100%MIA时间，+300闪避，+300%脱战概率，+10脱战机会）
+#前线学者：撰历者（+4考古等级，+4星界裂隙等级，+100%考古速度，+100%星界裂隙速度，+100%异常研究速度）
+#分析专员：琢辉者（突出一个恶堕新法科研）
+
+###############################
+#Official Pseudo Subclasses
+###############################
+
+#守座者
+#行星基建速度+25%，决议读条速度+10%，犯罪-20%，住房消耗-30%，岗位效率+10%；恒星基地建筑与模块建造速度+20%；以上全部效果在同星区内减半
+leader_holylight_subclass_official_governor = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_holylight_trait_governor"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    planet_modifier = {
+        planet_decision_enact_speed_mult = 0.1
+		planet_stability_add = 10
+		planet_crime_mult = -0.2
+		planet_building_build_speed_mult = 0.25
+		starbase_building_build_speed_mult = 0.2
+		starbase_module_build_speed_mult = 0.2
+        pop_housing_usage_mult = -0.3
+        pop_bonus_workforce_mult = 0.1
+    }
+    sector_modifier = {
+        planet_decision_enact_speed_mult = 0.05
+        planet_stability_add = 5
+        planet_crime_mult = -0.1
+        planet_building_build_speed_mult = 0.125
+        starbase_building_build_speed_mult = 0.1
+        starbase_module_build_speed_mult = 0.1
+        pop_housing_usage_mult = -0.15
+        pop_bonus_workforce_mult = 0.05
+    }
+    leader_class = { official }
+    ai_weight = {
+        base = 0
+    }
+
+
+
+}
+
+
+#颂诗者
+#联邦思潮税、成员变更税-1000%，每月经验+100；星海共同体外交权重+50%，提出决议花费-50%，否决与紧急投票冷却-1000%
+leader_holylight_subclass_official_delegate = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_holylight_trait_governor"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    federation_modifier = {
+        cohesion_ethics_penalty_mult = -10
+        federation_join_malus_mult = -10
+        federation_leave_malus_mult = -10
+        federation_experience_add = 100
+    }
+    galcom_modifier = {
+        #resolution_cost_mult = -0.5 #这玩意真不顶用
+        diplo_weight_mult = 0.5
+        #暂且给cd弄个-1000%看看会不会出问题。会的
+        veto_cooldown_mult = -0.4
+        emergency_measures_cooldown_mult = -0.4
+        #
+
+    }
+    leader_class = { official }
+    ai_weight = 0
+}
+
+#宣敕者
+#附庸接受度+100，附庸忠诚度每月+5，渗透速度+100%，使者+3，我方间谍行动费用-50%，难度-2，敌方间谍行动费用+25%，难度+2
+leader_holylight_subclass_official_diplomacy_councilor = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_holylight_trait_governor"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+    leader_class = { official }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    councilor_modifier = {
+        country_subject_acceptance_add = 100
+        monthly_loyalty_from_subjects = 5
+        intel_gain_speed = 1
+        envoys_add = 3
+        espionage_operation_cost_mult = -0.5
+        espionage_operation_difficulty_add = -2
+        espionage_hostile_operation_cost_mult = 0.25
+        espionage_hostile_operation_difficulty_add = 2
+    }
+    ai_weight = 0
+}
+
+#施证者
+#全国岗位效率+20%，行星飞升效果+25%，议程速度+25%,帝国规模效应-25%，巨构建造速度+50%，巨构并发+1
+leader_holylight_subclass_official_economy_councilor = {
+     inline_script = {
+		script = trait/cg_icon
+		CLASS = official
+		ICON = "GFX_leader_holylight_trait_governor"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+    leader_class = { official }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    councilor_modifier = {
+        pop_bonus_workforce_mult = 0.2
+        planetary_ascension_cost_mult = -0.2
+        council_agenda_progress_speed = 0.25
+        empire_size_penalty_mult = -0.25
+        megastructure_build_speed_mult = 0.5
+        country_megastructure_build_cap_add = 1
+    }
+    ai_weight = 0
+}
+
+###############################
+#Commander Pseudo Subclasses
+###############################
+#提督：示圣者（同原版，增加射程）
+leader_holylight_subclass_commander_admiral = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_holylight_trait_admiral"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    leader_class = { commander }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    fleet_modifier = {
+        #诶我说，你的特莉亚技能不早就给了射速和攻击吗，都什么时候了你还要那点折合光天神原2000人的加成？
+		#ship_weapon_damage = 0.2
+        #ship_fire_rate_mult = 0.15
+        ship_weapon_range_mult = 0.25
+		ship_speed_mult = 0.15
+        ship_windup_mult = -0.25
+        #先来个神舆铁杖试试成色！
+        ship_jumpdrive_cooldown_mult = -10 
+        ship_ftl_jumpdrive_range_mult = 0.8
+		ship_disengage_chance_mult = 0.3
+		ship_sensor_range_add = 1
+		ship_hyperlane_range_add = 1
+		ships_upkeep_mult = -0.1
+	}
+}
+#将军：拟人者（同原版）
+leader_holylight_subclass_commander_general = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_holylight_trait_general"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    leader_class = { commander }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    army_modifier = {
+		army_health = 1
+		army_morale = 2
+		army_damage_mult = 0.3
+		army_morale_damage_mult = 0.3
+        army_disengage_chance_mult = 10
+		army_experience_gain_mult = 1
+	}
+    #测试一下连带伤害
+    triggered_army_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                AND = {
+                    OR = {
+                        has_ethic = ethic_xenophobe
+                        has_ethic = ethic_fanatic_xenophobe
+                    }
+                    NOR = {
+                        has_ethic = ethic_pacifist
+                        has_ethic = ethic_fanatic_pacifist
+                    }
+                }
+            }
+        }
+        army_collateral_damage_mult = 10 #图！
+    }
+    triggered_army_modifier = {
+        potential = {
+            exists = owner
+            owner = {
+                NAND = {
+                    OR = {
+                        has_ethic = ethic_xenophobe
+                        has_ethic = ethic_fanatic_xenophobe
+                    }
+                    NOR = {
+                        has_ethic = ethic_pacifist
+                        has_ethic = ethic_fanatic_pacifist
+                    }
+                }
+            }
+        }
+        army_collateral_damage_mult = -10
+    }
+}
+#监督专员：镇罪者（全星区附赠超光速抑制，-200%轨道轰炸承伤（星区内减半），+200%陆军招募速度（星区内减半），+10虚空防卫军数量，-1000犯罪（星区内减半），+150%奴隶岗位效率（星区内减半））
+leader_holylight_subclass_commander_governor = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_holylight_trait_general"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    leader_class = { commander }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+
+    ftl_inhibitor = yes
+    planet_modifier = {
+        planet_orbital_bombardment_damage = -2
+        army_defense_health_mult = 1
+        army_defense_damage_mult = 0.8
+        planet_army_build_speed_mult = 2
+        planet_defense_armies_add = 14
+        planet_crime_add = -1000
+        pop_cat_slave_bonus_workforce_mult = 1.5
+        #pop_cat_chip_slave_bonus_workforce_mult = 1
+        pop_cat_slave_political_power = -1
+        #pop_cat_chip_slave_political_power = -10
+    }
+    sector_modifier = {
+        planet_orbital_bombardment_damage = -1
+        army_defense_health_mult = 0.5
+        army_defense_damage_mult = 0.4
+        planet_army_build_speed_mult = 1
+        planet_defense_armies_add = 7
+        planet_crime_add = -500
+        pop_cat_slave_bonus_workforce_mult = 0.75
+        pop_cat_chip_slave_bonus_workforce_add = 0.5
+        pop_cat_slave_political_power = -0.5
+        #pop_cat_chip_slave_political_power = -5
+        #planetary_ftl_inhibitor = yes
+    }
+}
+#战略家：启业者（+75%造舰速度，+30%护盾与装甲硬化，+75%亚光，+10力量投射,+1000%恒星基地升级速度）
+leader_holylight_subclass_commander_councilor = {
+     inline_script = {
+		script = trait/cg_icon
+		CLASS = commander
+		ICON = "GFX_leader_holylight_trait_admiral"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+    leader_class = { commander }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    councilor_modifier = {
+        country_power_projection_influence_produces_add = 10
+        country_power_projection_sr_beauty_produces_add = 25  #玩挺大
+        starbase_shipyard_build_speed_mult = 0.75
+        starbase_upgrade_speed_mult = 10
+        starbase_module_build_speed_mult = 10
+        starbase_building_build_speed_mult = 10
+        starbase_defense_platform_capacity_add = 16
+        ship_shield_hardening_add = 0.3
+        ship_armor_hardening_add = 0.3
+        ship_speed_mult = 0.75
+    }
+}
+
+
+
+###############################
+#Scientist Pseudo Subclasses
+###############################
+#统计学家：传热者（同原版？）
+leader_holylight_subclass_scientist_councilor = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_holylight_trait_scientist"
+		RARITY = common
+		COUNCIL = yes
+		TIER = none
+	}
+    leader_class = { scientist }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    councilor_modifier = {
+        all_technology_research_speed = 0.1
+        ship_archaeological_site_clues_add = 1
+        ship_astral_rift_clues_add = 1
+        #leader_trait_selection_options_add = 3
+        species_leader_exp_gain = 0.3
+		#science_ship_survey_speed = 0.1
+		#category_holylight_research_speed_mult = 0.1
+		#ship_anomaly_generation_chance_mult = 0.1
+		#ship_anomaly_research_speed_mult = 0.1
+		#ship_anomaly_fail_risk = -0.1
+		#ship_archaeological_site_excavation_speed_mult = 0.1
+    }
+}
+#探索者：烛夜者（+100%亚光，+5隐形强度，-75%隐形冷却，+100%调查速度，+75%异常发现机会，-45%MIA时间，+300闪避，+300%脱战概率，+10脱战机会）
+#她乃彼在，她乃此在，她乃泛在。
+leader_holylight_subclass_scientist_explorer = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_holylight_trait_scientist"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    leader_class = { scientist }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    modifier = {
+        ship_speed_mult = 1
+        ship_sensor_range_add = 4
+        ship_hyperlane_range_add = 10
+        ship_cloaking_strength_add = 5
+        ship_cloaking_detection_add = 5
+        cloaking_cooldown = -0.75
+        science_ship_survey_speed = 1
+        ship_anomaly_generation_chance_mult = 0.75
+        ship_jumpdrive_cooldown_mult = -10
+        ship_ftl_jumpdrive_range_mult = 3
+        ship_evasion_add = 300
+        ship_disengage_chance_mult = 3
+        ship_disengage_opportunities_add = 10
+        fleet_mia_time_mult = -0.4
+    }
+}
+#前线学者：撰历者（+4考古等级，+4星界裂隙等级，+100%考古速度，+100%星界裂隙速度，+100%异常研究速度）
+#她乃昔在，她乃今在，她乃恒在。
+leader_holylight_subclass_scientist_scholar = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_holylight_trait_scientist"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    leader_class = { scientist }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    modifier = {
+        ship_archaeological_site_clues_add = 4
+        ship_archaeological_site_excavation_speed_mult = 1
+        ship_astral_rift_clues_add = 4
+        ship_astral_rift_speed_mult = 1
+        ship_anomaly_research_speed_mult = 1
+    }
+}
+
+#分析专员：琢辉者（新法科研！）
+leader_holylight_subclass_scientist_governor = {
+    inline_script = {
+		script = trait/cg_icon
+		CLASS = scientist
+		ICON = "GFX_leader_holylight_trait_scientist"
+		RARITY = common
+		COUNCIL = no
+		TIER = none
+	}
+    leader_class = { scientist }
+    initial = no
+    leader_potential_add = { always = no }
+    immortal_leaders = yes
+    planet_modifier = {
+        job_holylight_researcher_per_pop = 0.05
+        job_holylight_researcher2_per_pop = 0.01
+        job_holylight_doctor_per_pop = 0.002
+        #上面是新法科研，下面也是新法科研
+        planet_civilians_sr_christian_upkeep_add = 0.5
+        planet_civilians_physics_research_produces_add = 2
+        planet_civilians_society_research_produces_add = 2
+        planet_civilians_engineering_research_produces_add = 2
+        #性感修女上门补习
+    }
+    sector_modifier = {
+        job_holylight_researcher_per_pop = 0.025
+        job_holylight_researcher2_per_pop = 0.005
+        job_holylight_doctor_per_pop = 0.001
+        #上面是保守的新法科研，下面是激进的新法科研
+        planet_civilians_sr_christian_upkeep_add = 0.25
+        planet_civilians_physics_research_produces_add = 1
+        planet_civilians_society_research_produces_add = 1
+        planet_civilians_engineering_research_produces_add = 1
+    }
+}

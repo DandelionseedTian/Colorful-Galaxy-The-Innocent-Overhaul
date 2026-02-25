@@ -1,0 +1,65 @@
+namespace = CG_inn
+
+#跨越无限
+
+#把建筑判定改成局势判定
+country_event = {
+	id = CG_inn.25
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			has_modifier = CG_holylight_god_unlimited_modifer
+			is_country_type = holylight_god_heaven
+		}
+		fromfrom = {
+			NOR = {
+				is_ship_size = science
+				is_ship_size = colonizer
+				is_ship_size = constructor
+				is_ship_size = transport
+			}
+		}
+		from = { NOR = {
+			is_country_type = old_empire_cg
+			is_country_type = destruction_light
+		} }
+		from = {
+			NOT = {
+				AND = {
+					is_country_type = ten_crisis_empire
+					OR = {
+						has_global_flag = CG_crisis_superise
+						has_global_flag = CG_crisis_OMG
+					}
+				}
+			}
+		}
+	}
+	immediate = {
+		fromfromfrom = {
+			remove_modifier = CG_holylight_god_unlimited_debuff
+			if = {
+				limit = {
+					root = {
+						OR = {
+							has_modifier = inn_crusade_7
+							AND = {
+								has_origin = origin_INN_world_tree
+								#any_owned_planet = { has_building = building_world_tree_5 }
+								has_country_flag = INN_world_tree_stage_5  #改成查看局势进度
+							}
+							is_country_type = holylight_god_heaven
+						}
+					}
+				}
+				add_modifier = { modifier = CG_holylight_god_unlimited_debuff days = 5 }
+			}
+			else_if = {
+				limit = { root = { is_country_type = old_empire_cg } }
+				add_modifier = { modifier = CG_old_empire_unlimited_debuff }
+			}
+			else = { add_modifier = { modifier = CG_holylight_god_unlimited_debuff days = 3 } }
+		}
+	}
+}

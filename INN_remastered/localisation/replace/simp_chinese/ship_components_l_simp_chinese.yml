@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ elf_torpedo_computers:0 "圣光演算接口（鱼雷）"
+ elf_carrier_computers:0 "圣光演算接口（航母）"
+ elf_swarm_computers:0 "圣光演算接口（蜂拥）"
+ elf_picket_computers:0 "圣光演算接口（屏卫）"
+ elf_line_computers:0 "圣光演算接口（线列）"
+ elf_artillery_computers:0 "圣光演算接口（炮击）"
+ elf_platform_computers:0 "圣光演算接口（平台）"
+ elf_starbase_computers:0 "圣光演算接口（堡垒）"

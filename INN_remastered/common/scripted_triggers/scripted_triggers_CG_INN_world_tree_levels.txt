@@ -1,0 +1,98 @@
+#用来判定母树等级
+
+#scope: country
+has_INN_world_tree_stage_1 = {
+	has_country_flag = INN_world_tree_stage_1
+}
+
+has_INN_world_tree_stage_2 = {
+	has_country_flag = INN_world_tree_stage_2
+}
+
+has_INN_world_tree_stage_3 = {
+	has_country_flag = INN_world_tree_stage_3
+}
+
+has_INN_world_tree_stage_4 = {
+	has_country_flag = INN_world_tree_stage_4
+}
+
+has_INN_world_tree_stage_5 = {
+	has_country_flag = INN_world_tree_stage_5
+}
+
+country_has_INN_world_tree_stage_1_or_greater = {
+	OR = {
+		has_country_flag = INN_world_tree_stage_1
+		has_country_flag = INN_world_tree_stage_2
+		has_country_flag = INN_world_tree_stage_3
+		has_country_flag = INN_world_tree_stage_4
+		has_country_flag = INN_world_tree_stage_5
+	}
+}
+
+country_has_INN_world_tree_stage_2_or_greater = {
+	OR = {
+		has_country_flag = INN_world_tree_stage_2
+		has_country_flag = INN_world_tree_stage_3
+		has_country_flag = INN_world_tree_stage_4
+		has_country_flag = INN_world_tree_stage_5
+	}
+}
+
+country_has_INN_world_tree_stage_3_or_greater = {
+	OR = {
+		has_country_flag = INN_world_tree_stage_3
+		has_country_flag = INN_world_tree_stage_4
+		has_country_flag = INN_world_tree_stage_5
+	}
+}
+
+country_has_INN_world_tree_stage_4_or_greater = {
+	OR = {
+		has_country_flag = INN_world_tree_stage_4
+		has_country_flag = INN_world_tree_stage_5
+	}
+}
+
+country_has_INN_world_tree_stage_5_or_greater = {
+	OR = {
+		has_country_flag = INN_world_tree_stage_5
+	}
+}
+
+#scope: deposit
+deposit_owner_has_INN_world_tree_stage_1 = {
+	planet = {
+		exists = owner
+		owner = { has_INN_world_tree_stage_1 }
+	}
+}
+
+deposit_owner_has_INN_world_tree_stage_2 = {
+	planet = {
+		exists = owner
+		owner = { has_INN_world_tree_stage_2 }
+	}
+}
+
+deposit_owner_has_INN_world_tree_stage_3 = {
+	planet = {
+		exists = owner
+		owner = { has_INN_world_tree_stage_3 }
+	}
+}
+
+deposit_owner_has_INN_world_tree_stage_4 = {
+	planet = {
+		exists = owner
+		owner = { has_INN_world_tree_stage_4 }
+	}
+}
+
+deposit_owner_has_INN_world_tree_stage_5 = {
+	planet = {
+		exists = owner
+		owner = { has_INN_world_tree_stage_5 }
+	}
+}

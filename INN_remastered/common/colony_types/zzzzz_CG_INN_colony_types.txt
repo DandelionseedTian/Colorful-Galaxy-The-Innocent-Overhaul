@@ -1,0 +1,230 @@
+#信仰之城
+col_faith = {
+	icon = GFX_colony_type_crucible_world
+	potential = {
+		exists = owner
+		is_pure_empire = yes
+	}
+	planet_modifier = {
+		planet_building_build_speed_mult = 0.2
+		planet_holyclergy_produces_mult = 0.1
+		planet_holyclergy_upkeep_mult = -0.1
+	}
+	weight_modifier = {
+		base = 0
+		modifier = {
+			add = 20
+			is_planet_class = pc_holylight_city
+		}
+		modifier = {
+			add = 5
+			OR = {
+				num_buildings = { type = "building_holy_chapel" value >= 1 }
+				num_buildings = { type = "building_holy_taoist_temple" value >= 1 }
+			}
+		}
+		modifier = {
+			add = 10
+			OR = {
+				num_buildings = { type = "building_holy_church" value >= 1 }
+				num_buildings = { type = "building_holy_guanmiao_terrace" value >= 1 }
+			}
+		}
+		modifier = {
+			add = 15
+			OR = {
+				num_buildings = { type = "building_holy_cathedral" value >= 1 }
+				num_buildings = { type = "building_holy_taiqing_palace" value >= 1 }
+			}
+		}
+		modifier = {
+			add = 1000
+			num_buildings = { type = "building_national_cathedral" value >= 1 }
+		}
+		modifier = {
+			factor = 0
+			is_capital = yes
+		}
+	}
+}
+
+col_pure_metallurgy = {
+	icon = GFX_colony_type_habitat_foundry
+	potential = {
+		exists = owner
+		is_pure_empire = yes
+	}
+	planet_modifier = {
+		planet_jobs_alloys_produces_mult = 0.2
+		planet_holyclergy_upkeep_mult = -0.1
+	}
+	weight_modifier = {
+		modifier = {
+			add = 10
+			num_buildings = { type = "building_holylight_industry" value >= 1 }
+		}
+		modifier = {
+			add = 20
+			num_buildings = { type = "building_holylight_industry2" value >= 1 }
+		}
+		modifier = {
+			add = 30
+			num_buildings = { type = "building_holylight_industry3" value >= 1 }
+		}
+		modifier = {
+			factor = 0
+			is_capital = yes
+		}
+	}
+}
+
+col_pure_craft = {
+	icon = GFX_colony_type_habitat_factory
+	potential = {
+		exists = owner
+		is_pure_empire = yes
+	}
+	planet_modifier = {
+		planet_jobs_consumer_goods_produces_mult = 0.2
+		planet_holyclergy_upkeep_mult = -0.1
+	}
+	weight_modifier = {
+		modifier = {
+			add = 10
+			num_buildings = { type = "building_shimmering_gift_plant" value >= 1 }
+		}
+		modifier = {
+			add = 20
+			num_buildings = { type = "building_shimmering_gift_plant2" value >= 1 }
+		}
+		modifier = {
+			add = 30
+			num_buildings = { type = "building_shimmering_gift_plant3" value >= 1 }
+		}
+		modifier = {
+			factor = 0
+			is_capital = yes
+		}
+	}
+}
+
+col_pure_research = {
+	icon = GFX_colony_type_habitat_research
+	potential = {
+		exists = owner
+		is_pure_empire = yes
+	}
+	planet_modifier = {
+		planet_jobs_physics_research_produces_mult = 0.2
+		planet_jobs_society_research_produces_mult = 0.2
+		planet_jobs_engineering_research_produces_mult = 0.2
+	}
+	weight_modifier = {
+		modifier = {
+			add = 10
+			num_buildings = { type = "building_holylight_research_college" value >= 1 }
+		}
+		modifier = {
+			add = 20
+			num_buildings = { type = "building_holylight_research_college2" value >= 1 }
+		}
+		modifier = {
+			add = 30
+			num_buildings = { type = "building_holylight_research_college3" value >= 1 }
+		}
+		modifier = {
+			factor = 0
+			is_capital = yes
+		}
+	}
+}
+
+col_pure_produce = {
+	icon = GFX_colony_type_normal_colony
+	potential = {
+		exists = owner
+		is_pure_empire = yes
+	}
+	planet_modifier = {
+		planet_jobs_energy_produces_mult = 0.2
+		planet_jobs_minerals_produces_mult = 0.2
+		planet_jobs_food_produces_mult = 0.2
+	}
+	weight_modifier = {
+		modifier = {
+			add = 15
+			num_buildings = { type = "building_holylight_workstation" value >= 1 }
+		}
+		modifier = {
+			add = 30
+			num_buildings = { type = "building_holylight_workstation2" value >= 1 }
+		}
+		modifier = {
+			factor = 0
+			is_capital = yes
+		}
+	}
+}
+
+
+#信仰之都
+col_faith_capital = {
+	icon = GFX_colony_type_crucible_world
+	potential = {
+		exists = owner
+		is_pure_empire = yes
+		is_capital = yes
+	}
+	planet_modifier = {
+		planet_building_build_speed_mult = 0.33
+		planet_holyclergy_produces_mult = 0.25
+		planet_holyclergy_upkeep_mult = -0.25
+		planet_jobs_physics_research_produces_mult = 0.1
+		planet_jobs_society_research_produces_mult = 0.1
+		planet_jobs_engineering_research_produces_mult = 0.1
+		planet_researchers_upkeep_mult = -0.25
+		planet_stability_add = 5
+		planet_amenities_add = 1000
+		planet_housing_add = 1000
+		pop_government_ethic_attraction = 1
+		planet_resettlement_unemployed_destination_mult = 1
+		planet_jobs_produces_mult = 0.1
+	}
+	weight_modifier = {
+		base = 1000
+		
+		modifier = {
+			add = 20
+			is_planet_class = pc_holylight_city
+		}
+		modifier = {
+			add = 5
+			OR = {
+				num_buildings = { type = "building_holy_chapel" value >= 1 }
+				num_buildings = { type = "building_holy_taoist_temple" value >= 1 }
+			}
+		}
+		modifier = {
+			add = 10
+			OR = {
+				num_buildings = { type = "building_holy_church" value >= 1 }
+				num_buildings = { type = "building_holy_guanmiao_terrace" value >= 1 }
+			}
+		}
+		modifier = {
+			add = 15
+			OR = {
+				num_buildings = { type = "building_holy_cathedral" value >= 1 }
+				num_buildings = { type = "building_holy_taiqing_palace" value >= 1 }
+			}
+		}
+		modifier = {
+			add = 1000
+			num_buildings = { type = "building_national_cathedral" value >= 1 }
+		}
+		modifier = {
+			factor = 1000
+			is_capital = yes
+		}
+	}
+}

@@ -1,0 +1,55 @@
+@growth_loss_due_to_rerooting = -12
+namespace = CG_INN_world_tree_growth
+
+#因在殖民地伸展分支而获得1成长度
+country_event = {
+	id = CG_INN_world_tree_growth.1001
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		country_has_situation =  { SITUATION = situation_INN_world_tree_growth }
+
+	}
+
+	immediate = {
+		#我真的不确定怎么写！
+
+		every_situation = {
+			limit = { is_situation_type  = situation_INN_world_tree_growth }
+			add_situation_progress = 1
+		}
+
+	}
+
+
+}
+
+
+
+#测试：因重定主根而损失若干成长度
+country_event = {
+	id = CG_INN_world_tree_growth.1010
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		country_has_situation =  { SITUATION = situation_INN_world_tree_growth }
+
+	}
+
+	immediate = {
+		every_situation = {
+			limit = { is_situation_type  = situation_INN_world_tree_growth }
+			add_situation_progress = @growth_loss_due_to_rerooting
+		}
+
+	}
+
+
+
+
+
+
+
+}

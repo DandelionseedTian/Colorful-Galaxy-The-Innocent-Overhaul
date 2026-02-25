@@ -1,0 +1,40 @@
+planet_modifier = {
+	logistic_growth_mult = 0.25
+	pop_environment_tolerance = 0.1
+}
+
+planet_modifier = {
+	#pop_ethic_spiritualist_attraction_mult = 0.5
+	#pop_government_ethic_attraction = 0.5
+	planet_housing_add = 500
+}
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		has_trait = trait_DC_ethic_asceticism
+	}
+	bonus_pop_growth = 2
+}
+triggered_planet_modifier = {
+	fake_pop_growth_mod = 2
+}
+#triggered_planet_modifier = {
+#	potential = {
+#		exists = owner
+#		owner = { NOT = { has_origin=origin_INN_world_tree } }
+#		pop_ethic_pacificist_attraction_mult = 0.5
+#		pop_ethic_spiritualist_attraction_mult = 0.5
+#	}
+#
+#
+#}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_INN_world_tree }
+	}
+	planet_jobs_unity_produces_mult = 0.1
+	planet_stability_add = 5
+	pop_government_ethic_attraction = 0.5
+}
+
+custom_tooltip = only_assembly_magical_girl

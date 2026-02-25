@@ -1,0 +1,6 @@
+planet_modifier = {
+	#pop_ethic_spiritualist_attraction_mult = 1
+	planet_housing_add = 1000
+	logistic_growth_mult = 0.5
+}
+custom_tooltip =  only_assembly_magical_girl

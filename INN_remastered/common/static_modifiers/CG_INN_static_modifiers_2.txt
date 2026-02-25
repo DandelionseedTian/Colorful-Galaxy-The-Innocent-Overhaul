@@ -1,0 +1,22 @@
+#世界树冷却（新实现）
+INN_world_tree_pray_country_cooldown = {
+	icon = "gfx/interface/icons/planet_modifiers/decision_INN_world_tree_pray_cooldown.dds"
+	icon_frame = 1
+}
+
+#scope: country
+INN_mutation_auth_modifier_unit = {
+	hide_from_country_list = yes
+	#pop_environment_tolerance = @INN_mutation_auth_hospitability_for_non_world_tree
+	empire_size_systems_mult = -0.02
+	empire_size_districts_mult = -0.02
+	species_leader_exp_gain = @INN_mutation_auth_xp_gain
+}
+
+
+INN_mutation_auth_modifier_unit_world_tree = {
+	hide_from_country_list = yes
+	empire_size_pops_mult = -0.01
+	#pop_environment_tolerance = @INN_mutation_auth_hospitability_for_world_tree
+	#planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+}

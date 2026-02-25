@@ -1,0 +1,41 @@
+on_yearly_pulse_country = {
+	events = {
+		CG_INN_auth.5001
+		CG_INN_auth.6001
+
+	}
+
+
+
+
+}
+
+on_colonization_started = {
+	events = {
+		CG_INN_auth.6010
+	}
+}
+
+on_colonized = {
+	events = {
+		CG_INN_auth.6010
+	}
+}
+
+on_colony_destroyed = {
+	events = {
+		CG_INN_auth.6010
+	}
+}
+
+on_planet_transfer = {
+	events = {
+		CG_INN_auth.6011
+	}
+}
+
+on_post_government_changed = {
+	events = {
+		CG_INN_auth.6001
+	}
+}

@@ -1,0 +1,51 @@
+﻿l_simp_chinese:
+ situation_INN_world_tree_growth:0 "世界树的成长"
+ situation_INN_world_tree_growth_desc:0 "通过创建新殖民地并使世界树缠绕于其上，世界树的成长度会逐渐提高，给我们国家提供愈发强大的增益效果。"
+ situation_INN_world_tree_growth_type:0 "世界树的成长状态"
+ requires_fully_grown_world_tree:0 "需要世界树成长度达到最高阶段。"
+ situation_INN_world_tree_growth_monthly_change_tooltip:0 "此局势只有在新殖民地上种植新的世界树枝杈才会增长。"
+ CG_INN_world_tree_situation_approach_default:0 "敬心"
+ CG_INN_world_tree_situation_approach_default_desc:0 "§G世界树§!生长状况良好，我们不需要过多干涉。"
+ CG_INN_world_tree_situation_approach_default_tt:0 "§G因花之盛放而有信，因果结成而富足。我们称颂她，因她免去了我们向恶地索取的辛劳。§!"
+ CG_INN_world_tree_situation_approach_rebudding:0 "铸血"
+ CG_INN_world_tree_situation_approach_rebudding_desc:0 "母树曾滋养了我们，而§R我们并没有失去她，因我们就是母树。以我们的血的浇灌，令其根系再次附着在大地之上。不 计 代 价 。§!"
+ CG_INN_world_tree_situation_approach_rebudding_tt:0 "§R命要浇灌那花，骨要肥硕那果，只因我们的灵本是那碎裂银辇中生发的枝。这不是对我们的惩罚，这是对我们自己的重新铭记。忘记就是背叛！§!"
+ CG_INN_world_tree_situation_approach_pray:0 "祈灵"
+ CG_INN_world_tree_situation_approach_pray_desc:0 "为每一个拥有§G世界树§!的星球添加100个人口。\n"
+ CG_INN_world_tree_situation_approach_pray_tt:0 "§Y信仰催生了花，物质结成了果，花与果的出现，带来了命的新生。§!"
+ #CG_INN_world_tree_situation_stage_1:0 "§G郁郁葱葱§!"
+ #CG_INN_world_tree_situation_stage_2:0 "§G枝繁叶茂§!"
+ #CG_INN_world_tree_situation_stage_3:0 "§G层林叠翠§!"
+ #CG_INN_world_tree_situation_stage_4:0 "§G耸入云天§!"
+ #CG_INN_world_tree_situation_stage_5:0 "§G星灵古木§!"
+ CG_INN_world_tree_situation_stage_1_tt:0 "§G郁郁葱葱§!"
+ CG_INN_world_tree_situation_stage_2_tt:0 "§G枝繁叶茂§!"
+ CG_INN_world_tree_situation_stage_3_tt:0 "§G层林叠翠§!"
+ CG_INN_world_tree_situation_stage_4_tt:0 "§G耸入云天§!"
+ CG_INN_world_tree_situation_stage_5_tt:0 "§G星灵古木§!"
+ #CG_INN_world_tree_situation_stage_1_desc:0
+ #CG_INN_world_tree_situation_stage_2_desc:0
+ #CG_INN_world_tree_situation_stage_3_desc:0
+ #CG_INN_world_tree_situation_stage_4_desc:0
+ #CG_INN_world_tree_situation_stage_5_desc:0
+ d_INN_world_tree_stem:0 "§G世界树主干§!"
+ d_INN_world_tree_stem_desc:0 "世界树在母星的主干，虽然其更多的关键部分处于更高的维度，但这个部分依然如古时那样给予我们盛放的花，富足的果。"
+ d_INN_world_tree_branch:0 "§G世界树枝杈§!"
+ d_INN_world_tree_branch_desc:0 "世界树在新殖民地上的分支，随着世界树的逐渐成长，这片异星也会变得和母星一样富饶。"
+ 
+
+
+########
+ INN_world_tree_pray_country_cooldown:0 "世界树的祈祷正在冷却"
+ INN_world_tree_pray_country_cooldown_desc:0 "世界树的祈祷冷却中"
+
+
+
+
+########
+ INN_world_tree_priest:0 "繁花长老"
+ job_INN_world_tree_priest:0 "繁花长老"
+ job_INN_world_tree_priest_plural:0 "繁花长老"
+ job_INN_world_tree_priest_desc:0 "繁花长老是各地修女社团推举的德高望重的代表，她们的品格和学识在当地独特的生态环境中磨砺而成，并经过了更广泛的考核与检验，在全国范围内都可以称为典范中的典范。与这一名号相反的是，她们并不总是十分年长，有的甚至是其所代表的团体中年青的嫩芽，那蓬勃的生命力在人群中也显得十分突出。她们在用自己的学识与智慧帮助后辈在不同的环境中修行砥砺的同时，也会在祭典与节庆时聚在一起，披发赤脚地围着世界树的枝干颂唱古老的歌谣、跃动粗犷的舞步——这并不是在所有的$Magical_Girl$社会都能见到的典型祭祀。只因她们的灵向着圣光，却始终与自己的母亲紧密结束，如同那不知嵌入土壤中多深的根，如同那不知延进虚空中多高的叶。在歌声与舞蹈中，新的芽于焉生发，成为那比根更深的根，比叶更高的叶，生长向那比神国更近的神国。"
+ mod_job_INN_world_tree_priest_add:0 "繁花长老岗位"
+ job_INN_world_tree_priest_throughput_tt:0 "$job_INN_world_tree_priest_plural$将大量$food$与少量$consumer_goods$转化为仅限$Magical_Girl$的人口组装，$unity$和$society_research$。此岗位的效果随着世界树的成长将进一步强化。此外，此岗位视同$job_genomic_researcher_plural$，享受其一切加成效果。"

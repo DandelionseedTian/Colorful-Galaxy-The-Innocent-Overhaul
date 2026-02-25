@@ -1,0 +1,37 @@
+namespace = CG_INN_leader
+
+#此事件使国家主动执行一次领袖的技能更新检测
+country_event = {
+	id = CG_INN_leader.100
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		is_pure_empire = yes
+	}
+	immediate = {
+		every_owned_leader = {
+			leader_event = { id = CG_INN_leader.101  days = 1 random = 7 }
+		}
+		every_pool_leader = {
+			leader_event = { id = CG_INN_leader.101  days = 1 random = 7 }
+		}
+	}
+}
+
+
+
+#此事件触发领袖的技能更新检测
+leader_event = {
+	id = CG_INN_leader.101
+	is_triggered_only = yes
+	hide_window = yes
+	trigger = {
+		always = yes
+	}
+	immediate = {
+		ROOT = {
+			INN_leader_trait_update = yes
+		}
+	}
+}
+

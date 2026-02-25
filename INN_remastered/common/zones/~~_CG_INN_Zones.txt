@@ -1,0 +1,831 @@
+#测试：我将所有圣女的区域特化全部加上了holylight_zone的标签，希望这有用
+#虽然本尊建筑需要检查星球上有没有礼拜堂，但是这里的zone是不检查的，你可以裸拍，问就是整合进城市区划里了，分布式祈祷
+#不打算加入zone化的礼拜堂，这不符合俺寻思的圣女组织模式
+
+
+
+@holylight_flower_zone_buildtime = 1080
+
+#为同步多彩本体更新，无限期暂时移除这些特化
+
+#圣光学士特化区
+# zone_holylight_research = {
+
+# 	icon = GFX_colony_type_research
+# 	base_buildtime = @zone_buildtime
+# 	potential = {
+# 		hidden_trigger = { exists = owner }
+# 		owner = { 
+# 			is_pure_empire = yes
+# 			#has_technology = tech_holylight_research
+# 		}
+# 		#always = yes
+# 	}
+# 	unlock = {
+# 		hidden_trigger = { exists = owner }
+# 		owner = { 
+# 			#is_pure_empire = yes
+# 			has_technology = tech_holylight_research
+# 		}
+# 		#always = yes
+# 	}
+
+# 	resources = {
+# 		category = planet_zones
+# 		cost = {
+# 			minerals = @zone_cost
+# 			holylight_crystal = @INN_zone_cost_holylight_crystal
+# 		}
+		
+# 	}
+
+# 	max_buildings = 3
+	
+# 	#这个planet_modifier能去掉吗？我不知道
+# 	planet_modifier = {
+# 		zone_building_slots_add = 3
+# 	}
+	
+# 	district_planet_modifier = {
+# 		planet_housing_add = -200
+# 		job_holylight_researcher_add = 200
+# 	}
+
+# 	#合法的区划：理论上不应该出现在环世界上，吧；转念一想，我好像可以用点别的方法？
+
+# 	zone_sets = {
+# 		urban
+# 		habitat_urban
+# 		ring_world
+# 		holylight_zone #其实我没太搞懂zone_set到底需不需要定义，还是到时候系统自动检索关键词就行
+# 	}
+
+# 	include = {
+# 		building_holylight_research_college
+# 		building_holylight_research_college2
+# 		building_holylight_research_college3
+# 	}
+
+# 	included_building_sets = {
+# 		research
+# 		holylight
+# 		automation
+# 	}
+
+# 	#每级圣光科研大楼都额外加岗位，别问平衡性！问了，发现白嫖绿气有点不要脸，所以不加了>.<
+# #	triggered_district_planet_modifier = {
+# #		potential = { owner = { has_technology = tech_holylight_deep_research } }
+# #		job_holylight_researcher_add = 200
+# #	}
+# #
+# #	triggered_district_planet_modifier = {
+# #		potential = { owner = { has_technology = tech_holylight_ex_research } }
+# #		job_holylight_researcher_add = 200
+# #	}
+# #
+# #	triggered_district_planet_modifier = {
+# #		potential = { owner = { has_origin = origin_INN_destruction_light } }
+# #		job_holylight_analyzer_add = 100	
+# #	}
+# #
+# #	triggered_district_planet_modifier = {
+# #		potential = { 
+# #			owner = { 
+# #				has_origin = origin_INN_destruction_light
+# #				has_technology = tech_holylight_deep_research
+# #			} 
+# #		}
+# #		job_holylight_analyzer_add = 100	
+# #	}
+# #	
+# #	triggered_district_planet_modifier = {
+# #		potential = { 
+# #			owner = { 
+# #				has_origin = origin_INN_destruction_light
+# #				has_technology = tech_holylight_ex_research
+# #			} 
+# #		}
+# #		job_holylight_analyzer_add = 100	
+# #	}
+
+# 	#目前只有针对理想城和环世界的通用强化，虽然按理说环世界应该更强的
+# 	#俺寻思这样环世界的特化花费不就和普通星球相同了吗？是的，但是我懒得弄了
+# 	#事实上俺寻思可能还有个光天神原的特供版本，但是懒得弄了
+# 	triggered_district_planet_modifier = {
+# 		potential = {
+# 			OR = {
+# 				#uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				#uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		planet_housing_add = 1700
+# 		job_holylight_researcher_add = 550
+# 		#job_holylight_researcher2_add = 500
+# 		#job_holylight_doctor_add = 20
+# 	}
+# 	triggered_district_planet_modifier = {
+# 		potential = {
+# 			OR = {
+# 				uses_district_set = holylight_ring_world
+# 				#uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				#uses_district_set = city_world
+# 			}
+# 		}
+# 		planet_housing_add = 2200
+# 		job_holylight_researcher_add = 800
+# 		#job_holylight_researcher2_add = 500
+# 		#job_holylight_doctor_add = 20
+# 	}
+
+# 	#描述
+# 	triggered_desc = {
+# 		trigger = {
+# 			OR = {
+# 				uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		text = zone_holylight_research_triggered_desc_ecu
+		
+# 		#else = { text =  zone_holylight_research_triggered_desc_not_ecu }
+# 	}
+# 	triggered_desc = {
+# 		trigger = {
+# 			NOR = {
+# 				uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		text = zone_holylight_research_triggered_desc_not_ecu
+		
+# 	}
+
+# 	#别管你这ai了
+# 	ai_priority = 0
+# 	ai_weight_coefficient = 0
+# }
+
+# #圣光合金特化区
+# zone_holylight_foundry = {
+
+# 	icon = GFX_colony_type_foundry
+# 	base_buildtime = @zone_buildtime
+# 	potential = {
+# 		hidden_trigger = { exists = owner }
+# 		owner = { 
+# 			is_pure_empire = yes
+# 			#has_technology = tech_holylight_metallurgy
+# 		}
+# 		#always = yes
+# 	}
+# 	unlock = {
+# 		hidden_trigger = { exists = owner }
+# 		owner = { 
+# 			#is_pure_empire = yes
+# 			has_technology = tech_holylight_metallurgy
+# 		}
+# 		#always = yes
+# 	}
+
+# 	resources = {
+# 		category = planet_zones
+# 		cost = {
+# 			minerals = @zone_cost
+# 			holylight_crystal = @INN_zone_cost_holylight_crystal
+# 		}
+		
+# 	}
+
+# 	max_buildings = 3
+	
+# 	#这个planet_modifier能去掉吗？我不知道
+# 	planet_modifier = {
+# 		zone_building_slots_add = 3
+# 	}
+	
+# 	district_planet_modifier = {
+# 		planet_housing_add = -200
+# 		job_holylight_foundry_add = 200
+# 		#planet_jobs_alloys_produces_mult = 0.01
+# 	}
+
+# 	#合法的区划：理论上不应该出现在环世界上，吧；转念一想，我好像可以用点别的方法？
+
+# 	zone_sets = {
+# 		ring_world
+# 		urban
+# 		habitat_urban
+# 		holylight_zone #其实我没太搞懂zone_set到底需不需要定义，还是到时候系统自动检索关键词就行
+# 	}
+
+# 	included_building_sets = {
+# 		foundry
+# 		holylight
+# 		industrial
+# 		automation
+# 	}
+
+	
+# 	triggered_district_planet_modifier = {
+# 		potential = {
+# 			OR = {
+# 				#uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				#uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		planet_housing_add = 1700
+# 		job_holylight_foundry_add = 550
+# 	}
+# 	triggered_district_planet_modifier = {
+# 		potential = {
+# 			OR = {
+# 				uses_district_set = holylight_ring_world
+# 				#uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				#uses_district_set = city_world
+# 			}
+# 		}
+# 		planet_housing_add = 2200
+# 		job_holylight_foundry_add = 800
+# 		#job_holylight_researcher2_add = 500
+# 		#job_holylight_doctor_add = 20
+# 	}
+
+# 	#描述
+
+# 	triggered_desc = {
+# 		trigger = {
+# 			OR = {
+# 				uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		text = zone_holylight_foundry_triggered_desc_ecu
+
+# 		#else = { text =  zone_holylight_research_foundry_desc_not_ecu }
+# 	}
+
+# 	triggered_desc = {
+# 		trigger = {
+# 			NOR = {
+# 				uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		text = zone_holylight_foundry_triggered_desc_not_ecu
+
+# 		#else = { text =  zone_holylight_research_foundry_desc_not_ecu }
+# 	}
+# 	#别管你这ai了
+# 	ai_priority = 0
+# 	ai_weight_coefficient = 0
+# }
+
+# #微光工艺区
+zone_holylight_factory = {
+
+	icon = GFX_colony_type_factory
+	base_buildtime = @zone_buildtime
+	potential = {
+		hidden_trigger = { exists = owner }
+		owner = { 
+			is_pure_empire = yes
+			#has_technology = tech_addholylight
+		}
+		#always = yes
+	}
+	unlock = {
+		hidden_trigger = { exists = owner }
+		owner = { 
+			#is_pure_empire = yes
+			has_technology = tech_addholylight
+		}
+		#always = yes
+	}
+
+	# max_buildings = 3
+	
+	# #这个planet_modifier能去掉吗？我不知道
+	# planet_modifier = {
+	# 	zone_building_slots_add = 3
+	# }
+	
+	# district_planet_modifier = {
+	# 	planet_housing_add = -200
+	# 	job_shimmering_gift_artisan_add = 200
+	# 	#planet_jobs_consumer_goods_produces_mult = 0.01
+	# }
+
+	#合法的区划：理论上不应该出现在环世界上，吧；转念一想，我好像可以用点别的方法？
+
+	zone_sets = {
+		#ring_world
+		urban
+		#habitat_urban
+		holylight_zone #其实我没太搞懂zone_set到底需不需要定义，还是到时候系统自动检索关键词就行
+	}
+
+	# included_building_sets = {
+	# 	factory
+	# 	holylight
+	# 	industrial
+	# 	automation
+	# }
+
+	excluded_building_sets = {
+		generator
+		mining
+		farming
+		knights
+		betharian
+	}
+
+	
+	# triggered_district_planet_modifier = {
+	# 	potential = {
+	# 		OR = {
+	# 			#uses_district_set = holylight_ring_world
+	# 			uses_district_set = holylight_city
+	# 			#uses_district_set = ring_world
+	# 			uses_district_set = city_world
+	# 		}
+	# 	}
+	# 	planet_housing_add = 1700
+	# 	job_shimmering_gift_artisan_add = 550
+	# 	#job_holylight_researcher2_add = 500
+	# 	#job_holylight_doctor_add = 20
+	# }
+	# triggered_district_planet_modifier = {
+	# 	potential = {
+	# 		OR = {
+	# 			uses_district_set = holylight_ring_world
+	# 			#uses_district_set = holylight_city
+	# 			uses_district_set = ring_world
+	# 			#uses_district_set = city_world
+	# 		}
+	# 	}
+	# 	planet_housing_add = 2200
+	# 	job_shimmering_gift_artisan_add = 800
+	# 	#job_holylight_researcher2_add = 500
+	# 	#job_holylight_doctor_add = 20
+	# }
+
+	#我其实不知道本体那边在更新什么.jpg
+	inline_script = {
+		script = jobs/zone_CG_job_add
+		JOB = shimmering_gift_artisan
+		AMOUNT = @scaling_district_1_job
+	}
+
+
+
+	#描述
+	triggered_desc = {
+		trigger = {
+			OR = {
+				uses_district_set = holylight_ring_world
+				uses_district_set = holylight_city
+				uses_district_set = ring_world
+				uses_district_set = city_world
+			}
+		}
+		text = zone_holylight_factory_triggered_desc_ecu
+
+		#else = { text =  zone_holylight_factory_triggered_desc_not_ecu }
+	}
+	triggered_desc = {
+		trigger = {
+			NOR = {
+				uses_district_set = holylight_ring_world
+				uses_district_set = holylight_city
+				uses_district_set = ring_world
+				uses_district_set = city_world
+			}
+		}
+		text = zone_holylight_factory_triggered_desc_not_ecu
+
+		#else = { text =  zone_holylight_factory_triggered_desc_not_ecu }
+	}
+	#别管你这ai了
+	# ai_priority = 0
+	# ai_weight_coefficient = 0
+
+	inline_script = {
+		script = zones/shared_CG_urban_zone
+	}
+}
+
+# #圣能生产特化
+# zone_holylight_workstation = {
+
+# 	icon = GFX_colony_type_rural
+# 	base_buildtime = @zone_buildtime
+# 	potential = {
+# 		hidden_trigger = { exists = owner }
+# 		#NOT = { uses_district_set = holylight_ring_world } #我求求你别在环世界上搞了 好像还能搞
+# 		#NOT = { is_planet_class = pc_ringworld }
+# 		owner = { 
+# 			is_pure_empire = yes
+# 			#has_technology = tech_holylight_production
+# 		}
+# 		#always = yes
+# 	}
+# 	unlock = {
+# 		hidden_trigger = { exists = owner }
+# 		owner = { 
+# 			#is_pure_empire = yes
+# 			has_technology = tech_holylight_production
+# 		}
+# 		#always = yes
+# 	}
+
+# 	resources = {
+# 		category = planet_zones
+# 		cost = {
+# 			minerals = @zone_cost
+# 			holylight_crystal = @INN_zone_cost_holylight_crystal
+# 		}
+		
+# 	}
+
+# 	max_buildings = 3
+	
+# 	#这个planet_modifier能去掉吗？我不知道
+# 	planet_modifier = {
+# 		zone_building_slots_add = 3
+# 	}
+	
+# 	district_planet_modifier = {
+# 		job_holylight_worker_add = 200
+# 	}
+
+# 	zone_sets = {
+# 		urban
+# 		habitat_urban
+# 		holylight_zone #其实我没太搞懂zone_set到底需不需要定义，还是到时候系统自动检索关键词就行
+# 		energy
+# 		minerals
+# 		food
+# 		ring_world
+# 	}
+
+# 	included_building_sets = {
+# 		holylight
+# 		mining
+# 		energy
+# 		farming
+# 		hydroponics
+# 		fallen_empire_mining
+# 		fallen_empire_energy
+# 		fallen_empire_farming
+# 		automation
+# 	}
+
+
+# 	triggered_district_planet_modifier = {
+# 		potential = {
+# 			OR = {
+# 				#uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				#uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		planet_housing_add = 1500
+# 		job_holylight_worker_add = 550
+# 		#job_holylight_researcher2_add = 500
+# 		#job_holylight_doctor_add = 20
+# 	}
+# 	triggered_district_planet_modifier = {
+# 		potential = {
+# 			OR = {
+# 				uses_district_set = holylight_ring_world
+# 				#uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				#uses_district_set = city_world
+# 			}
+# 		}
+# 		planet_housing_add = 2000
+# 		job_holylight_worker_add = 800
+# 		#job_holylight_researcher2_add = 500
+# 		#job_holylight_doctor_add = 20
+# 	}
+
+# 	#描述
+
+# 	triggered_desc = {
+# 		trigger = {
+# 			OR = {
+# 				uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		text = zone_holylight_workstation_triggered_desc_ecu
+
+# 		#else = { text =  zone_holylight_workstation_triggered_desc_not_ecu }
+# 	}
+# 	triggered_desc = {
+# 		trigger = {
+# 			NOR = {
+# 				uses_district_set = holylight_ring_world
+# 				uses_district_set = holylight_city
+# 				uses_district_set = ring_world
+# 				uses_district_set = city_world
+# 			}
+# 		}
+# 		text = zone_holylight_workstation_triggered_desc_not_ecu
+
+# 		#else = { text =  zone_holylight_workstation_triggered_desc_not_ecu }
+# 	}
+# 	#别管你这ai了
+# 	ai_priority = 0
+# 	ai_weight_coefficient = 0
+# }
+
+# #测试一个白板
+# zone_holylight_test = {
+# 	icon = GFX_colony_type_urban
+# 	base_buildtime = @zone_buildtime
+# 	potential = { always = no }
+# 	unlock = { always = no }
+	
+# 	max_buildings = 3
+# 	planet_modifier = {
+# 		zone_building_slots_add = 3
+# 	}
+# 	resources = {
+# 		category = planet_zones
+# 		cost = {
+# 			minerals = @zone_cost
+			
+# 		}
+		
+# 	}
+# 	zone_sets = {
+# 		urban
+# 		habitat_urban
+# 		holylight_zone
+# 	}
+# }
+
+
+
+
+#############
+#光天神原
+#############
+
+#无量乐土
+zone_holylight_flower_residence = {
+	icon = GFX_colony_type_urban
+	base_buildtime = @holylight_flower_zone_buildtime
+	resources = {
+		category = planet_zones
+		cost = {
+			holylight_crystal = 10000
+			sr_christian = 5000
+			sr_beauty = 2500
+		}
+	}
+	potential = {
+		uses_district_set = holylight_flower
+		exists = owner
+		owner = {
+			is_pure_empire = yes
+			has_ascension_perk = ap_holylight_god_light
+		}
+	}
+	unlock = { always = yes }
+	max_buildings = 3
+	zone_sets = {
+		holylight_flower_zone
+	}
+	include = { all }
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_pure_empire = yes
+				has_ascension_perk = ap_holylight_god_light
+			}
+		}
+		pop_housing_usage_mult = -0.5
+		planet_crime_mult = -10
+	}
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_pure_empire = yes
+				has_ascension_perk = ap_holylight_god_light
+			}
+		}
+		planet_housing_add = 10000
+		planet_amenities_add = 5000
+		planet_crime_add = -100
+	}
+
+}
+
+#无罅神罡
+zone_holylight_flower_safeguard = {
+	icon = GFX_colony_type_fortress
+	base_buildtime = @holylight_flower_zone_buildtime
+	resources = {
+		category = planet_zones
+		cost = {
+			holylight_crystal = 10000
+			sr_christian = 5000
+			sr_beauty = 2500
+		}
+	}
+	potential = {
+		uses_district_set = holylight_flower
+		exists = owner
+		owner = {
+			is_pure_empire = yes
+			has_ascension_perk = ap_holylight_god_light
+		}
+	}
+	unlock = { always = yes }
+	max_buildings = 3
+	zone_sets = {
+		holylight_flower_zone
+	}
+	include = { all }
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+	planetary_ftl_inhibitor = yes  #This line works not in 4.0.21
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_pure_empire = yes
+				has_ascension_perk = ap_holylight_god_light
+			}
+		}
+		planet_orbital_bombardment_damage = -10
+		planet_storm_devastation_mult = -10
+		
+	}
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_pure_empire = yes
+				has_ascension_perk = ap_holylight_god_light
+			}
+		}
+		planet_housing_add = 2500
+		job_soldier_add = 1500
+		job_holylight_garrison_add = 1000
+	}
+}
+
+#无止求索
+zone_holylight_flower_leaders = {
+	icon = GFX_colony_type_bureaucratic
+	base_buildtime = @holylight_flower_zone_buildtime
+	resources = {
+		category = planet_zones
+		cost = {
+			holylight_crystal = 10000
+			sr_christian = 5000
+			sr_beauty = 2500
+		}
+	}
+	potential = {
+		uses_district_set = holylight_flower
+		exists = owner
+		owner = {
+			is_pure_empire = yes
+			has_ascension_perk = ap_holylight_god_light
+		}
+	}
+	unlock = { always = yes }
+	max_buildings = 3
+	zone_sets = {
+		holylight_flower_zone
+	}
+	include = { all }
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+	triggered_district_country_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_pure_empire = yes
+				has_ascension_perk = ap_holylight_god_light
+			}
+		}
+		country_leader_cap_add = 0.2
+		species_leader_exp_gain = 0.1
+		leader_initial_skill = 0.05
+	}
+}
+
+#无竭圣杯
+zone_holylight_flower_infrastructure = {
+	icon = GFX_colony_type_foundry
+	base_buildtime = @holylight_flower_zone_buildtime
+	resources = {
+		category = planet_zones
+		cost = {
+			holylight_crystal = 10000
+			sr_christian = 5000
+			sr_beauty = 2500
+		}
+	}
+	potential = {
+		uses_district_set = holylight_flower
+		exists = owner
+		owner = {
+			is_pure_empire = yes
+			has_ascension_perk = ap_holylight_god_light
+		}
+	}
+	unlock = { always = yes }
+	max_buildings = 3
+	zone_sets = {
+		holylight_flower_zone
+	}
+	include = { all }
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+	triggered_district_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_pure_empire = yes
+				has_ascension_perk = ap_holylight_god_light
+			}
+		}
+		planet_building_build_speed_mult = 0.2
+		pop_bonus_workforce_mult = 0.05
+	}
+}
+
+#无类天恩
+zone_holylight_flower_diplomacy = {
+	icon = GFX_colony_type_factory
+	base_buildtime = @holylight_flower_zone_buildtime
+	resources = {
+		category = planet_zones
+		cost = {
+			holylight_crystal = 10000
+			sr_christian = 5000
+			sr_beauty = 2500
+		}
+	}
+	potential = {
+		uses_district_set = holylight_flower
+		exists = owner
+		owner = {
+			is_pure_empire = yes
+			has_ascension_perk = ap_holylight_god_light
+		}
+	}
+	unlock = { always = yes }
+	max_buildings = 3
+	zone_sets = {
+		holylight_flower_zone
+	}
+	include = { all }
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+	triggered_district_country_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_pure_empire = yes
+				has_ascension_perk = ap_holylight_god_light
+			}
+		}
+		envoys = 0.25
+		monthly_loyalty_from_subjects = 0.25
+		diplo_action_acceptance_add = 1
+		diplo_weight_mult = 0.01
+	}
+}

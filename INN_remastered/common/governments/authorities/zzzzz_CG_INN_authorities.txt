@@ -1,0 +1,186 @@
+auth_white_eden = {
+    election_term_years = 100
+    re_election_allowed = yes
+    election_type = democratic
+    uses_mandates = yes
+    ruler_council_position = councilor_ruler_democratic
+    can_have_emergency_elections = yes
+    has_agendas = yes
+    valid_for_released_vassal = no
+    potential = {
+        inline_script = { script = CG/gov_triggers/cor_archetype_or OR = Magical_Girl }
+    }
+    possible = {
+        ethics = {
+            NOR = {
+                value = ethic_gestalt_consciousness
+                value = ethic_fanatic_materialist
+                value = ethic_materialist
+
+            }
+        }
+        # NOR = {
+        #     ethics = { value = ethic_gestalt_consciousness }
+        #     origin = {
+		# 		value = origin_INN_destruction_light
+		# 	}
+        # }
+        # OR = {
+        #     ethics = {
+        #         NOR = {
+        #             value = ethic_fanatic_masterialist
+        #             value = ethic_materialist
+        #         }
+        #     }
+        #     civics = {
+        #         OR = {
+        #             value = civic_holylight_usual
+        #         }
+        #     }
+        # }
+    }
+    traits = {
+        trait = trait_DC_ethic_asceticism
+    }
+    country_modifier = {
+        empire_size_pops_mult = -0.1
+        all_technology_research_speed = 0.05
+        num_tech_alternatives_add = 1
+        planet_building_build_speed_mult = 0.5
+        colony_start_urban_districts_add = 1
+    }
+    tags = {
+        AUTH_WHITE_EDEN
+    }
+    random_weight = {
+        modifier = { factor = 0 }
+    }
+
+    ruler_council_position = councilor_ruler_white_eden
+
+#圣镜唱诗班（克隆）
+	advanced_authority_swap = {
+		name = "auth_bio_white_eden_cloning"
+		description = "auth_bio_white_eden_cloning_desc"
+		inherit_icon = yes
+		inherit_effects = yes
+		trigger = {
+			is_scope_valid = yes
+			has_country_flag = bio_cloning
+		}
+		#tags = { AUTH_WHITE_EDEN }
+		modifier = {
+            pop_factions_produces_mult = 0.2
+			empire_size_districts_mult = -0.2
+			empire_size_colonies_mult = -0.2
+			custom_tooltip = auth_bio_white_eden_cloning_tt
+			show_only_custom_tooltip = no
+		}
+	}
+
+#卫星：神创乐土（纯净）
+#同步多彩本体纯净
+    advanced_authority_swap	= {
+        name = "auth_white_eden_purity"
+        description = "auth_white_eden_purity_desc"
+        inherit_icon = yes
+        inherit_effects = yes
+        trigger = {
+            is_scope_valid = yes
+            has_country_flag = bio_purity
+        }
+        modifier = {
+            custom_tooltip = auth_white_eden_purity_tt
+            show_only_custom_tooltip = no
+        }
+    }
+
+#卫星：变异
+
+    #泛在天演
+    advanced_authority_swap = {
+        name = "auth_bio_white_eden_mutation"
+        description = "auth_bio_white_eden_mutation_desc"
+        inherit_icon = yes
+        inherit_effects = yes
+        trigger = {
+            always = no
+            is_scope_valid = yes
+            has_country_flag = bio_mutation
+            NOR = {
+                has_origin = origin_INN_world_tree
+                has_origin = origin_INN_dragon_knight
+            }
+        }
+        #境内已殖民的每种原版类型非人工星球使全国区划与星系规模降低2%，全国领袖经验获取增加15%。
+        #这个效果参见static_modifier/CG_INN_static_modifier2
+        modifier = {
+            custom_tooltip = auth_bio_white_eden_mutation_tt
+            show_only_custom_tooltip = no
+            pop_environment_tolerance = 0.25
+            planet_non_artificial_max_districts_add = 1
+            country_leader_pool_size = -1
+            #mult = value:CG_debug_constant
+        }
+        #inline_script = govs/auth_bio_white_eden_mutation_country_modifiers_cascade
+    }
+
+    #繁花长老会
+    
+    advanced_authority_swap = {
+        name = "auth_bio_white_eden_mutation_world_tree"
+        description = "auth_bio_white_eden_mutation_world_tree_desc"
+        inherit_icon = yes
+        inherit_effects = yes
+        trigger = {
+            #always = no
+            is_scope_valid = yes
+            has_country_flag = bio_mutation
+            has_origin = origin_INN_world_tree
+        }
+        modifier = {
+            planet_colony_development_speed_mult = 3
+            country_leader_pool_size = 2
+            #pop_environment_tolerance = 0.15
+            custom_tooltip = auth_bio_white_eden_mutation_world_tree_tt
+            show_only_custom_tooltip = no
+            #mult = value:CG_debug_constant
+        }
+        #境内已殖民的每种原版类型非人工星球使全国宜居度增加10%，全国在非人工星球上的区划上限+0.5,并使世界树地块每200人额外提供1个“随世界树成长而愈发强大的人口组装岗位”。盖亚星球视为3种类型，行星圣殿及圆环则视同盖亚星球。光天神原独立视为5种。
+        #这个效果参见static_modifier/CG_INN_static_modifier2
+        
+        #inline_script = govs/auth_bio_white_eden_mutation_country_modifiers_cascade
+    }
+
+    #龙伴试炼仪典（暂且弃用，龙骑兵使用通用变异政体）
+    advanced_authority_swap = {
+        name = "auth_bio_white_eden_mutation_dragon_knight"
+        description = "auth_bio_white_eden_mutation_dragon_knight_desc"
+        inherit_icon = yes
+        inherit_effects = yes
+        trigger = {
+            always = no
+            is_scope_valid = yes
+            has_country_flag = bio_mutation
+            has_origin = origin_INN_dragon_knight
+        }
+        modifier = {
+            custom_tooltip = auth_bio_white_eden_mutation_dragon_knight_tt
+            show_only_custom_tooltip = no
+            #每级圣战升华阶数增加帝国对多彩物种的修饰特质点+2
+        }
+    }
+#卫星：识海神权（超凡）
+#卫星：灵光诗画（灵能）
+
+
+}
+
+
+#破灭圣辉
+#破灭起源版本
+#友方：+25%射速，+5%护盾与装甲穿透，1000%舰船自行脱战概率减益。替换神圣人口的消费品维护费为圣光结晶维护费。+100%宇宙风暴星球破坏度减免，+100%舰船各系统对宇宙风暴抗力。
+#敌方：-15%宜居度，+15%人口有效规模（温顺乘区）。-15%行星飞升效果。-50%船体、装甲与护盾自然恢复。
+#库库库天灾版本
+#友方：无视圣光龟壳，若与非魔女、圣女、旧帝国的敌人开战，获得3天龟壳。+(30/50/75/110)%射程，1000%舰船自行脱战概率减益。+100%宇宙风暴星球破坏度减免，+100%舰船各系统对宇宙风暴抗力。
+#敌方：-(50/75/100/125)%宜居度，+(20/40/80/160)%人口有效规模（温顺乘区）。-(25/35/45/55)%行星飞升效果。-1000%船体、装甲与护盾自然恢复。-(15/25/35/45)%护盾与装甲硬化。

@@ -1,0 +1,145 @@
+#星神兽特质
+
+#鮟鱇鱼：残灯烛夜
+trait_twilight_lantern = {
+	cost = 3
+	species_potential_add = {
+		can_add_or_remove_leviathan_traits = yes
+		hidden_trigger = { exists = from }
+		from = {
+			#has_country_flag = harvested_dragon_dna
+			#此处填入此国家是否战胜了对应星神兽的判定
+			has_country_flag = harvested_cg_monkfish_dna
+		}
+	}
+	species_possible_remove = {
+		OR = {
+			can_remove_beneficial_genetic_traits = yes
+			can_add_or_remove_leviathan_traits = yes
+		}
+	}
+	initial = no
+	randomized = no
+	#opposites = { "trait_lithoid_gaseous_byproducts" "trait_lithoid_scintillating" "trait_lithoid_volatile_excretions" "trait_drake_scaled" }
+	allowed_archetypes = { 
+		#BIOLOGICAL
+		#LITHOID 
+		Magical_Girl
+		Magical_Bitch
+		TEN
+		CG_compatible_species_archetype
+	}
+	tags = { organic positive production sr_dark_matter leviathan genetic_ascension }
+
+	# custom_tooltip_with_modifiers = TRAIT_DRAKE_SCALED_EFFECT
+
+	# modifier = {
+	# 	army_health = 1.00
+	# }
+	custom_tooltip = trait_twilight_lantern_effect
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = planet
+		}
+		pop_bonus_workforce_mult = 0.015	# 和蠢驴现成的系数叠加一下就是每规模增加1%岗效
+		pop_environment_tolerance = 0.03
+		habitability_floor_add = 0.015
+		mult = value:hollow_bones_mult								# Multiplied by 2/3 × planet size
+	}
+	resources = {
+		category = planet_pops
+		produces = {
+			trigger = {
+				is_slave_or_better = yes
+			}
+			sr_dark_matter = 0.01
+		}
+	}
+
+	slave_cost = {
+		energy = 1500
+	}
+}
+
+#伟岸之龙：巨龙代谢
+trait_draconical_metabolism = {
+	cost = 4
+	species_potential_add = {
+		always = no
+		can_add_or_remove_leviathan_traits = yes
+		hidden_trigger = { exists = from }
+		from = {
+			has_country_flag = harvested_cg_dragon_dna
+		}
+	}
+	species_possible_remove = {
+		OR = {
+			can_remove_beneficial_genetic_traits = yes
+			can_add_or_remove_leviathan_traits = yes
+		}
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { 
+		#BIOLOGICAL
+		#LITHOID 
+		Magical_Girl
+		Magical_Bitch
+		TEN
+		CG_compatible_species_archetype
+	}
+	tags = { organic positive production leviathan genetic_ascension }
+
+}
+
+
+# #泡泡龙：龙绊神舞
+# trait_dragon_bond_crusader = {
+
+# }
+
+# #世界树：净火蒸腾
+# trait_empyrean_transpiration = {
+
+# }
+
+
+#宝箱怪：古贤血承
+trait_frieren_bloodline = {
+	cost = 2
+	species_potential_add = {
+		#always = no
+		can_add_or_remove_leviathan_traits = yes
+		hidden_trigger = { exists = from }
+		from = {
+			has_country_flag = harvested_cg_mimic_dna
+		}
+	}
+	species_possible_remove = {
+		OR = {
+			can_remove_beneficial_genetic_traits = yes
+			can_add_or_remove_leviathan_traits = yes
+		}
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { 
+		#BIOLOGICAL
+		#LITHOID 
+		Magical_Girl
+		Magical_Bitch
+		TEN
+		CG_compatible_species_archetype
+	}
+	tags = { organic positive leviathan genetic_ascension }
+
+	immortal_leaders = yes
+	modifier = {
+		#leader_lifespan_add = 9999
+		pop_housing_usage_mult = -0.9
+		logistic_growth_mult = -0.25
+	}
+
+	slave_cost = { energy = 1500 }
+}

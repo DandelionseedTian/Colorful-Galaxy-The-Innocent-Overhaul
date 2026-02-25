@@ -1,0 +1,87 @@
+#织星列轨
+tech_holylight_god_astral_weave = {
+	area = physics
+	cost = 60000
+	tier = 5
+	category = { holylight }
+	gateway = holylight
+	ai_update_type = all
+	is_rare = yes
+	weight = @tier5weight3
+	is_reverse_engineerable = no
+	potential = {
+		has_ascension_perk = ap_holylight_god_light
+		has_country_flag = asceticism_flag
+		has_astral_planes_dlc = yes
+	}
+	prerequisites = {
+		"tech_holylight_god_kingdom"
+	}
+	modifier = {
+		country_resource_max_astral_threads_add = 50000
+		custom_tooltip = tech_holylight_god_astral_weave_effect
+		show_only_custom_tooltip = no
+	}
+	weight_modifier = {
+		factor = 1
+		modifier = {
+			factor = value:tech_weight_likelihood
+			has_trait_in_council = { TRAIT = leader_trait_innocent_scientist }
+		}
+	}
+	ai_weight = {
+		factor = 3
+		modifier = {
+			factor = value:tech_weight_likelihood
+			has_trait_in_council = { TRAIT = leader_trait_innocent_scientist }
+		}
+	}
+}
+
+#沧桑秉目
+tech_holylight_god_archaeology ={
+	area = society
+	cost = 60000
+	tier = 5
+	category = { holylight }
+	gateway = holylight
+	ai_update_type = all
+	is_rare = yes
+	weight = @tier5weight3
+	is_reverse_engineerable = no
+	potential = {
+		has_ascension_perk = ap_holylight_god_light
+		has_country_flag = asceticism_flag
+		has_ancrel = yes
+	}
+	prerequisites = {
+		"tech_holylight_god_kingdom"
+	}
+	modifier = {
+		country_resource_max_minor_artifacts_add = 50000
+		custom_tooltip = tech_holylight_god_archaeology_effect
+		show_only_custom_tooltip = no
+	}
+	weight_modifier = {
+		factor = 1
+		modifier = {
+			factor = value:tech_weight_likelihood
+			has_trait_in_council = { TRAIT = leader_trait_innocent_scientist }
+		}
+		modifier = {
+			factor = 1.5
+			has_policy_flag = lust_forbidden
+		}
+	}
+	ai_weight = {
+		factor = 3
+		modifier = {
+			factor = value:tech_weight_likelihood
+			has_trait_in_council = { TRAIT = leader_trait_innocent_scientist }
+		}
+		modifier = {
+			factor = 1.5
+			has_policy_flag = lust_forbidden
+		}
+	}
+}

@@ -1,0 +1,28 @@
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			has_trait = trait_DC_ethic_asceticism
+			exists = planet.owner
+			#planet.owner = { any_owned_planet = { has_building = building_world_tree_3 } }
+			planet.owner = { has_country_flag = INN_world_tree_stage_3 }
+		}
+		bonus_pop_growth = 2
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = planet.owner
+			#planet.owner = { any_owned_planet = { has_building = building_world_tree_3 } }
+			planet.owner = { has_country_flag = INN_world_tree_stage_3 }
+		}
+		fake_pop_growth_mod = 2
+	}
+
+triggered_country_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_completed_genetic_situation = no
+		}
+	}
+	biomorphosis_progress_mult = 0.3
+}

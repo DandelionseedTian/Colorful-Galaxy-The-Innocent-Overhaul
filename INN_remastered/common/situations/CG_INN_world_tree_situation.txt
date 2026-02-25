@@ -1,0 +1,363 @@
+@world_tree_branches_1_to_2 = 4
+@world_tree_branches_2_to_3 = 9
+@world_tree_branches_3_to_4 = 16
+@world_tree_branches_4_to_5 = 25
+@world_tree_branches_ultimate = 40
+
+
+
+situation_INN_world_tree_growth = {
+	title = { text = situation_INN_world_tree_growth }
+
+	desc = { text = situation_INN_world_tree_growth_desc }
+
+	complete_icon_frame = GFX_situation_outcome_frame_green
+	complete_icon = GFX_situation_outcome_positive
+	fail_icon_frame = GFX_situation_outcome_frame_red
+	fail_icon = GFX_situation_outcome_negative
+	start_value = 0
+	initial_progress = 0
+	progress_direction = monodirectional
+	picture = GFX_origin_INN_world_tree
+	category = positive
+
+
+	on_start = {
+		if = {
+			limit = { exists = owner }
+			owner = { set_country_flag = INN_world_tree_stage_1 }
+		}
+		
+
+	}
+
+	on_progress_complete = {
+		#remove_country_flag = INN_world_tree_stage_4
+		#set_country_flag = INN_world_tree_stage_5
+		#destroy_situation = this
+		#正常情况下这个局势会一直存在，无法完成，也无法失败
+	}
+
+	
+	#严重警告：我不知道为什么，只要我试图自定义阶段名称，整个局势的UI就会爆炸，然后游戏崩溃。我不知道，我不知道，我不知道。
+	#所以别问我为什么不把阶段名称改成原本建筑的样子！你要改你来改！
+	stages = {
+		stage_1 = {
+			icon = GFX_situation_stage_1
+			icon_background = GFX_situation_stage_frame_green
+			end = @world_tree_branches_1_to_2
+			custom_tooltip = CG_INN_world_tree_situation_stage_1_tt
+
+			inline_script = world_tree_level_buffs/stem_1_country_for_situations
+
+#			modifier = {
+#
+#				#from = {  inline_script = world_tree_level_buffs/stem_1_country }  #仅测试代码可行性
+#				#实锤不可行
+#			}
+
+#			modifier = {
+#				
+#					inline_script = world_tree_level_buffs/stem_1_country
+#					every_owned_planet = {
+#						limit = { has_deposit = d_INN_world_tree_branch }
+#						inline_script = world_tree_level_buffs/branch_0
+#						inline_script = world_tree_level_buffs/branch_1
+#					}
+#					every_owned_planet = {
+#						limit = { has_deposit = d_INN_world_tree_stem }
+#						inline_script = world_tree_level_buffs/stem_1
+#					}
+#				
+#			}
+		}
+
+		stage_2 = {
+			icon = GFX_situation_stage_2
+			icon_background = GFX_situation_stage_frame_green
+			end = @world_tree_branches_2_to_3
+			custom_tooltip = CG_INN_world_tree_situation_stage_2_tt
+
+			on_first_enter = {
+				if = {
+					limit = { exists = owner }
+					owner = { 
+						remove_country_flag = INN_world_tree_stage_1
+						set_country_flag = INN_world_tree_stage_2 
+					}
+				}
+
+			}
+
+			inline_script = world_tree_level_buffs/stem_2_country_for_situations
+
+#			modifier = {
+#				inline_script = world_tree_level_buffs/stem_2_country
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_branch }
+#					inline_script = world_tree_level_buffs/branch_0
+#					inline_script = world_tree_level_buffs/branch_2
+#				}
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_stem }
+#					inline_script = world_tree_level_buffs/stem_2
+#				}
+#			}
+		}
+
+		stage_3 = {
+			icon = GFX_situation_stage_3
+			icon_background = GFX_situation_stage_frame_green
+			end = @world_tree_branches_3_to_4
+
+			custom_tooltip = CG_INN_world_tree_situation_stage_3_tt
+
+
+			on_first_enter = {
+				if = {
+					limit = { exists = owner }
+					owner = { 
+						remove_country_flag = INN_world_tree_stage_2
+						set_country_flag = INN_world_tree_stage_3 
+					}
+				}
+
+
+			}
+
+			inline_script = world_tree_level_buffs/stem_3_country_for_situations
+
+#			modifier = {
+#				inline_script = world_tree_level_buffs/stem_3_country
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_branch }
+#					inline_script = world_tree_level_buffs/branch_0
+#					inline_script = world_tree_level_buffs/branch_3
+#				}
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_stem }
+#					inline_script = world_tree_level_buffs/stem_3
+#				}
+#			}
+		}
+
+		stage_4 = {
+			icon = GFX_situation_stage_4
+			icon_background = GFX_situation_stage_frame_green
+			end = @world_tree_branches_4_to_5
+			custom_tooltip = CG_INN_world_tree_situation_stage_4_tt
+			
+			on_first_enter = {
+				if = {
+					limit = { exists = owner }
+					owner = { 
+						remove_country_flag = INN_world_tree_stage_3
+						set_country_flag = INN_world_tree_stage_4 
+					}
+				}
+
+
+
+			}
+
+			inline_script = world_tree_level_buffs/stem_4_country_for_situations
+
+#			modifier = {
+#				inline_script = world_tree_level_buffs/stem_4_country
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_branch }
+#					inline_script = world_tree_level_buffs/branch_0
+#					inline_script = world_tree_level_buffs/branch_4
+#				}
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_stem }
+#					inline_script = world_tree_level_buffs/stem_4
+#				}
+#			}
+		}
+
+		stage_5 = {
+			icon = GFX_situation_stage_5
+			icon_background = GFX_situation_stage_frame_green
+			
+
+			end = @world_tree_branches_ultimate
+			custom_tooltip = CG_INN_world_tree_situation_stage_5_tt
+
+			on_first_enter = {
+				if = {
+					limit = { exists = owner }
+					owner = { 
+						remove_country_flag = INN_world_tree_stage_4
+						set_country_flag = INN_world_tree_stage_5 
+					}
+				}
+
+			}
+
+			inline_script = world_tree_level_buffs/stem_5_country_for_situations
+
+#			modifier = {
+#				inline_script = world_tree_level_buffs/stem_5_country
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_branch }
+#					inline_script = world_tree_level_buffs/branch_0
+#					inline_script = world_tree_level_buffs/branch_5
+#				}
+#				every_owned_planet = {
+#					limit = { has_deposit = d_INN_world_tree_stem }
+#					inline_script = world_tree_level_buffs/stem_5
+#				}
+#			}
+		}
+
+
+		
+	}
+
+	monthly_progress = {
+		base = 0
+
+	}
+
+	approach = {
+		name = CG_INN_world_tree_situation_approach_default
+		potential = { always = yes }
+		allow = { always = yes }
+
+		icon = GFX_situation_approach_incorporate
+ 		icon_background = GFX_situation_approach_bg_green
+		default = yes
+		
+		on_select = {
+			custom_tooltip = CG_INN_world_tree_situation_approach_default_tt
+		}
+
+
+		#custom_tooltip = { text = CG_INN_world_tree_situation_approach_default_tt }
+
+		ai_weight = 1
+
+
+	}
+	
+	#WIP: 如果你的母树大舰被打爆了，你可以通过这个按钮试图修复她。这会移除“母树被摧毁”的国家flag并产生新的一艘母树大舰，当然这并不便宜！
+	#超级卫星：获得“天灾复仇者”特殊国策，并恶堕！
+	approach = {
+		name = CG_INN_world_tree_situation_approach_rebudding
+		icon = GFX_situation_approach_fist
+ 		icon_background = GFX_situation_approach_bg_red
+		potential = {
+
+
+			always = no
+
+			owner = { has_country_flag = INN_world_tree_destory }
+
+
+			
+		}
+		on_select = {
+			custom_tooltip = CG_INN_world_tree_situation_approach_rebudding_tt
+			#开启修复母树大舰事件链
+			#暂定：每6个月事件杀死（献祭）当前统治者，重复此过程直至总等级达到50
+		}
+		resources = {
+			category = situations
+			#这并不便宜！
+			cost = {}
+			upkeep = {}
+
+		}
+		ai_weight = 1000
+
+		#custom_tooltip = { text = CG_INN_world_tree_situation_approach_rebudding_tt }
+
+	}
+
+	#新：将世界树的祈祷按钮移动至此处
+	approach = {
+		name = CG_INN_world_tree_situation_approach_pray
+		icon = GFX_situation_approach_unity
+ 		icon_background =  GFX_situation_approach_bg_yellow
+		potential = {
+			owner = {
+				NOT = {
+					has_country_flag = INN_world_tree_destory
+					
+				}
+			}
+
+		}
+		allow = {
+			owner = {
+				NOT = {
+					has_modifier = INN_world_tree_pray_country_cooldown
+
+				}
+			}
+		}
+		resources = {
+			category = situations
+			cost = {
+				influence = 50
+				food = 500
+				holylight_crystal = 50
+			}
+
+		}
+		on_select = {
+			custom_tooltip = CG_INN_world_tree_situation_approach_pray_tt
+			#custom_tooltip = decision_INN_world_tree_pray.tooltip
+			hidden_effect = {
+				owner = {
+					every_owned_planet = {
+						limit = {
+							OR = {
+								#has_modifier = INN_world_tree_modifier
+								#has_modifier = INN_world_son_tree_modifier
+								has_deposit = d_INN_world_tree_stem
+								has_deposit = d_INN_world_tree_branch
+							}
+						}
+						create_pop_group = { species = owner_main_species }
+					}
+					every_subject = {
+						limit = {
+							any_owned_planet = {
+								has_holding = { holding = holding_world_tree owner = owner.overlord }
+							}
+						}
+						every_owned_planet = {
+							limit = {
+								has_holding = { holding = holding_world_tree owner = owner.overlord }
+							}
+							create_pop_group = { species = root.owner.owner_main_species }
+						}
+					}
+					add_modifier = { modifier = INN_world_tree_pray_country_cooldown  days = 960 }
+				}
+
+			}
+
+		}		
+		#custom_tooltip = { text = CG_INN_world_tree_situation_approach_pray_tt }
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

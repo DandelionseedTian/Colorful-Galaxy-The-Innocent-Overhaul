@@ -1,0 +1,52 @@
+
+# a new leader is created
+# scope: country, from: leader
+on_leader_spawned = {
+	events = {
+		CG_INN_leader.100
+	}
+}
+
+on_leader_hired = {
+	events = {
+		CG_INN_leader.101
+	}
+}
+
+on_leader_assigned = {
+	events = {
+		CG_INN_leader.101
+	}
+}
+
+on_ruler_set = {
+	events = {
+		CG_INN_leader.100
+	}
+}
+
+on_monthly_pulse_country = {
+	events = {
+		CG_INN_leader.100
+	}
+}
+
+# A leader is added to the leader pool, available for recruitment
+# scope: country, from: leader
+on_added_to_leader_pool = {
+	events = {
+		CG_INN_leader.100
+	}
+}
+
+on_leader_level_up = {
+	events = {
+		CG_INN_leader.100
+	}
+}
+
+on_ruler_created = {
+	events = {
+		CG_INN_leader.100
+	}
+}

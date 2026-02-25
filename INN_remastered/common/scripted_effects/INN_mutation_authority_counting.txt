@@ -1,0 +1,71 @@
+#scope:country
+update_country_colony_diversity_var = {
+	if = {
+		limit = {
+			is_variable_set = CG_INN_country_colony_diversity
+		}
+		set_variable = {
+			which = CG_INN_country_colony_diversity
+			value = value:count_INN_country_owned_non_artificial_planet_varieties
+		}
+
+	}
+	else_if = {
+		limit = {
+			is_mutation_authority = yes
+			has_authority = auth_white_eden
+		}
+		set_variable = {
+			which = CG_INN_country_colony_diversity
+			value = value:count_INN_country_owned_non_artificial_planet_varieties
+		}
+
+	}
+	else = {
+		
+	}
+}
+
+clear_country_colony_diversity_modifier_if_exists = {
+	if = {
+		limit = {
+			has_modifier = INN_mutation_auth_modifier_unit_world_tree
+		}
+		remove_modifier = INN_mutation_auth_modifier_unit_world_tree
+	}
+	if = {
+		limit = {
+			has_modifier = INN_mutation_auth_modifier_unit
+		}
+		remove_modifier = INN_mutation_auth_modifier_unit
+	}
+}
+
+
+update_country_colony_diversity_modifier = {
+	if = {
+		limit = {
+			is_variable_set = CG_INN_country_colony_diversity
+		}
+		if = {
+			limit = {
+				has_origin = origin_INN_world_tree
+				#always = no
+			}
+			clear_country_colony_diversity_modifier_if_exists = yes
+			add_modifier = {
+				modifier = INN_mutation_auth_modifier_unit_world_tree
+				days = -1
+				multiplier = CG_INN_country_colony_diversity
+			}
+		}
+		else = {
+			clear_country_colony_diversity_modifier_if_exists = yes
+			add_modifier = {
+				modifier = INN_mutation_auth_modifier_unit
+				days = -1
+				multiplier = CG_INN_country_colony_diversity
+			}
+		}
+	}
+}

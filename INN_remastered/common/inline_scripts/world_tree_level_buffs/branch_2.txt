@@ -1,0 +1,17 @@
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			has_trait = trait_DC_ethic_asceticism
+			exists = planet.owner
+			#planet.owner = { any_owned_planet = { has_building = building_world_tree_2 } }
+			planet.owner = { has_country_flag = INN_world_tree_stage_2 }
+		}
+		bonus_pop_growth = 1
+	}
+	triggered_planet_modifier = {
+		potential = {
+			exists = planet.owner
+			#planet.owner = { any_owned_planet = { has_building = building_world_tree_2 } }
+			planet.owner = { has_country_flag = INN_world_tree_stage_2 }
+		}
+		fake_pop_growth_mod = 1
+	}

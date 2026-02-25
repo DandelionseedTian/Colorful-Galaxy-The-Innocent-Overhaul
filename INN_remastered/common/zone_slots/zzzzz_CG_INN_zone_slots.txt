@@ -1,0 +1,216 @@
+slot_district_holylight_private = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	
+	unlock = { # planet scope
+		uses_district_set = holylight_city
+	}
+}
+
+slot_district_holylight_public = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_city
+	}
+}
+
+slot_district_holylight_reserve = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_city
+	}
+}
+
+slot_district_holylight_ring_world_private = {
+	included_zone_sets = {
+		ring_world
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_ring_world
+	}
+}
+
+slot_district_holylight_ring_world_public = {
+	included_zone_sets = {
+		ring_world
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_ring_world
+	}
+}
+
+slot_district_holylight_ring_world_reserve = {
+	included_zone_sets = {
+		ring_world
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_ring_world
+	}
+}
+
+slot_district_holylight_god_garden = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_flower
+	}
+}
+
+slot_district_holylight_god_sacrifice = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_flower
+	}
+}
+
+slot_district_holylight_god_song = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = holylight_flower
+	}
+}
+
+slot_district_holylight_hab_energy = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = old_empire_holylight_habitat
+	}
+}
+
+slot_district_holylight_hab_industrial = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = old_empire_holylight_habitat
+	}
+}
+
+slot_district_holylight_hab_science = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = old_empire_holylight_habitat
+	}
+}
+
+slot_district_holylight_hab_cultural = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	exclude = {
+		zone_default
+	}
+	unlock = { # planet scope
+		uses_district_set = old_empire_holylight_habitat
+	}
+}
+
+#光天神原专用特化
+slot_CG_INN_holylight_flower_districts = {
+	included_zone_sets = {
+		holylight_flower_zone
+		urban
+		holylight_zone
+	}
+	unlock = {
+		uses_district_set = holylight_flower
+
+	}
+
+
+
+
+}

@@ -1,0 +1,10 @@
+@INN_zone_cost_holylight_crystal = 300
+
+@INN_world_tree_jobs_per_pop_per_variety = 0.005 #每人口新芽祭司的数量
+@INN_world_tree_priest_assembly_1 = 3
+@INN_world_tree_priest_assembly_2 = 5 #低高级新芽祭司的组装产出
+
+@INN_mutation_auth_hospitability_for_world_tree = 0.1
+@INN_mutation_auth_hospitability_for_non_world_tree = 0.15
+@INN_mutation_auth_districts_limit = 0.5
+@INN_mutation_auth_xp_gain = 0.15

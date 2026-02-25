@@ -1,0 +1,93 @@
+namespace = CG_INN_world_tree_terraforming
+
+
+country_event = {
+	id = CG_INN_world_tree_terraforming.1000
+
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		has_origin = INN_world_tree
+	}
+	
+
+
+
+
+}
+
+
+
+
+#由工程船建造巨构启灵信标后，使目标星球变成宜居星球
+planet_event = {
+	id = CG_INN_world_tree_terraforming.1001
+
+	hide_window = yes
+	is_triggered_only = yes
+	trigger = {
+		OR = {
+			is_planet_class = pc_molten
+			is_planet_class = pc_barren
+			is_planet_class = pc_barren_cold
+			is_planet_class = pc_toxic
+			is_planet_class = pc_frozen
+
+		}
+
+	}
+	immediate = {
+		if = {
+			limit = { is_planet_class = pc_molten }
+			random_list = {
+				42 = { change_pc = pc_desert }
+				42 = { change_pc = pc_arid }
+				15 = { change_pc = pc_continental }
+				1 = { change_pc = pc_gaia }
+			}
+			set_planet_flag = INN_world_tree_terraformed
+		}
+		else_if = {
+			limit = { is_planet_class = pc_frozen }
+			random_list = {
+				32 = { change_pc = pc_alpine }
+				32 = { change_pc = pc_arctic }
+				20 = { change_pc = pc_ocean }
+				15 = { change_pc = pc_continental }
+				1 = { change_pc = pc_gaia }
+			}
+			set_planet_flag = INN_world_tree_terraformed
+		}
+		else_if = {
+			limit = { is_planet_class = pc_barren }
+			random_list = {
+				84 = { change_pc = pc_savannah }
+				15 = { change_pc = pc_continental }
+				1 = { change_pc = pc_gaia }
+			}
+			set_planet_flag = INN_world_tree_terraformed
+		}
+		else_if = {
+			limit = { is_planet_class = pc_barren_cold }
+			random_list = {
+				84 = { change_pc = pc_tundra }
+				15 = { change_pc = pc_continental }
+				1 = { change_pc = pc_gaia }
+			}
+			set_planet_flag = INN_world_tree_terraformed
+		}
+		else = {
+			random_list = {
+				45 = { change_pc = pc_nuked }
+				31 = { change_pc = pc_tropical }
+				23 = { change_pc = pc_continental }
+				1 = { change_pc = pc_gaia }
+			}
+			set_planet_flag = INN_world_tree_terraformed
+		}
+		reroll_planet = yes
+
+	}
+
+
+}

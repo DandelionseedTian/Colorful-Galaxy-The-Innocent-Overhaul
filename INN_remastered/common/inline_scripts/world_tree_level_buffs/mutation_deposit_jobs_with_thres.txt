@@ -1,0 +1,20 @@
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = {
+			has_authority = auth_white_eden
+			is_mutation_authority = yes
+			has_origin = origin_INN_world_tree
+			AND = {
+				is_variable_set = CG_INN_country_colony_diversity
+				check_variable = {
+					which = CG_INN_country_colony_diversity
+					value >= $DIVERSITY_THRESHOLD$
+				}
+			}
+		}
+	}
+	pop_environment_tolerance = @INN_mutation_auth_hospitability_for_world_tree
+	planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+	job_INN_world_tree_priest_per_pop = @INN_world_tree_jobs_per_pop_per_variety
+}

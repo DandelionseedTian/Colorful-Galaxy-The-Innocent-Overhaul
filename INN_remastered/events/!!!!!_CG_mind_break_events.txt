@@ -1,0 +1,630 @@
+namespace = mind_break
+# mind_break
+country_event = {
+	id = mind_break.1
+	title = "mind_break.1.name"
+	desc = {
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		text = "mind_break.1.desc"
+	}
+	desc = {
+		trigger = { has_origin = origin_INN_destruction_light }
+		text = "mind_break.1.desc.b"
+	}
+	picture = GFX_evt_mind_break
+	show_sound = event_airlock
+	hide_window = no
+	is_triggered_only = yes
+	immediate = {
+		random_owned_pop_group = {
+			limit = {
+				is_same_species = owner_main_species
+				OR = {
+					has_trait = trait_forbidden_lust
+					root = { has_origin = origin_INN_destruction_light }
+				}
+			}
+			species = {
+				modify_species = {
+					species = this
+					base = none
+					remove_trait = trait_forbidden_lust
+					add_trait = trait_mind_break
+				}
+				save_event_target_as = changing_trait_mind_break
+			}
+			owner = {
+				every_owned_pop_group = {
+					limit = {
+						has_trait = trait_DC_ethic_asceticism
+						is_same_species = event_target:changing_trait_mind_break
+					}
+					change_species = last_created_species
+				}
+			}
+			species = { save_event_target_as = changing_trait_mind_break }
+		}
+		change_dominant_species = {
+			species = event_target:changing_trait_mind_break
+			change_all = yes
+		}
+		CG_dcyh_leader_portrait = yes
+	}
+	option = {
+		name = "mind_break.1.a"
+	}
+}
+
+country_event = {
+	id = mind_break.2
+	title = "mind_break.2.name"
+	desc = {
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		text = "mind_break.2.desc"
+	}
+	desc = {
+		trigger = { has_origin = origin_INN_destruction_light }
+		text = "mind_break.2.desc.b"
+	}
+	picture = GFX_evt_mind_break1
+	show_sound = event_airlock
+	hide_window = no
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = has_ap_pure_ascension
+		add_research_option = tech_holy_energy
+		random_owned_pop_group = {
+			limit = {
+				is_same_species = owner_main_species
+				has_trait = trait_mind_break
+			}
+			species = {
+				modify_species = {
+					species = this
+					base = none
+					remove_trait = trait_mind_break
+					add_trait = trait_mind_evolution
+				}
+				save_event_target_as = changing_trait_mind_evolution
+			}
+			owner = {
+				every_owned_pop_group = {
+					limit = {
+						has_trait = trait_DC_ethic_asceticism
+						is_same_species = event_target:changing_trait_mind_evolution
+					}
+					change_species = last_created_species
+				}
+			}
+			species = { save_event_target_as = changing_trait_mind_evolution }
+		}
+		change_dominant_species = {
+			species = event_target:changing_trait_mind_evolution
+			change_all = yes
+		}
+		CG_dcyh_leader_portrait = yes
+		if = {
+			limit = {
+				has_origin = origin_INN_world_tree
+				is_ai = no
+			}
+			country_event = { id = CG_inn.100 days = 360 random = 360 }
+		}
+	}
+	option = {
+		name = "mind_break.2.a"
+		custom_tooltip = "mind_break.2.a.tooltip"
+		hidden_effect = {
+			refresh_leader_pool = yes
+			country_event = { id = CG_INN_leader.100 }
+			#ruler = {
+			#	add_trait = {
+			#		trait = leader_trait_holy_ruler
+			#	}
+			#}
+			CG_dcyh_leader_portrait = yes
+		}
+	}
+}
+
+country_event = {
+	id = mind_break.3
+	is_triggered_only = yes
+	hide_window = no
+	trigger = {
+		last_increased_tech = tech_holylight_ex_research
+		is_country_type = default
+	}
+	title = "mind_break.3.name"
+	desc = {
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		text = "mind_break.3.desc"
+	}
+	desc = {
+		trigger = { has_origin = origin_INN_destruction_light }
+		text = "mind_break.3.desc.b"
+	}
+	picture = GFX_evt_mind_break8
+	show_sound = event_airlock
+	immediate = {
+		if = {
+			limit = { is_ai = yes }
+			country_event = { id = mind_break.2 }
+		}
+	}
+	option = {
+		name = "mind_break.3.a"
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+	}
+	option = {
+		name = "mind_break.3.b"
+		trigger = { has_origin = origin_INN_destruction_light }
+	}
+	after = {
+		if = {
+			limit = { is_ai = no }
+			enable_special_project = { name = AP_PURE_ASCENSION owner = root }
+		}
+	}
+}
+
+#羔羊圣血
+country_event = {
+	id = mind_break.4
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.4.name"
+	desc = {
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		text = "mind_break.4.desc"
+	}
+	desc = {
+		trigger = { has_origin = origin_INN_destruction_light }
+		text = "mind_break.4.desc.b"
+	}
+	picture = GFX_evt_mind_break4
+	show_sound = event_airlock
+	option = {
+		name = "mind_break.4.a"
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+	}
+	option = {
+		name = "mind_break.4.b"
+		trigger = { has_origin = origin_INN_destruction_light }
+	}
+}
+
+#出谷之路
+country_event = {
+	id = mind_break.5
+	title = "mind_break.5.name"
+	desc = {
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		text = "mind_break.5.desc"
+	}
+	desc = {
+		trigger = { has_origin = origin_INN_destruction_light }
+		text = "mind_break.5.desc.b"
+	}
+	picture = GFX_evt_mind_break5
+	show_sound = event_airlock
+	hide_window = no
+	is_triggered_only = yes
+	immediate = { add_modifier = { modifier = CG_ap_holylight_god_way_modifer } }
+	option = {
+		name = "mind_break.5.a"
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+	}
+	option = {
+		name = "mind_break.5.b"
+		trigger = { has_origin = origin_INN_destruction_light }
+	}
+}
+
+#趋光逐神
+country_event = {
+	id = mind_break.6
+	title = "mind_break.6.name"
+	desc = {
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		text = "mind_break.6.desc"
+	}
+	desc = {
+		trigger = { has_origin = origin_INN_destruction_light }
+		text = "mind_break.6.desc.b"
+	}
+	picture = GFX_evt_mind_break6
+	show_sound = event_airlock
+	hide_window = no
+	is_triggered_only = yes
+	immediate = {
+		random_owned_pop_group = {
+			limit = { is_same_species = owner_main_species }
+			species = {
+				modify_species = {
+					species = this
+					base = none
+					add_trait = trait_holylight_god_light
+				}
+				save_event_target_as = changing_trait_holylight_god_light
+			}
+			owner = {
+				every_owned_pop_group = {
+					limit = {
+						has_trait = trait_DC_ethic_asceticism
+						is_same_species = event_target:changing_trait_holylight_god_light
+					}
+					change_species = last_created_species
+				}
+			}
+			species = { save_event_target_as = changing_trait_holylight_god_light }
+		}
+		change_dominant_species = {
+			species = event_target:changing_trait_holylight_god_light
+			change_all = yes
+		}
+		CG_dcyh_leader_portrait = yes
+	}
+	option = {
+		name = "mind_break.6.a"
+		tooltip = {
+			modify_species = {
+				species = this
+				add_trait = trait_holylight_god_light
+			}
+		}
+		hidden_effect = {
+			refresh_leader_pool = yes
+			country_event = { id = CG_INN_leader.100 }
+			#ruler = {
+			#	add_trait = {
+			#		trait = leader_holylight_trait_ruler
+			#	}
+			#}
+			add_modifier = { modifier = CG_ap_holylight_god_light_modifer }
+			CG_dcyh_leader_portrait = yes
+		}
+	}
+}
+
+#神性冠冕
+country_event = {
+	id = mind_break.8
+	is_triggered_only = yes
+	hide_window = no
+	trigger = {
+		is_ai = no
+		last_increased_tech = tech_holylight_god_crown
+	}
+	title = "mind_break.8.name"
+	desc = {
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		text = "mind_break.8.desc"
+	}
+	desc = {
+		trigger = { has_origin = origin_INN_destruction_light }
+		text = "mind_break.8.desc.b"
+	}
+	picture = GFX_evt_mind_break8
+	show_sound = event_airlock
+	immediate = {
+		random_owned_pop_group = {
+			limit = {
+				is_same_species = owner_main_species
+				NOT = { has_trait = trait_holylight_god }
+			}
+			species = {
+				modify_species = {
+					species = this
+					base = none
+					add_trait = trait_holylight_god
+				}
+				save_event_target_as = changing_trait_holylight_god
+			}
+			owner = {
+				every_owned_pop_group = {
+					limit = {
+						has_trait = trait_DC_ethic_asceticism
+						is_same_species = event_target:changing_trait_holylight_god
+					}
+					change_species = last_created_species
+				}
+			}
+			species = { save_event_target_as = changing_trait_holylight_god }
+		}
+		change_dominant_species = {
+			species = event_target:changing_trait_holylight_god
+			change_all = yes
+		}
+		CG_dcyh_leader_portrait = yes
+	}
+	option = {
+		name = "mind_break.8.a"
+		trigger = { NOT = { has_origin = origin_INN_destruction_light } }
+		custom_tooltip = mind_break.8.a.tooltip
+		enable_special_project = { name = HOLYLIGHT_GOD_HOME owner = root }
+	}
+	option = {
+		name = "mind_break.8.b"
+		trigger = { has_origin = origin_INN_destruction_light }
+		custom_tooltip = mind_break.8.b.tooltip
+		hidden_effect = { country_event = { id = mind_break.20 } }
+	}
+}
+
+#应许之地
+country_event = {
+	id = mind_break.9
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.9.name"
+	desc = "mind_break.9.desc"
+	picture = GFX_evt_mind_break9
+	show_sound = event_airlock
+	fire_only_once = yes
+	option = {
+		name = "mind_break.9.a"
+		custom_tooltip = mind_break.9.a.tooltip
+		hidden_effect = {
+			owner = {
+				capital_scope = {
+					spawn_system = {
+						min_distance >= 29
+						max_distance <= 31
+						min_orientation_angle = 24
+						max_orientation_angle = 66
+						max_jumps = 0
+						initializer = init_INN_holylight_god_system
+					}
+				}
+				add_extra_hyperlane_to_spawned_system_effect = yes
+			}
+		}
+	}
+}
+
+#净火光天
+planet_event = {
+	id = mind_break.10
+	title = "mind_break.10.name"
+	desc = "mind_break.10.desc"
+	picture = GFX_evt_mind_break10
+	hide_window = no
+	is_triggered_only = yes
+	immediate = {
+		owner = { set_country_flag = mind_break_finish }
+		if = {
+			limit = { owner = { has_origin = origin_INN_world_tree } }
+			planet_event = { id = mind_break.11 days = 180 }
+		}
+		else_if = {
+			limit = { owner = { has_origin = origin_INN_dragon_knight } }
+			planet_event = { id = mind_break.13 days = 180 }
+		}
+	}
+	option = {
+		name = mind_break.10.a
+		owner = {
+			if = {
+				limit = { count_playable_country = { count > 1 } }
+				enable_special_project = { name = WHISPER_OF_HOLY_LIGHT owner = this }
+			}
+			add_relic = holylight_promised_land
+		}
+	}
+}
+
+#圣树金枝
+planet_event = {
+	id = mind_break.11
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.11.name"
+	desc = "mind_break.11.desc"
+	picture = GFX_evt_mind_break11
+	show_sound = event_airlock
+	option = {
+		name = "mind_break.11.a"
+		custom_tooltip = mind_break.11.a.tooltip
+		hidden_effect = {
+			create_fleet = {
+				name = "NAME_holylight_world_tree_flourish"
+				effect = {
+					set_owner = root.owner
+					create_ship = {
+						name = "NAME_holylight_world_tree_flourish"
+						design = "NAME_holylight_world_tree_flourish"
+						prefix = no
+						upgradable = no
+					}
+					set_location = prev
+				}
+			}
+		}
+	}
+	option = {
+		name = "mind_break.11.b"
+		custom_tooltip = mind_break.11.b.tooltip
+		hidden_effect = {
+			create_fleet = {
+				name = "NAME_holylight_world_tree_moon"
+				effect = {
+					set_owner = root.owner
+					create_ship = {
+						name = "NAME_holylight_world_tree_moon"
+						design = "NAME_holylight_world_tree_moon"
+						prefix = no
+						upgradable = no
+					}
+					set_location = prev
+				}
+			}
+		}
+	}
+}
+
+#春华散落
+country_event = {
+	id = mind_break.12
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.12.name"
+	desc = "mind_break.12.desc"
+	picture = GFX_evt_mind_break12
+	show_sound = event_airlock
+	trigger = {
+		FromFrom = { is_ship_size = holylight_world_tree }
+		has_origin = origin_INN_world_tree
+	}
+	immediate = {
+		set_country_flag = INN_world_tree_destory
+		every_owned_planet = {
+			if = {
+				limit = { has_modifier = INN_world_son_tree_modifier }
+				remove_modifier = INN_world_son_tree_modifier
+			}
+		}
+		capital_scope = { remove_modifier = INN_world_tree_modifier }
+	}
+	option = {
+		name = "mind_break.12.a"
+		custom_tooltip = mind_break.12.a.tooltip
+	}
+}
+
+#神性之卵
+planet_event = {
+	id = mind_break.13
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.13.name"
+	desc = "mind_break.13.desc"
+	picture = GFX_evt_mind_break13
+	show_sound = event_airlock
+	option = {
+		name = "mind_break.13.a"
+		custom_tooltip = mind_break.11.a.tooltip
+		hidden_effect = {
+			create_fleet = {
+				name = "NAME_holylight_dragon_paopao_saleng"
+				effect = {
+					set_owner = root.owner
+					create_ship = {
+						name = "NAME_holylight_dragon_paopao_saleng"
+						design = "NAME_holylight_dragon_paopao_saleng"
+						prefix = no
+						upgradable = no
+					}
+					set_location = prev
+				}
+			}
+		}
+	}
+	option = {
+		name = "mind_break.13.b"
+		custom_tooltip = mind_break.11.b.tooltip
+		hidden_effect = {
+			create_fleet = {
+				name = "NAME_holylight_dragon_paopao_kaisa"
+				effect = {
+					set_owner = root.owner
+					create_ship = {
+						name = "NAME_holylight_dragon_paopao_kaisa"
+						design = "NAME_holylight_dragon_paopao_kaisa"
+						prefix = no
+						upgradable = no
+					}
+					set_location = prev
+				}
+			}
+		}
+	}
+}
+
+#星辰黯淡
+country_event = {
+	id = mind_break.14
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.14.name"
+	desc = "mind_break.14.desc"
+	picture = GFX_evt_mind_break14
+	show_sound = event_airlock
+	trigger = {
+		FromFrom = { is_ship_size = holylight_dragon_paopao }
+		has_origin = origin_INN_dragon_knight
+	}
+	immediate = { set_country_flag = INN_dragon_destory }
+	option = {
+		name = "mind_break.14.a"
+		custom_tooltip = mind_break.14.a.tooltip
+	}
+}
+
+country_event = {
+	id = mind_break.20
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.20.name"
+	desc = "mind_break.20.desc"
+	picture = GFX_evt_mind_break20
+	show_sound = event_death_cult
+	option = {
+		name = "mind_break.20.a"
+	}
+}
+
+country_event = {
+	id = mind_break.21
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.21.name"
+	desc = "mind_break.21.desc"
+	picture = GFX_evt_mind_break20
+	show_sound = event_death_cult
+	option = {
+		name = "mind_break.21.a"
+		custom_tooltip = "mind_break.21.a.tooltip"
+	}
+}
+
+country_event = {
+	id = mind_break.25
+	is_triggered_only = yes
+	hide_window = no
+	title = "mind_break.25.name"
+	desc = "mind_break.25.desc"
+	picture = GFX_evt_mind_break20
+	show_sound = event_death_cult
+	option = {
+		name = "mind_break.25.a"
+		custom_tooltip = "mind_break.25.a.tooltip"
+	}
+}
+
+country_event = {
+	id = mind_break.30
+	title = "mind_break.30.name"
+	desc = "mind_break.30.desc"
+	custom_gui = cg_weapon_window
+	custom_gui_option = cg_weapon_button
+	diplomatic = yes
+	is_triggered_only = yes
+	option = {
+		trigger = { any_owned_megastructure = { is_megastructure_type = holy_destruction_light_2} }
+		name = "mind_break.30.a"
+		hidden_effect = {
+			win = yes
+			every_system = {
+				every_system_ambient_object = { destroy_ambient_object = this }
+				every_fleet_in_system = { destroy_fleet = this }
+				every_system_colony = { destroy_colony = yes }
+				every_system_megastructure = { remove_megastructure = this }
+				every_system_planet = { remove_planet = yes }
+			}
+		}
+	}
+	option = {
+		name = CLOSE
+	}
+}

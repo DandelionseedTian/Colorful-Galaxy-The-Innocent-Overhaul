@@ -1,0 +1,7 @@
+﻿l_simp_chinese:
+ CG_INN_world_tree_terraforming_beacon:0 "圣树启灵信标"
+ CG_INN_world_tree_terraforming_beacon_desc:0 "在非宜居星球上建造此巨构，将其变成随机宜居星球。一个星系最多以此法创建3个新的宜居星球。此外，如果以此法创造的宜居星球被外源作用有限地破坏（指还没碎），使用此法使其恢复宜居属性时不受上述数量限制影响。偷偷说一句，不能用这个恢复纳米球，因为那是狂·灰风。"
+ CG_INN_world_tree_terraforming_beacon_MEGASTRUCTURE_DETAILS:0 "$CG_INN_world_tree_terraforming_beacon_desc$"
+######
+
+ civic_holy_tree_description_megastructure_remastered:0 "可以使用工程船建造巨构$CG_INN_world_tree_terraforming_beacon$将非宜居星球转化为宜居星球。"

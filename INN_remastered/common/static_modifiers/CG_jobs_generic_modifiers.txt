@@ -1,0 +1,61 @@
+
+#"圣光神职的岗位效率+X%"
+holyclergy_jobs_bonus_workforce_mult = {
+    custom_tooltip = holyclergy_jobs_bonus_workforce_mult_tt
+    show_only_custom_tooltip = yes
+    #本体
+    pop_holylight_bishop_bonus_workforce_mult = 1
+    pop_holylight_archbishop_bonus_workforce_mult = 1
+    pop_holylight_virgin_bonus_workforce_mult = 1
+    pop_holylight_doctor_bonus_workforce_mult = 1
+    pop_holylight_foundry_bonus_workforce_mult = 1
+    pop_shimmering_gift_artisan_bonus_workforce_mult = 1
+    pop_holy_prayer_bonus_workforce_mult = 1
+    pop_spiritual_gurus_bonus_workforce_mult = 1
+    pop_holylight_researcher_bonus_workforce_mult = 1
+    pop_holylight_analyzer_bonus_workforce_mult = 1
+    pop_holylight_refiner_bonus_workforce_mult = 1
+    pop_holylight_refiner2_bonus_workforce_mult = 1
+    pop_holylight_worker_bonus_workforce_mult = 1
+    pop_holy_roboticist_bonus_workforce_mult = 1
+    pop_holylight_women_bonus_workforce_mult = 1
+    pop_holylight_trader_bonus_workforce_mult = 1
+    pop_loving_virgin_bonus_workforce_mult = 1
+    pop_holylight_researcher2_bonus_workforce_mult = 1
+    pop_holylight_escort_bonus_workforce_mult = 1
+    pop_holylight_god_guard_bonus_workforce_mult = 1
+    pop_holylight_god_grace_bonus_workforce_mult = 1
+    pop_holylight_god_priest_bonus_workforce_mult = 1
+    pop_holylight_god_singer_bonus_workforce_mult = 1
+    pop_holy_sister_bonus_workforce_mult = 1
+    pop_holy_friar_bonus_workforce_mult = 1
+    pop_holylight_missionary_bonus_workforce_mult = 1
+    pop_holylight_garrison_bonus_workforce_mult = 1
+    #本增强包引入
+    pop_INN_world_tree_priest_bonus_workforce_mult = 1
+}
+
+#"涩情职业的岗位效率+X%"
+erotic_jobs_bonus_workforce_mult = {
+    #占坑，懒得写
+    custom_tooltip = erotic_jobs_bonus_workforce_mult_tt
+    show_only_custom_tooltip = yes
+}
+
+#"触手职业的岗位效率+X%"
+tentacle_jobs_bobus_workforce_mult = {
+    #占坑，懒得写
+    custom_tooltip = tentacle_jobs_bonus_workforce_mult_tt
+    #show_only_custom_tooltip = yes
+}
+
+#美学职业
+beauty_jobs_bonus_workforce_mult = {
+    custom_tooltip = beauty_jobs_bonus_workforce_mult_tt
+    show_only_custom_tooltip = yes
+
+    pop_beauty_master2_bonus_workforce_mult = 1
+    pop_dominatrix_bonus_workforce_mult = 1
+    pop_beauty_teacher2_bonus_workforce_mult = 1
+    pop_holy_mother_bonus_workforce_mult = 1
+}

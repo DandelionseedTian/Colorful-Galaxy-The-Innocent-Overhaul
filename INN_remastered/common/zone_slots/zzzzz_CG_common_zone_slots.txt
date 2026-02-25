@@ -1,0 +1,22 @@
+slot_cg_universal = {
+	included_zone_sets = {
+		urban
+		minerals
+		energy
+		food
+		holylight_zone
+	}
+	unlock = { # planet scope
+		always = yes
+	}
+}
+
+slot_rw_cg_universal = {
+	included_zone_sets = {
+		ring_world
+		holylight_zone
+	}
+	unlock = { # planet scope
+		always = yes
+	}
+}

@@ -1,0 +1,35 @@
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_origin = origin_INN_world_tree }
+			owner = { has_country_flag = INN_world_tree_stage_4 }
+		}
+		planet_jobs_unity_produces_mult = 0.5
+		planet_stability_add = 20
+		planet_crime_mult = -0.4
+
+		pop_government_ethic_attraction = 4
+	}
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = owner
+#			owner = { NOT = { has_origin = origin_INN_world_tree } }
+#		}
+#		pop_ethic_spiritualist_attraction_mult = 4
+#		pop_ethic_pacificist_attraction_mult = 4
+#	}
+
+
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			has_trait = trait_DC_ethic_asceticism
+			exists = owner
+			owner = { has_country_flag = INN_world_tree_stage_4 }
+		}
+		bonus_pop_growth = 6
+	}
+	triggered_planet_modifier = {
+		potential = { deposit_owner_has_INN_world_tree_stage_4 = yes }
+		fake_pop_growth_mod = 6
+	}
+	

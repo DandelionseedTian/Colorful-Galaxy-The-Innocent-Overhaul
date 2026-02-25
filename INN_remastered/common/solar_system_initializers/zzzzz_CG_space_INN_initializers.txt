@@ -1,0 +1,124 @@
+#不确定blocker有没有用
+
+init_INN_world_tree = {
+	name = "NAME_INN_world_tree"
+	class = sc_f
+	usage = origin
+	init_effect = {
+		generate_home_system_resources = yes
+	}
+	planet = {
+		class = star
+		orbit_distance = 0
+		orbit_angle = 0
+	}
+	change_orbit = 50
+	planet = {
+		count = 1
+		class = pc_gaia
+		orbit_distance = 35
+		orbit_angle = random
+		size = 35
+		home_planet = yes
+		has_ring = no
+		deposit_blockers = none
+		flags = {
+			origin_INN_world_tree_on_start
+		}
+		init_effect = {
+			#add_modifier = { modifier = INN_world_tree_modifier }
+		}
+		planet = {
+			count = 1
+			orbit_angle = { min = 90 max = 270 }
+			size = { min = 8 max = 12 }
+			class = pc_barren_cold
+			orbit_distance = 25
+			satellite_naming_policy = lower_case_latin_letters
+			change_orbit = @base_moon_distance
+		}
+	}
+	planet = {
+		count = 3
+		class = pc_asteroid
+		orbit_distance = 0
+		orbit_angle = { min = 15 max = 110 }
+	}
+	change_orbit = 60
+	planet = {
+		count = 1
+		class = pc_barren
+		size = 25
+		has_ring = no
+		planet = {
+			count = 1
+			orbit_angle = { min = 90 max = 270 }
+			size = { min = 8 max = 12 }
+			class = pc_barren_cold
+			orbit_distance = 25
+			satellite_naming_policy = lower_case_latin_letters
+			change_orbit = @base_moon_distance
+		}
+	}
+	change_orbit = 65
+	planet = {
+		count = 1
+		class = pc_asteroid
+		orbit_distance = 35
+		orbit_angle = random
+		size = 25
+		has_ring = no
+	}
+	change_orbit = 70
+	planet = {
+		count = { min = 3 max = 6 }
+		orbit_distance = 20
+		orbit_angle = { min = 90 max = 270 }
+		change_orbit = @base_moon_distance
+		moon = {
+			count = { min = 0 max = 1 }
+			orbit_distance = 5
+			orbit_angle = { min = 90 max = 270 }
+		}
+	}
+	planet = {
+		count = 1
+		class = pc_frozen
+		orbit_distance = 35
+		orbit_angle = random
+		size = 25
+		has_ring = no
+	}
+	planet = {
+		class = pc_frozen
+		orbit_distance = 40
+		size = { min = 20 max = 25 }
+		change_orbit = @base_moon_distance
+		moon = {
+			class = pc_barren_cold
+			count = { min = 0 max = 1 }
+			orbit_distance = 5
+		}
+	}
+	planet = {
+		class = pc_frozen
+		count = 2
+		orbit_distance = 45
+		change_orbit = @base_moon_distance
+		moon = {
+			class = pc_barren_cold
+			count = { min = 0 max = 1 }
+			orbit_distance = 5
+		}
+	}
+	neighbor_system = {
+		trigger = { num_guaranteed_colonies >= 2 }
+		distance = { min = 13 max = @distance }
+		initializer = "neighbor_t1"
+	}
+	neighbor_system = {
+		trigger = { num_guaranteed_colonies >= 1 }
+		distance = { min = 13 max = @distance }
+		initializer = "neighbor_t1_first_colony"
+	}
+}

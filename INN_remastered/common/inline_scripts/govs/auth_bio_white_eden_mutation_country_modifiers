@@ -1,0 +1,11 @@
+triggered_modifier = {
+    potential = {
+        is_variable_set = CG_INN_country_colony_diversity
+        check_variable = {
+            which = CG_INN_country_colony_diversity
+            value >= $DIVERSITY_THRESHOLD$
+        }
+    }
+    pop_environment_tolerance = value:get_auth_bio_white_eden_mutation_environment_tolerance_bonus
+    planet_non_artificial_max_districts_add = @INN_mutation_auth_districts_limit
+}

@@ -1,0 +1,91 @@
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|1|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|2|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|3|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|4|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|5|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|6|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|7|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|8|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|9|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|10|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|11|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|12|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|13|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|14|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|15|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|16|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|17|
+# inline_script = world_tree_level_buffs/mutation_deposit_jobs_with_thres|DIVERSITY_THRESHOLD|18|
+
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 1
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 2
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 3
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 4
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 5
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 6
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 7
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 8
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 9
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 10
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 11
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 12
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 13
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 14
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 15
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 16
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 17
+}
+inline_script = {
+	script = world_tree_level_buffs/mutation_deposit_jobs_with_thres
+	DIVERSITY_THRESHOLD = 18
+}

@@ -1,0 +1,145 @@
+#由工程船建造廉价巨构“启灵信标”定向选择启灵的星球，既免除了SL，又可以在全荒芜星系里拍地了，我就是稀缺宜居最靓的仔
+
+
+CG_INN_world_tree_terraforming_beacon = {
+#	entity = "bawling_pink_rainbow_graphics"
+#	construction_entity = "bawling_pink_rainbow_graphics_construction"
+#	construction_scale = 1.02       # default: 1.0. Changes the size of construction_entity.
+#	portrait = "GFX_my_piquant_megastructure_background"
+
+	entity = "construction_platform_entity"
+	construction_entity = "construction_platform_entity"
+	portrait = "GFX_megastructure_construction_background"
+
+	
+	hide_name = yes
+	show_in_outliner = no
+	
+	resources = {
+		category = megastructures
+		cost = {
+			food = 999
+			minerals = 999
+			unity = 999
+			influence = 99
+			#holy_crystal = 999
+
+		}
+
+
+	}
+	build_time = 1
+	construction_blocks_and_blocked_by = none
+	potential = {
+		has_origin = origin_INN_world_tree
+		has_valid_civic = civic_holy_tree
+		#我才发现怎么这个原版圣树启灵不检测母树的存在性的
+		
+		NOT = { has_country_flag = INN_world_tree_destory }
+	}
+
+	possible = {
+		hidden_trigger = {
+			exists = starbase
+		}
+		custom_tooltip = {
+			fail_text = "requires_inside_border"
+			is_inside_border = from
+		}
+		custom_tooltip = {
+			fail_text = "requires_surveyed_system"
+			NOT = {
+				any_system_planet = {
+					is_surveyed = {
+						who = prev.from
+						status = no
+					}
+				}
+			}
+		}
+		
+
+	}
+
+	placement_rules = {
+		planet_possible = {
+			is_asteroid = no
+			custom_tooltip = {
+				fail_text = "requires_survey_not_habitable"
+				is_surveyed = {			# prevent leaking habitability information
+					who = prev.from
+					status = yes
+				}
+				colonizable_planet = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_no_anomaly"
+				NOT = { has_anomaly = yes }
+			}
+			
+			custom_tooltip = {
+				fail_text = "requires_not_star"
+				is_star = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_astral_scar"
+				is_astral_scar = no
+			}
+			custom_tooltip = {
+				fail_text = "requires_not_ring_world"
+				is_ringworld = no
+			}
+			OR = {
+				is_planet_class = pc_molten
+				is_planet_class = pc_barren
+				is_planet_class = pc_barren_cold
+				is_planet_class = pc_toxic
+				is_planet_class = pc_frozen
+			}
+			OR = {  #现在的条件是，一个星系只能“以这个方法强制改造出3个宜居星球”，你用别的方法搞出来的（候选地改，土著爹礼物）我不管。此外你有这个flag的球被扬了变成候选球，你用这个方法第二次执行此操作时，也不会用数量限制你，避免出现什么黑科技把若干个带着这个flag的宜居星球搞一起，然后你只能老实用蠢驴原版的地改手段复原生态的情况。
+				solar_system = {
+					count_system_planet = {
+						limit = {
+							has_planet_flag = INN_world_tree_terraformed
+						}
+						count < 3
+					}
+				}
+				has_planet_flag = INN_world_tree_terraformed
+				#我其实不是很清楚这么搞的话会不会消去候选的modifier
+			}
+			
+		} # use these for all non-star megastructures
+	}
+
+	ai_weight = 0
+
+	on_build_complete = {
+
+		#启灵直接加子树，后续再考虑平衡性
+
+		fromfrom.planet = {
+			planet_event = { id = CG_INN_world_tree_terraforming.1001 }
+			add_deposit = d_INN_world_tree_branch
+		}
+		
+
+		
+		if = {
+			limit = { exists = from }
+			from = {
+				country_event = { id = CG_INN_world_tree_growth.1001 }
+			}
+		}
+		delete_megastructure = fromfrom
+
+
+	}
+
+
+
+
+
+
+
+}

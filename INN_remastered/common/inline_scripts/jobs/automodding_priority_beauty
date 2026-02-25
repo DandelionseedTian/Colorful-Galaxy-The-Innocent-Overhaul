@@ -1,0 +1,5 @@
+auto_trait_prio = {
+	trait_adaptive_beauty_trainer
+	trait_cg_vocational_trainer
+	trait_cg_vocational_trainer_robot
+}

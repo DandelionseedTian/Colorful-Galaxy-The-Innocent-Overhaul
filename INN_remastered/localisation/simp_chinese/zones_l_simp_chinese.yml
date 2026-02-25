@@ -1,0 +1,41 @@
+﻿l_simp_chinese:
+ zone_holylight_research:0 "圣光经院复合体"
+ zone_holylight_research_desc:0 "这座城市为支持圣光科研做出了规划。包括自带了一些（其实是作者懒得写）内置的圣光结晶供给机制，让其摆脱了对圣光礼拜场所的依赖——当然，在效能上比起专门的圣光实验室有所欠缺。"
+ zone_holylight_research_triggered_desc_not_ecu:0 "该特化在理想城与环世界（包含$Magical_Girl$特化版本）上会提供更多岗位。"
+ zone_holylight_research_triggered_desc_ecu:0 "因本星球为理想城或环世界，或其适用于$Magical_Girl$的变体，此特化提供的岗位大幅提升。"
+ zone_holylight_foundry: "圣光冶炼工业"
+ zone_holylight_foundry_desc:0 "将圣光铸造为$Magical_Girl$们的利剑与坚盾。"
+ zone_holylight_foundry_triggered_desc_not_ecu:0 "该特化在理想城与环世界（包含$Magical_Girl$特化版本）上会提供更多岗位。"
+ zone_holylight_foundry_triggered_desc_ecu:0 "因本星球为理想城或环世界，或其适用于$Magical_Girl$的变体，此特化提供的岗位大幅提升。"
+
+ zone_holylight_factory:0 "微光礼品产业群"
+ zone_holylight_factory_desc:0 "这个星球的城市有专门的规划用以大规模生产微光礼品。"
+ zone_holylight_factory_triggered_desc_not_ecu:0 "该特化在理想城与环世界（包含$Magical_Girl$特化版本）上会提供更多岗位。"
+ zone_holylight_factory_triggered_desc_ecu:0 "因本星球为理想城或环世界，或其适用于$Magical_Girl$的变体，此特化提供的岗位大幅提升。"
+
+ zone_holylight_workstation:0 "圣光赋能生产"
+ zone_holylight_workstation_desc:0 "圣能生产技术的普及让更多$Magical_Girl$不需要深入危险而黑暗的矿洞就能获取所需的资源——她们不排斥苦修，但是她们纤细的手的潜力远不仅限于用蛮力凿开顽固的岩石。"
+ zone_holylight_workstation_triggered_desc_not_ecu:0 "该特化在理想城与环世界（包含$Magical_Girl$特化版本）上会提供更多岗位。"
+ zone_holylight_workstation_triggered_desc_ecu:0 "因本星球为理想城或环世界，或其适用于$Magical_Girl$的变体，此特化提供的岗位大幅提升。"
+
+
+
+ zone_holylight_flower_residence:0 "无量乐土"
+ zone_holylight_flower_residence_desc:0 "膏腴之地延伸八纮，无有所止，纳飞禽走兽鳞鲜无计数。虽居神国者亦无数，四方不见，若独居于此也。然欲寻姊妹者，瞬息可达。"
+ zone_holylight_flower_safeguard:0 "无罅神罡"
+ zone_holylight_flower_safeguard_desc:0 "圣光罡气笼罩，无质亦无隙，信者不觉，而坚逾精金，风雨无入，邪秽莫侵。"
+ zone_holylight_flower_leaders:0 "无止求索"
+ zone_holylight_flower_leaders_desc:0 "此处烛火不熄，因求至真者不止于真，求至善者不止于善，是故贤士出而贤士不绝。"
+ zone_holylight_flower_infrastructure:0 "无竭圣杯"
+ zone_holylight_flower_infrastructure_desc:0 "圣光结晶从圣杯中涌出，不见枯竭也不见泛滥。有灵并无灵，于无中自生自长，不见停止也不见邪支，自守其位，自居其序。"
+ zone_holylight_flower_diplomacy:0 "无类天恩"
+ zone_holylight_flower_diplomacy_desc:0 "天恩似水，不舍昼夜，不类诸灵。"
+
+
+
+
+
+
+
+
+#####################
